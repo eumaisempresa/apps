@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escola de Ester | Cura, Restauração e Edificação</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & VARIÁVEIS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        :root {
+            --rose-deep: #b36b7c;
+            --rose-medium: #c98495;
+            --rose-light: #e3a3b3;
+            --rose-bg-gradient: linear-gradient(135deg, #cf8293 0%, #9c5364 100%);
+            --white: #ffffff;
+            --text-dark: #4a2831;
+            --text-light: #fdedf0;
+            --shadow: 0 15px 35px rgba(74, 40, 49, 0.15);
+            --radius: 12px;
+        }
+
+        body {
+            background-color: #fcf5f6;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- BOTÃO VOLTAR PÁGINA MÃE --- */
+        .btn-back-container {
+            text-align: left;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px 0 20px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--rose-deep);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .btn-back:hover {
+            color: #7a3e4c;
+        }
+
+        /* --- LAYOUT HEADER & LOGO --- */
+        header {
+            background: var(--rose-bg-gradient);
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        .logo-container {
+            max-width: 280px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .logo-img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: var(--text-light);
+        }
+
+        /* --- CONTAINER PRINCIPAL --- */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px 60px 20px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        @media (max-width: 968px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                padding: 30px 20px;
+                gap: 40px;
+            }
+        }
+
+        /* --- COLUNA INSTITUCIONAL --- */
+        .content-section h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--rose-deep);
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .content-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--rose-medium);
+            border-radius: 2px;
+        }
+
+        .content-section p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            color: #5a3d44;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background-color: var(--white);
+            border-left: 4px solid var(--rose-medium);
+            padding: 25px;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            margin: 35px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+        }
+
+        .highlight-box h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--rose-deep);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 480px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feature-item {
+            background: var(--white);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.01);
+            border: 1px solid rgba(227, 163, 179, 0.2);
+        }
+
+        .feature-item strong {
+            color: var(--rose-deep);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        /* --- SISTEMA SANFONA (ACCORDION) --- */
+        .accordion-wrapper {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(227, 163, 179, 0.3);
+            overflow: hidden;
+        }
+
+        .accordion-trigger {
+            width: 100%;
+            background: linear-gradient(135deg, #d4af37 0%, #aa7c11 100%);
+            color: var(--white);
+            border: none;
+            padding: 20px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 -3px 0 rgba(0,0,0,0.15);
+        }
+
+        .accordion-trigger:hover {
+            filter: brightness(1.08);
+        }
+
+        .accordion-icon {
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-wrapper.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-wrapper.active .accordion-trigger {
+            background: var(--rose-bg-gradient);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+        }
+
+        .accordion-wrapper.active .accordion-content {
+            max-height: 3000px;
+            transition: max-height 0.8s cubic-bezier(1, 0, 1, 0);
+        }
+
+        .form-interior {
+            padding: 40px 30px;
+            border-top: 1px solid rgba(227, 163, 179, 0.2);
+        }
+
+        @media (max-width: 480px) {
+            .form-interior {
+                padding: 25px 20px;
+            }
+        }
+
+        .form-interior h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            color: var(--rose-deep);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .form-interior .subtitle {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #8c6870;
+            margin-bottom: 30px;
+        }
+
+        /* --- COMPONENTES INTERNOS DO FORMULÁRIO --- */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group.conditional {
+            display: none;
+            background: #fffcfc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px dashed var(--rose-light);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-dark);
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d9c5c9;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background-color: #fffbfb;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--rose-medium);
+            box-shadow: 0 0 0 3px rgba(201, 132, 149, 0.15);
+            background-color: var(--white);
+        }
+
+        .radio-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .radio-option {
+            position: relative;
+        }
+
+        .radio-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .radio-option label {
+            display: block;
+            text-align: center;
+            background: #fffbfb;
+            border: 1px solid #d9c5c9;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            text-transform: none;
+            font-weight: 400;
+            transition: all 0.2s ease;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            background: var(--rose-bg-gradient);
+            color: var(--white);
+            border-color: var(--rose-deep);
+            font-weight: 500;
+        }
+
+        button.btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            color: var(--white);
+            border: none;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        button.btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+            filter: brightness(1.05);
+        }
+
+        /* --- RODAPÉ --- */
+        footer {
+            background: #2b1419;
+            color: #a68d93;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.85rem;
+            border-top: 4px solid var(--rose-deep);
+        }
+
+        .footer-credits {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(166, 141, 147, 0.1);
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-credits a {
+            color: var(--rose-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .footer-credits a:hover {
+            color: var(--white);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="btn-back-container">
+        <a href="https://eumaisempresa.github.io/missaocomaan/index.html" class="btn-back">
+            ← Voltar para o Portal da Igreja
+        </a>
+    </div>
+
+    <header>
+        <div class="logo-container">
+            <img src="imagens/logo-escola-de-ester.png" class="logo-img" alt="Escola de Ester">
+        </div>
+        <h1>Escola de Ester</h1>
+        <p>Gerada no Coração de Deus</p>
+    </header>
+
+    <div class="main-container">
+        
+        <div class="content-section">
+            <h2>O que é a Escola de Ester?</h2>
+            <p>Gerada no Coração de Deus para trazer cura, restauração e edificação para a vida de mulheres que desejam alcançar a plenitude em Deus. A Escola de Ester é uma resposta clara e profunda para o posicionamento e amadurecimento da mulher cristã nos dias de hoje.</p>
+            
+            <p>Através de uma abordagem acolhedora e espiritualmente fundamentada, o curso atua diretamente na reconstrução da identidade, no fortalecimento emocional e na ativação do propósito de cada aluna que passa pelas nossas salas.</p>
+
+            <div class="highlight-box">
+                <h3>Estrutura e Formato</h3>
+                <p style="margin:0; font-size:1rem;">As aulas são totalmente estruturadas de forma modular, dispostas em blocos sequenciais de aprendizado estratégico com encontros dinâmicos que acontecem **uma vez por semana**, facilitando a absorção do conteúdo e a aplicação prática no cotidiano.</p>
+            </div>
+
+            <h2>Pilares do Aprendizado</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <strong>Cura Emocional</strong>
+                    <p style="font-size:0.9rem; margin:0;">Tratamento de feridas do passado e blindagem da mente.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>Restauração</strong>
+                    <p style="font-size:0.9rem; margin:0;">Resgate dos valores fundamentais e da autoimagem correta.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>Edificação</strong>
+                    <p style="font-size:0.9rem; margin:0;">Crescimento espiritual prático para governar no dia a dia.</p>
+                </div>
+                <div class="feature-item">
+                    <strong>Identidade</strong>
+                    <p style="font-size:0.9rem; margin:0;">Ativação do chamado soberano desenhado pelo Criador.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-wrapper" id="formAccordion">
+            <button class="accordion-trigger" onclick="toggleAccordion()">
+                Quero me Inscrever / Abrir Ficha
+                <span class="accordion-icon">▼</span>
+            </button>
+            
+            <div class="accordion-content">
+                <div class="form-interior">
+                    <h3>Ficha de Triagem</h3>
+                    <p class="subtitle">Preencha com atenção todos os campos abaixo para processar sua vaga no sistema.</p>
+                    
+                    <form id="esterForm">
+                        <div class="form-group">
+                            <label for="nome">Nome Completo:</label>
+                            <input type="text" id="nome" required placeholder="Digite seu nome completo">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="whatsapp">Número do WhatsApp:</label>
+                            <input type="text" id="whatsapp" required placeholder="(51) 90000-0000">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nascimento">Data de Nascimento:</label>
+                            <input type="date" id="nascimento" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Estado Civil:</label>
+                            <div class="radio-group">
+                                <div class="radio-option"><input type="radio" id="civil_solteiro" name="estado_civil" value="Solteiro" required><label for="civil_solteiro">Solteira</label></div>
+                                <div class="radio-option"><input type="radio" id="civil_casado" name="estado_civil" value="Casado"><label for="civil_casado">Casada</label></div>
+                                <div class="radio-option"><input type="radio" id="civil_divorciado" name="estado_civil" value="Divorciado"><label for="civil_divorciado">Divorciada</label></div>
+                                <div class="radio-option"><input type="radio" id="civil_viuvo" name="estado_civil" value="Viúvo"><label for="civil_viuvo">Viúva</label></div>
+                                <div class="radio-option"><input type="radio" id="civil_uniao" name="estado_civil" value="União Estável"><label for="civil_uniao">União Estável</label></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="endereco">Qual o seu endereço?</label>
+                            <input type="text" id="endereco" required placeholder="Rua, número, bairro e cidade">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="responsavel">Nome da Esposa / Responsável:</label>
+                            <span style="font-size:0.75rem; color:#8c6870; display:block; margin-top:-5px; margin-bottom:5px;">(Caso não tenha, pode ser do Pai, Mãe, Filho ou Amigo/a)</span>
+                            <input type="text" id="responsavel" required placeholder="Nome do contato de referência">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="whatsapp_responsavel">WhatsApp da Pessoa Mencionada Acima:</label>
+                            <input type="text" id="whatsapp_responsavel" required placeholder="(00) 00000-0000">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Quantos Filhos Possui?</label>
+                            <div class="radio-group">
+                                <div class="radio-option"><input type="radio" id="filhos_0" name="filhos" value="Nenhum" required><label for="filhos_0">Nenhum</label></div>
+                                <div class="radio-option"><input type="radio" id="filhos_1" name="filhos" value="Um"><label for="filhos_1">1 Filho</label></div>
+                                <div class="radio-option"><input type="radio" id="filhos_2" name="filhos" value="Dois"><label for="filhos_2">2 Filhos</label></div>
+                                <div class="radio-option"><input type="radio" id="filhos_3" name="filhos" value="Três"><label for="filhos_3">3 Filhos</label></div>
+                                <div class="radio-option"><input type="radio" id="filhos_4" name="filhos" value="Quatro ou mais"><label for="filhos_4">4 ou mais</label></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="camiseta">Tamanho da sua Camiseta:</label>
+                            <select id="camiseta" required>
+                                <option value="" disabled selected>Selecione o tamanho</option>
+                                <option value="PP">PP</option>
+                                <option value="P">P</option>
+                                <option value="M">M</option>
+                                <option value="G">G</option>
+                                <option value="GG">GG</option>
+                                <option value="G1">G1</option>
+                                <option value="G2">G2</option>
+                                <option value="G3">G3</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="religiao">Qual a sua Religião?</label>
+                            <input type="text" id="religiao" required placeholder="Ex: Evangélica, Católica...">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Frequenta Alguma Igreja?</label>
+                            <div class="radio-group" style="grid-template-columns: 1fr 1fr;">
+                                <div class="radio-option"><input type="radio" id="igreja_sim" name="frequenta_igreja" value="Sim" required onchange="toggleIgrejaField(true)"><label for="igreja_sim">Sim</label></div>
+                                <div class="radio-option"><input type="radio" id="igreja_nao" name="frequenta_igreja" value="Não" onchange="toggleIgrejaField(false)"><label for="igreja_nao">Não</label></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group conditional" id="nome_igreja_container">
+                            <label for="nome_igreja">Qual o nome da igreja onde frequenta?</label>
+                            <input type="text" id="nome_igreja" placeholder="Digite o nome da igreja">
+                        </div>
+
+                        <div class="form-group">
+                            <label_for="como_conheceu">Como conheceu a escola?</label>
+                            <input type="text" id="como_conheceu" required placeholder="Ex: Instagram, Amiga, Cartaz...">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Já fez a Escola de Ester antes?</label>
+                            <div class="radio-group" style="grid-template-columns: 1fr 1fr;">
+                                <div class="radio-option"><input type="radio" id="fez_sim" name="ja_fez" value="Sim" required onchange="toggleAnoField(true)"><label for="fez_sim">Sim</label></div>
+                                <div class="radio-option"><input type="radio" id="fez_nao" name="ja_fez" value="Não" onchange="toggleAnoField(false)"><label for="fez_nao">Não</label></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group conditional" id="ano_escola_container">
+                            <label for="ano_escola">Em qual ano você realizou o curso?</label>
+                            <input type="text" id="ano_escola" placeholder="Ex: 2024">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="motivo">Qual o motivo que está fazendo a escola?</label>
+                            <textarea id="motivo" rows="4" required placeholder="Compartilhe brevemente o seu objetivo..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            Concluir e Enviar via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Escola de Ester. Todos os direitos reservados.</p>
+        <p style="font-size:0.75rem; margin-top:5px; color:#704f56;">Cura, Restauração e Edificação para a Plenitude</p>
+        <div class="footer-credits">
+            Projeto desenvolvido por <a href="https://eumaisempresa.github.io/eumaismissao/" target="_blank" rel="noopener noreferrer">EU+ Missão</a>
+        </div>
+    </footer>
+
+    <script>
+        function toggleAccordion() {
+            const wrapper = document.getElementById('formAccordion');
+            wrapper.classList.toggle('active');
+        }
+
+        function toggleIgrejaField(show) {
+            const container = document.getElementById('nome_igreja_container');
+            const input = document.getElementById('nome_igreja');
+            if (show) {
+                container.style.display = 'block';
+                input.setAttribute('required', 'required');
+            } else {
+                container.style.display = 'none';
+                input.removeAttribute('required');
+                input.value = '';
+            }
+        }
+
+        function toggleAnoField(show) {
+            const container = document.getElementById('ano_escola_container');
+            const input = document.getElementById('ano_escola');
+            if (show) {
+                container.style.display = 'block';
+                input.setAttribute('required', 'required');
+            } else {
+                container.style.display = 'none';
+                input.removeAttribute('required');
+                input.value = '';
+            }
+        }
+
+        document.getElementById('esterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nome = document.getElementById('nome').value.trim();
+            const whatsapp = document.getElementById('whatsapp').value.trim();
+            const nascimento = document.getElementById('nascimento').value;
+            const endereco = document.getElementById('endereco').value.trim();
+            const responsavel = document.getElementById('responsavel').value.trim();
+            const whatsapp_responsavel = document.getElementById('whatsapp_responsavel').value.trim();
+            const camiseta = document.getElementById('camiseta').value;
+            const religiao = document.getElementById('religiao').value.trim();
+            const como_conheceu = document.getElementById('como_conheceu').value.trim();
+            const motivo = document.getElementById('motivo').value.trim();
+
+            const estadoCivilEl = document.querySelector('input[name="estado_civil"]:checked');
+            const estadoCivil = estadoCivilEl ? estadoCivilEl.value : '';
+
+            const iconsFilhosEl = document.querySelector('input[name="filhos"]:checked');
+            const filhos = iconsFilhosEl ? iconsFilhosEl.value : '';
+
+            const frequentaIgrejaEl = document.querySelector('input[name="frequenta_igreja"]:checked');
+            const frequentaIgreja = frequentaIgrejaEl ? frequentaIgrejaEl.value : '';
+            const nomeIgreja = document.getElementById('nome_igreja').value.trim();
+
+            const jaFezEl = document.querySelector('input[name="ja_fez"]:checked');
+            const jaFez = jaFezEl ? jaFezEl.value : '';
+            const anoEscola = document.getElementById('ano_escola').value.trim();
+
+            let dataFormatada = nascimento;
+            if(nascimento) {
+                const partes = nascimento.split('-');
+                if(partes.length === 3) dataFormatada = `${partes[2]}/${partes[1]}/${partes[0]}`;
+            }
+
+            let msg = `*NOVA INSCRIÇÃO: ESCOLA DE ESTER*\n`;
+            msg += `-------------------------------------------\n\n`;
+            msg += `*NOME COMPLETO:* ${nome}\n`;
+            msg += `*NÚMERO DO WHATSAPP:* ${whatsapp}\n`;
+            msg += `*DATA DE NASCIMENTO:* ${dataFormatada}\n`;
+            msg += `*ESTADO CIVIL:* ${estadoCivil}\n`;
+            msg += `*QUAL O SEU ENDEREÇO?* ${endereco}\n\n`;
+            msg += `*NOME DA ESPOSA / RESPONSÁVEL:* ${responsavel}\n`;
+            msg += `*WHATSAPP DA PESSOA MENCIONADA:* ${whatsapp_responsavel}\n\n`;
+            msg += `*QUANTOS FILHOS POSSUI?* ${filhos}\n`;
+            msg += `*TAMANHO DA SUA CAMISETA:* ${camiseta}\n`;
+            msg += `*QUAL A SUA RELIGIÃO:* ${religiao}\n`;
+            msg += `*FREQUENTA ALGUMA IGREJA?* ${frequentaIgreja}\n`;
+            
+            if (frequentaIgreja === 'Sim') {
+                msg += `*NOME DA IGREJA ONDE FREQUENTA:* ${nomeIgreja}\n`;
+            }
+            
+            msg += `*COMO CONHECEU A ESCOLA?* ${como_conheceu}\n`;
+            msg += `*JÁ FEZ A ESCOLA?* ${jaFez}\n`;
+            
+            if (jaFez === 'Sim') {
+                msg += `*EM QUAL ANO?* ${anoEscola}\n`;
+            }
+            
+            msg += `\n*QUAL O MOTIVO QUE ESTÁ FAZENDO A ESCOLA?*\n_${motivo}_`;
+
+            const numeroDestino = "555181474895";
+            const urlFinal = `https://api.whatsapp.com/send?phone=${numeroDestino}&text=${encodeURIComponent(msg)}`;
+
+            window.open(urlFinal, '_blank');
+        });
+    </script>
+</body>
+</html>
