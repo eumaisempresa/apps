@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Crie seu acesso ao Saber+, ambiente de aprendizagem da EU+ Empresa.">
+  <title>Crie seu acesso | Saber+ • EU+ Empresa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --fundo: #060E18;
+      --fundo-card: #0A1624;
+      --fundo-input: #0D1B2B;
+      --dourado: #C4974A;
+      --dourado-claro: #E4BE78;
+      --texto: #EEF0F2;
+      --texto-suave: #9AAABD;
+      --borda: rgba(196, 151, 74, 0.22 );
+      --verde: #25D366;
+      --erro: #FF8B8B;
+      --sombra: 0 24px 70px rgba(0, 0, 0, 0.42);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--fundo); }
+    body {
+      min-height: 100vh;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(196, 151, 74, 0.13), transparent 32rem),
+        radial-gradient(circle at 90% 90%, rgba(22, 74, 112, 0.22), transparent 29rem),
+        var(--fundo);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.55;
+    }
+
+    a { color: inherit; }
+    .page-shell { width: min(100%, 1080px); margin: 0 auto; padding: 34px 20px 26px; }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--borda);
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 13px; text-decoration: none; }
+    .brand-symbol {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--dourado);
+      border-radius: 50%;
+      color: var(--dourado);
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .brand-name { font-family: "Cormorant Garamond", serif; color: var(--dourado-claro); font-size: 27px; font-weight: 600; line-height: 1; }
+    .brand-subtitle { color: var(--texto-suave); font-size: 10px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; margin-top: 5px; }
+    .brand-context { color: var(--texto-suave); font-size: 12px; text-align: right; }
+    .brand-context strong { display: block; color: var(--dourado); font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; }
+
+    main { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 46px; align-items: start; padding: 64px 24px 55px; }
+    .intro { padding-top: 35px; }
+    .eyebrow { color: var(--dourado); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 15px; }
+    h1, h2, h3 { font-family: "Cormorant Garamond", serif; }
+    h1 { max-width: 410px; color: var(--dourado-claro); font-size: clamp(39px, 4.4vw, 56px); font-weight: 600; line-height: 0.97; }
+    .intro > p:not(.eyebrow) { max-width: 410px; color: var(--texto-suave); font-size: 16px; margin-top: 20px; }
+    .benefits { display: grid; gap: 12px; margin-top: 31px; }
+    .benefit { display: flex; align-items: flex-start; gap: 12px; color: #CAD5E1; font-size: 13px; }
+    .benefit i { color: var(--dourado); padding-top: 3px; }
+
+    .form-container { background: rgba(10, 22, 36, 0.95); border: 1px solid var(--borda); border-radius: 12px; box-shadow: var(--sombra); padding: 35px; }
+    .form-heading { margin-bottom: 26px; }
+    .form-heading h2 { color: var(--dourado-claro); font-size: 32px; font-weight: 600; line-height: 1.1; }
+    .form-heading p { color: var(--texto-suave); font-size: 13px; margin-top: 7px; }
+    .field { margin-bottom: 18px; }
+    label { display: block; color: var(--dourado); font-size: 10px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; margin-bottom: 8px; }
+    input {
+      display: block;
+      width: 100%;
+      padding: 13px 14px;
+      background: var(--fundo-input);
+      border: 1px solid rgba(196, 151, 74, 0.2);
+      border-radius: 5px;
+      color: var(--texto);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    input::placeholder { color: #697D90; }
+    input:focus { border-color: var(--dourado); box-shadow: 0 0 0 3px rgba(196, 151, 74, 0.12); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .terms-box { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0 23px; }
+    .terms-box input { width: 17px; height: 17px; min-width: 17px; margin-top: 2px; accent-color: var(--dourado); cursor: pointer; }
+    .terms-box label { color: var(--texto-suave); font-size: 12px; font-weight: 400; line-height: 1.5; letter-spacing: normal; text-transform: none; margin: 0; cursor: pointer; }
+    .terms-box a { color: var(--dourado-claro); font-weight: 600; text-underline-offset: 3px; }
+
+    button, .button-link { display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 50px; padding: 13px 18px; border: 1px solid var(--dourado); border-radius: 5px; cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-decoration: none; text-transform: uppercase; transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease; }
+    button:hover, .button-link:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    button:disabled { cursor: wait; opacity: 0.68; transform: none; }
+    .btn-primary { color: #07101A; background: var(--dourado); }
+    .btn-whatsapp { color: #fff; background: var(--verde); border-color: var(--verde); margin-top: 20px; }
+    .btn-login { color: var(--dourado-claro); background: transparent; }
+
+    .success-step { display: none; text-align: center; }
+    .success-icon { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; background: rgba(37, 211, 102, 0.11); border: 1px solid rgba(37, 211, 102, 0.5); color: var(--verde); font-size: 27px; }
+    .success-step h2 { color: var(--dourado-claro); font-size: 31px; line-height: 1.05; }
+    .success-step > p { color: var(--texto-suave); font-size: 14px; margin: 15px auto 0; max-width: 380px; }
+    .credential-summary { display: grid; gap: 7px; margin: 22px 0 3px; padding: 15px; background: rgba(255,255,255,0.035); border: 1px solid var(--borda); border-radius: 6px; color: var(--texto-suave); font-size: 12px; text-align: left; }
+    .credential-summary strong { color: var(--texto); font-weight: 600; word-break: break-word; }
+    .final-step { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--borda); }
+    .final-step p { color: var(--dourado-claro); font-size: 12px; margin-bottom: 14px; }
+    .feedback { display: none; margin: 15px 0 0; padding: 10px 12px; border: 1px solid rgba(255,139,139,0.5); border-radius: 5px; color: #FFD2D2; background: rgba(255,139,139,0.08); font-size: 12px; }
+
+    footer { border-top: 1px solid var(--borda); padding: 25px 0 3px; }
+    .footer-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 25px; }
+    .footer-title { color: var(--dourado-claro); font-family: "Cormorant Garamond", serif; font-size: 21px; font-weight: 600; }
+    .footer-copy, .footer-label { color: var(--texto-suave); font-size: 12px; }
+    .footer-copy { max-width: 300px; margin-top: 5px; }
+    .footer-label { color: var(--dourado); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+    .footer-links { display: grid; gap: 8px; }
+    .footer-links a { color: var(--texto-suave); font-size: 12px; text-decoration: none; transition: color 0.2s ease; }
+    .footer-links a:hover { color: var(--dourado-claro); }
+    .footer-links i { width: 17px; color: var(--dourado); }
+    .footer-bottom { margin-top: 24px; padding-top: 15px; border-top: 1px solid rgba(196,151,74,0.11); color: #65788A; font-size: 10px; }
+
+    @media (max-width: 820px) {
+      .page-shell { padding: 22px 15px 20px; }
+      .brand-bar { padding-bottom: 20px; }
+      main { grid-template-columns: 1fr; gap: 30px; padding: 40px 4px; }
+      .intro { padding: 0 8px; }
+      .intro > p:not(.eyebrow), h1 { max-width: none; }
+      .form-container { padding: 28px 22px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 19px; }
+    }
+    @media (max-width: 520px) {
+      .brand-context { display: none; }
+      .brand-name { font-size: 25px; }
+      h1 { font-size: 43px; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .form-container { padding: 25px 18px; }
+      .form-heading h2 { font-size: 29px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="brand-bar">
+      <a class="brand-lockup" href="http://eumaisempresa.com.br/" aria-label="EU+ Empresa — página inicial">
+        <span class="brand-symbol">+</span>
+        <span>
+          <span class="brand-name">EU<sup>+</sup> Empresa</span>
+          <span class="brand-subtitle">Ecossistema de soluções inteligentes</span>
+        </span>
+      </a>
+      <div class="brand-context"><strong>AILS</strong>Ambientes Inteligentes Leves</div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="titulo-principal">
+        <p class="eyebrow">Saber+ • Ambiente de aprendizagem</p>
+        <h1 id="titulo-principal">Comece sua jornada de aprendizagem.</h1>
+        <p>Crie seu acesso para conhecer os conteúdos do Saber+, registrar seus insights e avançar no seu ritmo.</p>
+        <div class="benefits" aria-label="Benefícios do cadastro">
+          <div class="benefit"><i class="fa-solid fa-unlock-keyhole" aria-hidden="true"></i><span>Primeiro capítulo liberado para degustação.</span></div>
+          <div class="benefit"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Leitura estruturada, anotações e acompanhamento da sua jornada.</span></div>
+          <div class="benefit"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>Credenciais individuais para acesso ao seu ambiente.</span></div>
+        </div>
+      </section>
+
+      <section class="form-container" aria-labelledby="titulo-cadastro">
+        <div id="boxForm">
+          <div class="form-heading">
+            <h2 id="titulo-cadastro">Crie seu acesso</h2>
+            <p>Preencha seus dados para configurar o seu ambiente Saber+.</p>
+          </div>
+          <form id="formCadastro" novalidate>
+            <div class="field">
+              <label for="nome">Nome completo</label>
+              <input type="text" id="nome" name="nome" placeholder="Como deseja ser identificado(a)" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="whatsapp">WhatsApp com DDD</label>
+                <input type="tel" id="whatsapp" name="whatsapp" placeholder="Ex.: 27999999999" autocomplete="tel" inputmode="numeric" required>
+              </div>
+              <div class="field">
+                <label for="profissao">Profissão</label>
+                <input type="text" id="profissao" name="profissao" placeholder="Ex.: Consultor(a)" autocomplete="organization-title" required>
+              </div>
+            </div>
+            <div class="terms-box">
+              <input type="checkbox" id="aceiteTermos" required>
+              <label for="aceiteTermos">Li e aceito os <a href="http://ails.eumaisempresa.com.br/termos-de-uso/" target="_blank" rel="noopener">Termos de Uso e a Política de Privacidade</a> da plataforma Saber+.</label>
+            </div>
+            <button class="btn-primary" type="submit" id="btnSubmit"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Criar meu acesso</button>
+            <p class="feedback" id="feedback" role="alert"></p>
+          </form>
+        </div>
+
+        <div id="boxSuccess" class="success-step" aria-live="polite">
+          <div class="success-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
+          <h2>Seu ambiente foi criado.</h2>
+          <p>Suas credenciais foram geradas. Guarde-as com segurança para acessar o seu ambiente.</p>
+          <div class="credential-summary">
+            <span>Usuário: <strong id="resEmail">—</strong></span>
+            <span>Senha Provisória: <strong id="resSenha">—</strong></span>
+          </div>
+          <a id="linkWa" href="#" target="_blank" rel="noopener" class="button-link btn-whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Receber credenciais no WhatsApp</a>
+          <div class="final-step">
+            <p><i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i> Já recebeu suas credenciais? Acesse o seu ambiente.</p>
+            <a class="button-link btn-login" href="https://ails.eumaisempresa.com.br/sabermais/login/" target="_blank" rel="noopener">Entrar no ambiente Saber+ <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <div class="footer-title">EU<sup>+</sup> Empresa</div>
+          <p class="footer-copy">Soluções para desenvolver pessoas, negócios e ambientes de aprendizagem mais inteligentes.</p>
+        </div>
+        <div>
+          <p class="footer-label">Precisa de ajuda?</p>
+          <div class="footer-links">
+            <a href="https://wa.me/5527998131806" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp: (27 ) 99813-1806</a>
+            <a href="mailto:brunorsvieira@eumaisempresa.com.br"><i class="fa-regular fa-envelope" aria-hidden="true"></i> brunorsvieira@eumaisempresa.com.br</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-label">Acompanhe</p>
+          <div class="footer-links">
+            <a href="https://www.linkedin.com/company/133754181/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
+            <a href="https://www.instagram.com/eumaisempresa/" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @eumaisempresa</a>
+            <a href="../termos/" target="_blank" rel="noopener"><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Termos de Uso</a>
+          </div>
+        </div>
+      </div>
+      <p class="footer-bottom">© <span id="anoAtual"></span> EU+ Empresa. Todos os direitos reservados.</p>
+    </footer>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwEwvmfIS7cWhkh35Mi8mRNGaVpbz-9wJWZYS6QOa9cmudlRemNvCXfq0iHAR-tD1yE/exec";
+    const URL_LOGIN = "https://ails.eumaisempresa.com.br/sabermais/login/";
+
+    document.getElementById("anoAtual" ).textContent = new Date().getFullYear();
+
+    function exibirFeedback(mensagem) {
+      const feedback = document.getElementById("feedback");
+      feedback.textContent = mensagem;
+      feedback.style.display = "block";
+    }
+
+    function limparFeedback() {
+      const feedback = document.getElementById("feedback");
+      feedback.textContent = "";
+      feedback.style.display = "none";
+    }
+
+    document.getElementById("formCadastro").addEventListener("submit", async function(event) {
+      event.preventDefault();
+      limparFeedback();
+
+      const nome = document.getElementById("nome").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const rawWa = document.getElementById("whatsapp").value.replace(/\D/g, "");
+      const profissao = document.getElementById("profissao").value.trim();
+      const aceiteTermos = document.getElementById("aceiteTermos").checked;
+      const btn = document.getElementById("btnSubmit");
+
+      if (!nome || !email || !rawWa || !profissao) {
+        exibirFeedback("Preencha todos os campos obrigatórios para continuar.");
+        return;
+      }
+      if (rawWa.length < 10 || rawWa.length > 11) {
+        exibirFeedback("Informe um WhatsApp válido, com DDD.");
+        return;
+      }
+      if (!aceiteTermos) {
+        exibirFeedback("É necessário aceitar os Termos de Uso para criar o acesso.");
+        return;
+      }
+
+      const payload = {
+        action: "cadastrarAluno",
+        nome: nome,
+        email: email,
+        whatsapp: rawWa,
+        profissao: profissao,
+        aceiteTermos: true
+      };
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Configurando ambiente...';
+
+      try {
+        // Envio via text/plain para evitar problemas de CORS no Google Apps Script
+        const resposta = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        
+        const resultado = await resposta.json();
+
+        if (!resultado.success) {
+          throw new Error(resultado.error || "Não foi possível concluir o cadastro.");
+        }
+
+        const senhaGerada = resultado.senha || "";
+        
+        document.getElementById("resEmail").textContent = email;
+        document.getElementById("resSenha").textContent = senhaGerada;
+
+        const mensagemWA = [
+          "*SEU ACESSO SABER+ FOI CRIADO!*",
+          "",
+          `Olá, ${nome}!`,
+          "",
+          `Usuário: ${email}`,
+          `Senha Provisória: ${senhaGerada}`,
+          "",
+          `Acesse seu ambiente: ${URL_LOGIN}`,
+          "",
+          "EU+ Empresa | AILS — Ambientes Inteligentes Leves"
+        ].join("\n");
+
+        document.getElementById("linkWa").href = `https://wa.me/55${rawWa}?text=${encodeURIComponent(mensagemWA )}`;
+        document.getElementById("boxForm").style.display = "none";
+        document.getElementById("boxSuccess").style.display = "block";
+      } catch (erro) {
+        exibirFeedback(erro.message || "Falha na conexão. Tente novamente em alguns instantes.");
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Criar meu acesso';
+      }
+    });
+  </script>
+</body>
+</html>
