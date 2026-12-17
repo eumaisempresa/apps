@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Central do Conhecimento EU+ · Painel do Drive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg: #15181D;
+    --surface: #1D222A;
+    --surface-2: #262C36;
+    --line: #333B47;
+    --ink: #ECE8DF;
+    --muted: #8B92A0;
+    --accent: #E3A94D;      /* amber ficha manila */
+    --accent-ink: #2A1E0A;
+    --sage: #6E9C87;        /* produtos/projetos */
+    --blue: #6E8FB8;        /* documentos */
+    --danger: #D9614F;
+    --radius: 10px;
+    --font-display: 'IBM Plex Serif', serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+  *{ box-sizing: border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  button, input, select, textarea{ font-family: inherit; }
+  select, textarea{ width:100%; background:var(--surface-2); border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:11px 12px; font-size:14px; outline:none; }
+  textarea{ resize:vertical; line-height:1.45; }
+  ::selection{ background: var(--accent); color: var(--accent-ink); }
+  a{ color: inherit; }
+
+  /* ---------- LOGIN ---------- */
+  #tela-login{
+    min-height: 100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 24px;
+  }
+  .cartao-login{
+    width:100%;
+    max-width: 380px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px 24px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cartao-login::before{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0;
+    height:6px;
+    background: linear-gradient(90deg, var(--accent), var(--sage), var(--blue));
+  }
+  .selo{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .cartao-login h1{
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    line-height: 1.25;
+  }
+  .cartao-login p.sub{
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 22px;
+  }
+  label{
+    display:block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    letter-spacing: .02em;
+  }
+  input[type="password"], input[type="text"], input[type="search"]{
+    width:100%;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 15px;
+    outline: none;
+  }
+  input:focus{ border-color: var(--accent); box-shadow: 0 0 0 3px rgba(227,169,77,.18); }
+  .campo{ margin-bottom: 16px; }
+  details.avancado{ margin: 4px 0 20px; }
+  details.avancado summary{
+    cursor:pointer;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    list-style: none;
+  }
+  details.avancado summary::-webkit-details-marker{ display:none; }
+  details.avancado[open] summary{ color: var(--accent); }
+  details.avancado .campo{ margin-top: 12px; }
+  .btn{
+    appearance:none;
+    border:none;
+    border-radius: 8px;
+    padding: 13px 18px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor:pointer;
+    width:100%;
+  }
+  .btn-primario{ background: var(--accent); color: var(--accent-ink); }
+  .btn-primario:active{ transform: translateY(1px); }
+  .msg-erro{
+    background: rgba(217,97,79,.12);
+    border: 1px solid rgba(217,97,79,.4);
+    color: #F1A79C;
+    font-size: 13px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    display:none;
+  }
+  .msg-erro.mostrar{ display:block; }
+
+  /* ---------- APP ---------- */
+  #tela-app{ display:none; min-height: 100vh; }
+  header.topo{
+    position: sticky; top:0; z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 16px 0;
+  }
+  .linha-topo{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom: 12px;
+  }
+  .marca{ display:flex; flex-direction:column; }
+  .marca .selo{ margin-bottom: 2px; }
+  .marca h2{ font-family: var(--font-display); font-size: 17px; margin:0; font-weight:600; }
+  .acoes-topo{ display:flex; gap:8px; }
+  .icone-btn{
+    width:36px; height:36px;
+    display:flex; align-items:center; justify-content:center;
+    background: var(--surface);
+    border:1px solid var(--line);
+    border-radius: 8px;
+    color: var(--muted);
+    cursor:pointer;
+    font-size: 16px;
+  }
+  .icone-btn:active{ background: var(--surface-2); }
+  .busca-wrap{ margin-bottom: 12px; }
+  .busca-wrap input{ font-family: var(--font-mono); font-size: 14px; }
+
+  /* abas em formato de ficha/pasta */
+  nav.abas{
+    display:flex;
+    gap: 4px;
+    padding: 0 2px;
+  }
+  nav.abas button{
+    flex:1;
+    appearance:none; border:none; cursor:pointer;
+    background: var(--surface);
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 12.5px;
+    padding: 10px 6px 9px;
+    clip-path: polygon(8% 0, 92% 0, 100% 100%, 0% 100%);
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    transition: transform .15s ease, background .15s ease, color .15s ease;
+    position: relative;
+    top: 4px;
+  }
+  nav.abas button.ativa{
+    background: var(--surface-2);
+    color: var(--ink);
+    top: 0;
+    transform: translateY(0);
+    z-index: 2;
+  }
+  nav.abas button[data-modulo="central"].ativa{ box-shadow: inset 0 3px 0 var(--accent); }
+  nav.abas button[data-modulo="projetos"].ativa{ box-shadow: inset 0 3px 0 #8B7FC4; }
+  nav.abas button[data-modulo="produtos"].ativa{ box-shadow: inset 0 3px 0 var(--sage); }
+  nav.abas button[data-modulo="biblioteca"].ativa{ box-shadow: inset 0 3px 0 var(--blue); }
+
+  main{ padding: 16px; padding-bottom: 90px; }
+
+  .barra-info{
+    display:flex; align-items:center; justify-content:space-between;
+    font-size: 12px; color: var(--muted);
+    margin-bottom: 12px;
+    font-family: var(--font-mono);
+  }
+  .barra-info .refazer{
+    color: var(--accent);
+    cursor:pointer;
+    font-weight: 600;
+  }
+  .barra-acoes{ display:flex; align-items:center; gap:6px; }
+  .mini-acao{ border:1px solid var(--line); background:var(--surface); color:var(--muted); border-radius:6px; padding:6px 8px; font-family:var(--font-mono); font-size:10px; cursor:pointer; white-space:nowrap; }
+  .mini-acao:hover{ border-color:var(--accent); color:var(--accent); }
+  .modal-ajuda{ color:var(--muted); font-size:12px; line-height:1.45; margin:0 0 14px; }
+  .modal-titulo-linha{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .modal-titulo-linha h3{ margin-bottom:0; }
+  .modal-agenda{ max-height:90vh; overflow:auto; }
+  .lista-revisoes{ display:grid; gap:8px; max-height:300px; overflow:auto; margin:12px 0; }
+  .revisao-card{ border:1px solid var(--line); border-left:3px solid var(--sage); background:var(--surface-2); border-radius:8px; padding:10px; }
+  .revisao-card.vencida{ border-left-color:var(--danger); }
+  .revisao-card.concluida{ border-left-color:var(--muted); opacity:.75; }
+  .revisao-topo{ display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+  .revisao-nome{ font-weight:600; font-size:13px; word-break:break-word; }
+  .revisao-data{ font-family:var(--font-mono); font-size:10px; color:var(--accent); white-space:nowrap; }
+  .revisao-meta{ display:flex; gap:5px; flex-wrap:wrap; margin-top:6px; }
+  .revisao-acoes{ display:flex; gap:6px; margin-top:9px; }
+  .revisao-acoes button{ border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:6px; padding:5px 7px; font-family:var(--font-mono); font-size:10px; cursor:pointer; }
+  .revisao-acoes button:hover{ color:var(--accent); border-color:var(--accent); }
+  .form-revisao{ display:none; border-top:1px solid var(--line); padding-top:13px; }
+  .form-revisao.mostrar{ display:block; }
+  .agenda-form-titulo{ font-family:var(--font-display); font-size:16px; margin-bottom:12px; }
+  .agenda-form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  @media (max-width:520px){
+    .barra-acoes{ gap:3px; }
+    .mini-acao{ padding:7px 5px; font-size:9px; }
+    .agenda-form-grid{ grid-template-columns:1fr; }
+  }
+
+  /* cartão de índice (item da lista) */
+  .cartao{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    display:block;
+    text-decoration:none;
+    color: inherit;
+  }
+  .cartao.cor-pastas{ border-left-color: var(--accent); }
+  .cartao.cor-produto{ border-left-color: var(--sage); }
+  .cartao.cor-projeto{ border-left-color: #8B7FC4; }
+  .cartao.cor-doc{ border-left-color: var(--blue); }
+
+  .cartao .titulo{
+    font-weight: 600;
+    font-size: 14.5px;
+    margin-bottom: 3px;
+  }
+  .cartao .caminho{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    word-break: break-word;
+    margin-bottom: 6px;
+  }
+  .cartao .chips{ display:flex; gap:6px; flex-wrap:wrap; }
+  .chip{
+    font-size: 10.5px;
+    font-family: var(--font-mono);
+    padding: 2px 7px;
+    border-radius: 100px;
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--line);
+  }
+
+  details.grupo{ margin-bottom: 14px; }
+  details.grupo > summary{
+    cursor:pointer;
+    list-style:none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--line);
+    margin-bottom: 10px;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+  }
+  details.grupo > summary::-webkit-details-marker{ display:none; }
+  details.grupo > summary .contagem{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  details.arvore-nivel{ margin:0 0 8px; border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; background:rgba(29,34,42,.82); overflow:hidden; }
+  details.arvore-nivel details.arvore-nivel{ margin:8px 0 0; border-left-color:var(--sage); background:rgba(38,44,54,.56); }
+  details.arvore-nivel details.arvore-nivel details.arvore-nivel{ border-left-color:var(--blue); }
+  details.arvore-nivel > summary{ list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 14px; font-weight:600; font-size:14px; }
+  details.arvore-nivel > summary::-webkit-details-marker{ display:none; }
+  .arvore-titulo{ display:flex; align-items:center; gap:8px; min-width:0; }
+  .arvore-resumo-acoes{ display:flex; align-items:center; gap:8px; flex:0 0 auto; }
+  .arvore-resumo-acoes .contagem{ white-space:nowrap; }
+  .arvore-titulo > span:last-child{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .arvore-seta{ display:inline-block; color:var(--accent); font-size:20px; line-height:12px; transform:rotate(0deg); transition:transform .18s ease; }
+  details.arvore-nivel[open] > summary .arvore-seta{ transform:rotate(90deg); }
+  .arvore-conteudo{ padding:0 12px 12px 28px; }
+  .arvore-acesso{ display:inline-block; color:var(--accent); font-family:var(--font-mono); font-size:11px; margin:0 0 9px; text-decoration:none; }
+  .arvore-acesso:hover{ text-decoration:underline; }
+  .arvore-vazia{ color:var(--muted); font-family:var(--font-mono); font-size:11px; padding:8px 0; }
+  .arvore-documentos{ display:grid; gap:6px; margin:8px 0 12px; }
+  .arvore-documento{ display:flex; align-items:center; gap:9px; min-width:0; padding:9px 10px; border:1px solid rgba(196,151,74,.28); border-radius:8px; background:rgba(8,14,24,.48); color:var(--ink); }
+  .arvore-documento-link{ display:flex; align-items:center; gap:9px; min-width:0; flex:1; color:var(--ink); text-decoration:none; }
+  .arvore-documento:hover{ border-color:var(--accent); background:rgba(196,151,74,.10); }
+  .arvore-documento-icone{ flex:0 0 auto; font-size:16px; }
+  .arvore-documento-info{ min-width:0; flex:1; }
+  .arvore-documento-nome{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; font-weight:600; }
+  .arvore-documento-meta{ display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+  .arvore-documento-meta .chip{ font-size:10px; }
+  .arvore-acoes{ display:flex; align-items:center; gap:6px; flex:0 0 auto; }
+  .btn-apontar-ia{ border:1px solid rgba(196,151,74,.58); background:rgba(196,151,74,.10); color:var(--accent); border-radius:6px; padding:6px 8px; font-family:var(--font-mono); font-size:10px; cursor:pointer; white-space:nowrap; }
+  .btn-apontar-ia:hover{ background:var(--accent); color:var(--accent-ink); }
+  .btn-apontar-ia:active{ transform:scale(.97); }
+  .btn-agendar-revisao{ border:1px solid rgba(110,156,135,.58); background:rgba(110,156,135,.10); color:var(--sage); border-radius:6px; padding:6px 8px; font-family:var(--font-mono); font-size:10px; cursor:pointer; white-space:nowrap; }
+  .btn-agendar-revisao:hover{ background:var(--sage); color:#102018; }
+  .btn-agendar-revisao:active{ transform:scale(.97); }
+  .acoes-cabecalho-ia{ display:flex; align-items:center; gap:6px; }
+  .limpar-contexto-ia{ border:1px solid var(--line); background:transparent; color:var(--muted); border-radius:6px; padding:5px 7px; font-family:var(--font-mono); font-size:10px; cursor:pointer; }
+  .contexto-ia-bar{ padding:7px 12px; background:rgba(196,151,74,.08); border-bottom:1px solid var(--line); color:var(--accent); font-family:var(--font-mono); font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  @media (max-width:520px){
+    .btn-apontar-ia, .btn-agendar-revisao{ padding:8px 7px; }
+    .arvore-documento{ align-items:flex-start; }
+    .arvore-acoes{ padding-top:1px; }
+  }
+
+  .vazio{
+    text-align:center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 40px 10px;
+    font-family: var(--font-mono);
+  }
+  .carregando{
+    text-align:center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 30px 10px;
+  }
+
+  /* modal simples (reprocessar / config) */
+  .modal-fundo{
+    display:none;
+    position: fixed; inset:0;
+    background: rgba(10,12,15,.7);
+    z-index: 50;
+    align-items:flex-end;
+    justify-content:center;
+  }
+  .modal-fundo.mostrar{ display:flex; }
+  .modal{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius) var(--radius) 0 0;
+    width:100%;
+    max-width: 480px;
+    padding: 20px;
+    padding-bottom: 28px;
+  }
+  .modal h3{ font-family: var(--font-display); margin:0 0 14px; font-size:17px; }
+  .opcao-modulo{
+    width:100%;
+    text-align:left;
+    background: var(--surface-2);
+    border:1px solid var(--line);
+    color: var(--ink);
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor:pointer;
+    font-size: 14px;
+  }
+  .status-linha{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+    min-height: 16px;
+  }
+  .fechar-modal{
+    display:block;
+    text-align:center;
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 13px;
+    cursor:pointer;
+  }
+
+  @media (min-width: 720px){
+    main{ max-width: 900px; margin: 0 auto; }
+    header.topo{ padding-left: calc(50% - 450px); padding-right: calc(50% - 450px); }
+    .linha-topo{ padding-top:2px; }
+    .chat-input-bar{ max-width: 900px; margin: 0 auto; }
+  }
+
+  /* ---------- ASSISTENTE DE IA FLUTUANTE ---------- */
+  .btn-ia-flutuante{
+    position:fixed; right:18px; bottom:20px; z-index:45;
+    width:58px; height:58px; border-radius:50%; border:1px solid rgba(227,169,77,.8);
+    background:var(--accent); color:var(--accent-ink); box-shadow:0 10px 28px rgba(0,0,0,.35);
+    font-size:25px; cursor:pointer; transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-ia-flutuante:hover{ transform:translateY(-2px); box-shadow:0 14px 32px rgba(0,0,0,.45); }
+  .btn-ia-flutuante:active{ transform:scale(.96); }
+  .painel-ia-flutuante{
+    display:none; position:fixed; right:18px; bottom:88px; z-index:44;
+    width:min(420px, calc(100vw - 28px)); height:min(620px, calc(100vh - 112px));
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    box-shadow:0 18px 50px rgba(0,0,0,.48); overflow:hidden;
+    flex-direction:column;
+  }
+  .painel-ia-flutuante.mostrar{ display:flex; }
+  .cabecalho-ia-flutuante{ display:flex; align-items:center; justify-content:space-between; padding:13px 15px; border-bottom:1px solid var(--line); background:var(--surface-2); }
+  .cabecalho-ia-flutuante strong{ font-family:var(--font-display); font-size:17px; }
+  .fechar-ia{ border:0; background:transparent; color:var(--muted); cursor:pointer; font-size:19px; padding:4px 8px; }
+  .chat-mensagens{ flex:1; min-height:0; overflow-y:auto; }
+  .chat-input-bar{ position:static; display:flex; gap:8px; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--line); z-index:auto; }
+  .chat-input-bar input{ flex:1; min-width:0; }
+  @media (max-width:520px){
+    .painel-ia-flutuante{ right:10px; bottom:78px; width:calc(100vw - 20px); height:min(70vh, 560px); }
+    .btn-ia-flutuante{ right:12px; bottom:14px; width:54px; height:54px; }
+  }
+
+  .chat-mensagens{
+    display:flex; flex-direction:column; gap:10px;
+    padding-bottom: 76px;
+  }
+  .bolha{
+    max-width: 85%;
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .bolha.usuario{
+    align-self:flex-end;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-bottom-right-radius: 2px;
+  }
+  .bolha.ia{
+    align-self:flex-start;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-bottom-left-radius: 2px;
+  }
+  .bolha.ia.carregando{ color: var(--muted); font-style: italic; }
+
+  
+  .btn-enviar-chat{
+    width:44px; height:44px;
+    border-radius:8px; border:none;
+    background: var(--accent); color: var(--accent-ink);
+    font-size:18px; cursor:pointer;
+    flex-shrink:0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== TELA DE LOGIN ===================== -->
+<div id="tela-login">
+  <div class="cartao-login">
+    <div class="selo">Central do Conhecimento EU+</div>
+    <h1>Painel de acesso ao Drive</h1>
+    <p class="sub">Digite a senha para abrir o mapeamento de pastas, produtos, projetos e documentos.</p>
+
+    <div class="msg-erro" id="erro-login"></div>
+
+    <div class="campo">
+      <label for="campo-senha">Senha de acesso</label>
+      <input type="password" id="campo-senha" placeholder="••••••••" autocomplete="current-password" />
+    </div>
+
+        <p class="sub" style="margin-top: 14px; margin-bottom: 0; font-size: 11px;">Conexão oficial configurada para este painel.</p>
+
+
+
+    <button class="btn btn-primario" id="btn-entrar">Entrar</button>
+  </div>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="tela-app">
+  <header class="topo">
+    <div class="linha-topo">
+      <div class="marca">
+        <div class="selo">Central do Conhecimento EU+</div>
+        <h2>Painel do Drive</h2>
+      </div>
+      <div class="acoes-topo">
+        <div class="icone-btn" id="btn-config" title="Configurar conexão">⚙</div>
+        <div class="icone-btn" id="btn-sair" title="Sair">⏻</div>
+      </div>
+    </div>
+    <div class="busca-wrap">
+      <input type="search" id="campo-busca" placeholder="buscar://" />
+    </div>
+    <nav class="abas" aria-label="Áreas da Central">
+      <button class="ativa" data-modulo="central">Central</button>
+      <button data-modulo="projetos">Projetos</button>
+      <button data-modulo="produtos">Produtos</button>
+      <button data-modulo="biblioteca">Biblioteca</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="barra-info">
+      <span id="info-contagem">—</span>
+      <span class="barra-acoes">
+        <button class="mini-acao" id="btn-criar-item" type="button">＋ criar</button>
+        <button class="mini-acao" id="btn-agenda" type="button">▣ agenda</button>
+        <button class="mini-acao refazer" id="btn-reprocessar" type="button">↻ atualizar mapeamento</button>
+      </span>
+    </div>
+    <div id="conteudo"></div>
+  </main>
+
+  <button class="btn-ia-flutuante" id="btn-ia-flutuante" title="Abrir assistente IA" aria-label="Abrir assistente IA">✦</button>
+  <aside class="painel-ia-flutuante" id="painel-ia-flutuante" aria-label="Assistente de IA">
+    <div class="cabecalho-ia-flutuante">
+      <strong>Assistente EU+ IA</strong>
+      <div class="acoes-cabecalho-ia">
+        <button class="limpar-contexto-ia" id="limpar-contexto-ia" type="button" title="Limpar documento ou pasta selecionada">limpar contexto</button>
+        <button class="fechar-ia" id="fechar-ia-flutuante" aria-label="Fechar assistente">×</button>
+      </div>
+    </div>
+    <div class="contexto-ia-bar" id="contexto-ia-bar">Sem documento ou pasta apontado.</div>
+    <div class="chat-mensagens" id="chat-mensagens"></div>
+    <div class="chat-input-bar" id="chat-input-bar">
+      <input type="text" id="campo-chat-ia" placeholder="Pergunte sobre o conteúdo do Drive..." autocomplete="off" />
+      <button class="btn-enviar-chat" id="btn-enviar-ia" aria-label="Enviar pergunta">➤</button>
+    </div>
+  </aside>
+</div>
+
+<!-- ===================== MODAL: REPROCESSAR ===================== -->
+<div class="modal-fundo" id="modal-reprocessar">
+  <div class="modal">
+    <h3>Atualizar mapeamento</h3>
+    <button class="opcao-modulo" data-modulo="tudo">🔄 Atualizar todas as áreas (recomendado)</button>
+    <button class="opcao-modulo" data-modulo="pastas">📁 Central e todas as pastas</button>
+    <button class="opcao-modulo" data-modulo="projetosProdutos">🧩 Projetos e Produtos</button>
+    <button class="opcao-modulo" data-modulo="documental">📄 Biblioteca e documentos</button>
+    <div class="status-linha" id="status-reprocessar"></div>
+    <div class="fechar-modal" id="fechar-modal-reprocessar">fechar</div>
+  </div>
+</div>
+
+<div class="modal-fundo" id="modal-criar-item">
+  <div class="modal">
+    <h3>＋ Criar no Drive</h3>
+    <p class="modal-ajuda" id="destino-criacao">Destino: área atual</p>
+    <div class="campo"><label for="campo-nome-item">Nome</label><input type="text" id="campo-nome-item" placeholder="Ex.: procedimento de revisão" /></div>
+    <div class="campo"><label for="campo-tipo-item">Tipo</label><select id="campo-tipo-item">
+      <option value="pasta">Pasta</option>
+      <option value="documento">Google Docs</option>
+      <option value="planilha">Google Sheets</option>
+      <option value="apresentacao">Google Slides</option>
+      <option value="texto">Arquivo de texto (.txt)</option>
+      <option value="markdown">Markdown (.md)</option>
+    </select></div>
+    <div class="campo" id="campo-conteudo-item-wrap"><label for="campo-conteudo-item">Conteúdo inicial (opcional)</label><textarea id="campo-conteudo-item" rows="4" placeholder="Conteúdo inicial para arquivos de texto..."></textarea></div>
+    <div class="status-linha" id="status-criar-item"></div>
+    <button class="btn btn-primario" id="confirmar-criacao" type="button">Criar arquivo</button>
+    <div class="fechar-modal" id="fechar-modal-criar">cancelar</div>
+  </div>
+</div>
+
+<div class="modal-fundo" id="modal-agenda">
+  <div class="modal modal-agenda">
+    <div class="modal-titulo-linha"><h3>▣ Agenda de revisões</h3><button class="mini-acao" id="btn-nova-revisao" type="button">＋ nova</button></div>
+    <p class="modal-ajuda">As revisões ficam salvas na aba <strong>7.20.11 Agenda Revisões</strong> da planilha do Drive.</p>
+    <div id="lista-revisoes" class="lista-revisoes"><div class="carregando">carregando agenda...</div></div>
+    <div class="form-revisao" id="form-revisao">
+      <div class="agenda-form-titulo" id="titulo-form-revisao">Programar revisão</div>
+      <input type="hidden" id="campo-revisao-id" />
+      <div class="campo"><label for="campo-revisao-fileid">File ID</label><input type="text" id="campo-revisao-fileid" placeholder="ID do arquivo" /></div>
+      <div class="campo"><label for="campo-revisao-arquivo">Arquivo</label><input type="text" id="campo-revisao-arquivo" placeholder="Nome do arquivo" /></div>
+      <div class="agenda-form-grid"><div class="campo"><label for="campo-revisao-data">Data da revisão</label><input type="date" id="campo-revisao-data" /></div><div class="campo"><label for="campo-revisao-periodicidade">Repetir a cada (dias)</label><input type="number" id="campo-revisao-periodicidade" min="0" step="1" placeholder="0 = única" /></div></div>
+      <div class="campo"><label for="campo-revisao-responsavel">Responsável</label><input type="text" id="campo-revisao-responsavel" placeholder="Nome do responsável" /></div>
+      <div class="campo"><label for="campo-revisao-observacoes">Observações</label><textarea id="campo-revisao-observacoes" rows="3" placeholder="O que deve ser conferido..."></textarea></div>
+      <div class="status-linha" id="status-revisao"></div>
+      <button class="btn btn-primario" id="salvar-revisao" type="button">Programar revisão</button>
+      <div class="fechar-modal" id="cancelar-form-revisao">cancelar edição</div>
+    </div>
+    <div class="fechar-modal" id="fechar-modal-agenda">fechar agenda</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- estado / storage ----------
+  const APP_URL = 'https://script.google.com/macros/s/AKfycbzku3SSiKXzRv7Vty_XwSa_-_oz-UwPs0Fnvc7lx8qccYJmQKHDcK_vefN3--SRoRqbHQ/exec';
+  // O módulo IA é um arquivo .gs separado, mas compartilha o mesmo Web App do backend V3.
+  const IA_APP_URL = APP_URL;
+  const LS_TOKEN = 'eudrive_token';
+  const LS_TOKEN_EXP = 'eudrive_token_exp';
+  const LS_IA_TOKEN = 'eudrive_ia_token';
+  const LS_IA_TOKEN_EXP = 'eudrive_ia_token_exp';
+
+  let estado = {
+    url: APP_URL,
+    token: localStorage.getItem(LS_TOKEN) || '',
+    tokenExp: parseInt(localStorage.getItem(LS_TOKEN_EXP) || '0', 10),
+    iaToken: localStorage.getItem(LS_IA_TOKEN) || localStorage.getItem(LS_TOKEN) || '',
+    iaTokenExp: parseInt(localStorage.getItem(LS_IA_TOKEN_EXP) || '0', 10)
+  };
+
+  let cache = { pastas: null, pp: null, doc: null };
+  let abaAtual = 'central';
+  let poller = null;
+  let pastaCriacaoAtual = '';
+  let revisoesCache = [];
+
+  // estado do chat com a IA
+  let historicoChatIA = [];
+  let contextoIA = { fileIds: [], folderIds: [], itens: [] };
+  let chatIniciado = false;
+  let contadorBolha = 0;
+
+  // ---------- elementos ----------
+  const telaLogin = document.getElementById('tela-login');
+  const telaApp = document.getElementById('tela-app');
+  const campoSenha = document.getElementById('campo-senha');
+  
+  const btnEntrar = document.getElementById('btn-entrar');
+  const erroLogin = document.getElementById('erro-login');
+  const campoBusca = document.getElementById('campo-busca');
+  const conteudo = document.getElementById('conteudo');
+  const infoContagem = document.getElementById('info-contagem');
+  const btnSair = document.getElementById('btn-sair');
+  const btnConfig = document.getElementById('btn-config');
+  const btnReprocessar = document.getElementById('btn-reprocessar');
+  const modalReprocessar = document.getElementById('modal-reprocessar');
+  const fecharModalReprocessar = document.getElementById('fechar-modal-reprocessar');
+  const statusReprocessar = document.getElementById('status-reprocessar');
+  const btnCriarItem = document.getElementById('btn-criar-item');
+  const btnAgenda = document.getElementById('btn-agenda');
+  const modalCriarItem = document.getElementById('modal-criar-item');
+  const fecharModalCriar = document.getElementById('fechar-modal-criar');
+  const confirmarCriacao = document.getElementById('confirmar-criacao');
+  const campoNomeItem = document.getElementById('campo-nome-item');
+  const campoTipoItem = document.getElementById('campo-tipo-item');
+  const campoConteudoItem = document.getElementById('campo-conteudo-item');
+  const destinoCriacao = document.getElementById('destino-criacao');
+  const statusCriarItem = document.getElementById('status-criar-item');
+  const modalAgenda = document.getElementById('modal-agenda');
+  const fecharModalAgenda = document.getElementById('fechar-modal-agenda');
+  const btnNovaRevisao = document.getElementById('btn-nova-revisao');
+  const listaRevisoesEl = document.getElementById('lista-revisoes');
+  const formRevisao = document.getElementById('form-revisao');
+  const tituloFormRevisao = document.getElementById('titulo-form-revisao');
+  const campoRevisaoId = document.getElementById('campo-revisao-id');
+  const campoRevisaoFileId = document.getElementById('campo-revisao-fileid');
+  const campoRevisaoArquivo = document.getElementById('campo-revisao-arquivo');
+  const campoRevisaoData = document.getElementById('campo-revisao-data');
+  const campoRevisaoPeriodicidade = document.getElementById('campo-revisao-periodicidade');
+  const campoRevisaoResponsavel = document.getElementById('campo-revisao-responsavel');
+  const campoRevisaoObservacoes = document.getElementById('campo-revisao-observacoes');
+  const statusRevisao = document.getElementById('status-revisao');
+  const salvarRevisao = document.getElementById('salvar-revisao');
+  const cancelarFormRevisao = document.getElementById('cancelar-form-revisao');
+  const chatMensagensEl = document.getElementById('chat-mensagens');
+  const campoChatIA = document.getElementById('campo-chat-ia');
+  const btnEnviarIA = document.getElementById('btn-enviar-ia');
+  const btnIAFlutuante = document.getElementById('btn-ia-flutuante');
+  const painelIAFlutuante = document.getElementById('painel-ia-flutuante');
+  const btnFecharIAFlutuante = document.getElementById('fechar-ia-flutuante');
+  const btnLimparContextoIA = document.getElementById('limpar-contexto-ia');
+  const contextoIAEl = document.getElementById('contexto-ia-bar');
+
+  // ---------- helpers ----------
+  function normalizar(txt){
+    return String(txt == null ? '' : txt)
+      .toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function sessaoValida(){
+    return estado.token && estado.tokenExp > Date.now();
+  }
+
+  function appConfigurada(url){
+    return url && url.indexOf('COLE_A_URL_') !== 0;
+  }
+
+  async function chamarEndpoint(url, action, token, payload){
+    if (!appConfigurada(url)){
+      throw new Error('A URL do Apps Script ainda não foi configurada no HTML.');
+    }
+    const query = new URLSearchParams();
+    const corpo = Object.assign({ action: action, token: token || '' }, payload || {});
+    Object.keys(corpo).forEach(chave => {
+      const valor = corpo[chave];
+      query.set(chave, valor != null && typeof valor === 'object' ? JSON.stringify(valor) : String(valor == null ? '' : valor));
+    });
+    const endpoint = url + (url.indexOf('?') >= 0 ? '&' : '?') + query.toString();
+    let resposta;
+    try{
+      resposta = await fetch(endpoint, {
+        method: 'GET',
+        mode: 'cors',
+        credentials: 'omit',
+        cache: 'no-store',
+        headers: { 'Accept': 'application/json' }
+      });
+    } catch (erro){
+      throw new Error('Não foi possível acessar o Apps Script por GET. Verifique se o Web App está implantado como “Qualquer pessoa”.');
+    }
+    const texto = await resposta.text();
+    let dados;
+    try { dados = JSON.parse(texto); }
+    catch (erro) { throw new Error('O Apps Script respondeu em formato inválido. Faça o redeploy da versão atual.'); }
+    if (!resposta.ok || dados.ok === false && action === 'health'){
+      throw new Error(dados.erro || ('Resposta HTTP ' + resposta.status));
+    }
+    return dados;
+  }
+
+  let renovandoSessao = null;
+
+  async function renovarSessao(){
+    if (renovandoSessao) return renovandoSessao;
+    const senha = window.prompt('Sua sessão expirou. Digite a senha para continuar:');
+    if (!senha) throw new Error('Sessão expirada. Faça login novamente.');
+    renovandoSessao = (async () => {
+      const r = await chamarEndpoint(APP_URL, 'login', '', { senha });
+      if (!r.ok) throw new Error(r.erro || 'Não foi possível renovar a sessão.');
+      estado.token = r.token;
+      estado.tokenExp = Date.now() + (5.5 * 60 * 60 * 1000);
+      localStorage.setItem(LS_TOKEN, estado.token);
+      localStorage.setItem(LS_TOKEN_EXP, String(estado.tokenExp));
+      try {
+        const ria = await chamarEndpoint(IA_APP_URL, 'login', '', { senha });
+        if (ria.ok){
+          estado.iaToken = ria.token;
+          estado.iaTokenExp = Date.now() + (5.5 * 60 * 60 * 1000);
+          localStorage.setItem(LS_IA_TOKEN, estado.iaToken);
+          localStorage.setItem(LS_IA_TOKEN_EXP, String(estado.iaTokenExp));
+        }
+      } catch(e){ console.warn('Não foi possível renovar a sessão da IA:', e.message); }
+      return r;
+    })().finally(() => { renovandoSessao = null; });
+    return renovandoSessao;
+  }
+
+  async function chamarApi(action, payload){
+    let resposta = await chamarEndpoint(APP_URL, action, estado.token, payload);
+    if (resposta && resposta.ok === false && /sessão expirada/i.test(resposta.erro || '')) {
+      await renovarSessao();
+      resposta = await chamarEndpoint(APP_URL, action, estado.token, payload);
+    }
+    return resposta;
+  }
+
+  async function chamarIA(action, payload){
+    let resposta = await chamarEndpoint(IA_APP_URL, action, estado.iaToken, payload);
+    if (resposta && resposta.ok === false && /sessão expirada/i.test(resposta.erro || '')) {
+      await renovarSessao();
+      resposta = await chamarEndpoint(IA_APP_URL, action, estado.iaToken, payload);
+    }
+    return resposta;
+  }
+
+  function linhasParaObjetos(dados){
+    if (!dados || !dados.headers) return [];
+    return dados.rows.map(linha => {
+      const obj = {};
+      dados.headers.forEach((h, i) => { obj[h] = linha[i]; });
+      return obj;
+    });
+  }
+
+  // ---------- login ----------
+  async function tentarEntrar(){
+    erroLogin.classList.remove('mostrar');
+    const senha = campoSenha.value.trim();
+
+    if (!senha){
+      erroLogin.textContent = 'Digite a senha de acesso.';
+      erroLogin.classList.add('mostrar');
+      return;
+    }
+
+    btnEntrar.textContent = 'Entrando...';
+    btnEntrar.disabled = true;
+    try{
+      const r = await chamarApi('login', { senha });
+      if (r.ok){
+        estado.token = r.token;
+        estado.tokenExp = Date.now() + (5.5 * 60 * 60 * 1000);
+        localStorage.setItem(LS_TOKEN, estado.token);
+        localStorage.setItem(LS_TOKEN_EXP, String(estado.tokenExp));
+        if (appConfigurada(IA_APP_URL)){
+          try{
+            const ria = await chamarEndpoint(IA_APP_URL, 'login', '', { senha });
+            if (ria.ok){
+              estado.iaToken = ria.token;
+              estado.iaTokenExp = Date.now() + (5.5 * 60 * 60 * 1000);
+              localStorage.setItem(LS_IA_TOKEN, estado.iaToken);
+              localStorage.setItem(LS_IA_TOKEN_EXP, String(estado.iaTokenExp));
+            }
+          } catch(iaErro){
+            console.warn('IA não autenticada:', iaErro.message);
+          }
+        }
+        campoSenha.value = '';
+        abrirApp();
+      } else {
+        erroLogin.textContent = r.erro || 'Não foi possível entrar.';
+        erroLogin.classList.add('mostrar');
+      }
+    } catch(e){
+      erroLogin.textContent = 'Erro de conexão: ' + e.message;
+      erroLogin.classList.add('mostrar');
+    } finally {
+      btnEntrar.textContent = 'Entrar';
+      btnEntrar.disabled = false;
+    }
+  }
+
+  function sair(){
+    fecharIAFlutuante();
+    estado.token = '';
+    estado.tokenExp = 0;
+    estado.iaToken = '';
+    estado.iaTokenExp = 0;
+    localStorage.removeItem(LS_TOKEN);
+    localStorage.removeItem(LS_TOKEN_EXP);
+    localStorage.removeItem(LS_IA_TOKEN);
+    localStorage.removeItem(LS_IA_TOKEN_EXP);
+    cache = { pastas: null, pp: null, doc: null };
+    telaApp.style.display = 'none';
+    telaLogin.style.display = 'flex';
+  }
+
+  async function verificarPermissoesPainel(){
+    try{
+      const r = await chamarApi('verificarPermissoes', {});
+      if (!r.ok || !r.dados) return;
+      const d = r.dados;
+      const avisos = [];
+      if (!d.driveLeitura) avisos.push('A conta da implantação não consegue ler as pastas do Drive.');
+      if (!d.planilha) avisos.push('A planilha base não pôde ser aberta.');
+      if (d.diagnostico && d.diagnostico.usaFallbackSeguro) avisos.push('A propriedade SPREADSHEET_ID contém um valor inválido; o sistema está usando o ID base confirmado. Remova o e-mail dessa propriedade.');
+      if (avisos.length) alert(avisos.join('\n\n'));
+    } catch(e){ console.warn('Diagnóstico de permissões indisponível:', e.message); }
+  }
+
+  function abrirApp(){
+    telaLogin.style.display = 'none';
+    telaApp.style.display = 'block';
+    verificarPermissoesPainel();
+    carregarAba(abaAtual, false);
+  }
+
+  // ---------- carregamento de abas ----------
+  async function carregarAba(modulo, forcar){
+    abaAtual = modulo;
+    document.body.dataset.aba = modulo;
+    document.querySelectorAll('nav.abas button').forEach(b=>{
+      b.classList.toggle('ativa', b.dataset.modulo === modulo);
+    });
+
+    if (modulo === 'ia'){
+      abrirIAFlutuante();
+      return;
+    }
+
+    campoBusca.value = '';
+
+    const chaveCache = modulo === 'central' ? 'pastas' : ((modulo === 'projetos' || modulo === 'produtos') ? 'pp' : 'doc');
+    if (cache[chaveCache] && !forcar){
+      renderizarAba(modulo);
+      return;
+    }
+
+    conteudo.innerHTML = '<div class="carregando">carregando dados...</div>';
+    try{
+      let acao = modulo === 'central' ? 'getPastas' : ((modulo === 'projetos' || modulo === 'produtos') ? 'getProjetosProdutos' : 'getDocumentos');
+      const r = await chamarApi(acao, {});
+      if (!r.ok){
+        if (r.erro && r.erro.indexOf('Sessão') !== -1){ sair(); return; }
+        conteudo.innerHTML = '<div class="vazio">Erro ao carregar: ' + (r.erro||'desconhecido') + '</div>';
+        return;
+      }
+      cache[chaveCache] = linhasParaObjetos(r.dados);
+      renderizarAba(modulo);
+    } catch(e){
+      conteudo.innerHTML = '<div class="vazio">Erro de conexão: ' + e.message + '</div>';
+    }
+  }
+
+  function itensFiltrados(lista, termo){
+    if (!termo) return lista;
+    const t = normalizar(termo);
+    return lista.filter(obj => Object.values(obj).some(v => normalizar(v).indexOf(t) !== -1));
+  }
+
+  function renderizarAba(modulo){
+    const termo = campoBusca.value.trim();
+    if (modulo === 'central') renderPastas(itensFiltrados(cache.pastas || [], termo));
+    if (modulo === 'projetos') renderAreaHierarquica((cache.pp || []).filter(x => normalizar(x['Categoria']).indexOf('projeto') === 0).filter(x => itensFiltrados([x], termo).length), 'Projetos', 'pastas');
+    if (modulo === 'produtos') renderAreaHierarquica((cache.pp || []).filter(x => normalizar(x['Categoria']).indexOf('produto') === 0).filter(x => itensFiltrados([x], termo).length), 'Produtos', 'pastas');
+    if (modulo === 'biblioteca') renderAreaHierarquica((cache.doc || []).filter(x => normalizar(x['Categoria']) === 'biblioteca').filter(x => itensFiltrados([x], termo).length), 'Biblioteca', 'documentos');
+  }
+
+  function renderPastas(lista){
+    infoContagem.textContent = lista.length + ' pasta(s)';
+    if (!lista.length){ conteudo.innerHTML = '<div class="vazio">Nenhuma pasta encontrada.</div>'; return; }
+    const arvore = construirArvorePastas(lista);
+    conteudo.innerHTML = renderNosPastas(arvore, 0);
+  }
+
+  function arquivosDoItem(item){
+    const bruto = item && (item['Arquivos'] || item['Files'] || item['arquivos']);
+    if (!bruto) return [];
+    if (Array.isArray(bruto)) return bruto;
+    try {
+      const lido = JSON.parse(String(bruto));
+      return Array.isArray(lido) ? lido : [];
+    } catch(e){ return []; }
+  }
+
+  function iconeDocumento(mime){
+    const tipo = normalizar(mime || '');
+    if (tipo.indexOf('spreadsheet') !== -1 || tipo.indexOf('excel') !== -1) return '📊';
+    if (tipo.indexOf('document') !== -1 || tipo.indexOf('word') !== -1) return '📄';
+    if (tipo.indexOf('presentation') !== -1 || tipo.indexOf('powerpoint') !== -1) return '📽️';
+    if (tipo.indexOf('pdf') !== -1) return '📕';
+    if (tipo.indexOf('script') !== -1 || tipo.indexOf('javascript') !== -1) return '🧩';
+    return '📎';
+  }
+
+  function documentoId(doc){ return doc && (doc.id || doc.fileId || doc['ID'] || doc['File ID'] || ''); }
+  function documentoNome(doc){ return (doc && (doc.name || doc['Nome'] || 'Documento sem nome')); }
+  function documentoUrl(doc){ return (doc && (doc.url || doc['URL'] || '#')); }
+  function documentoTipo(doc){ return (doc && (doc.mimeType || doc['Tipo'] || doc['MIME Type'] || 'arquivo')); }
+  function documentoData(doc){ return (doc && (doc.lastUpdated || doc['Última Modificação'] || '')); }
+  function botaoApontarIA(tipo, id, nome){
+    if (!id) return '';
+    return '<button type="button" class="btn-apontar-ia" data-ia-tipo="' + escapar(tipo) + '" data-ia-id="' + escapar(id) + '" data-ia-nome="' + escapar(nome || '') + '" title="Enviar este item para a IA">✦ IA</button>';
+  }
+  function botaoAgendarRevisao(doc){
+    const id = documentoId(doc);
+    if (!id) return '';
+    return '<button type="button" class="btn-agendar-revisao" data-revisao-file-id="' + escapar(id) + '" data-revisao-nome="' + escapar(documentoNome(doc)) + '" title="Programar revisão deste arquivo">⏱ revisão</button>';
+  }
+  function renderDocumentosDaPasta(documentos){
+    if (!documentos || !documentos.length) return '';
+    return '<div class="arvore-documentos" aria-label="Documentos desta pasta">' + documentos.map(doc => `
+      <div class="arvore-documento">
+        <a class="arvore-documento-link" href="${documentoUrl(doc)}" target="_blank" rel="noopener">
+          <span class="arvore-documento-icone">${iconeDocumento(documentoTipo(doc))}</span>
+          <span class="arvore-documento-info">
+            <span class="arvore-documento-nome">${escapar(documentoNome(doc))}</span>
+            <span class="arvore-documento-meta"><span class="chip">${escapar(documentoTipo(doc))}</span>${documentoData(doc) ? '<span class="chip">'+escapar(documentoData(doc))+'</span>' : ''}</span>
+          </span>
+        </a>
+        <span class="arvore-acoes">${botaoApontarIA('documento', documentoId(doc), documentoNome(doc))}${botaoAgendarRevisao(doc)}</span>
+      </div>`).join('') + '</div>';
+  }
+
+  function construirArvorePastas(lista){
+    const porId = {};
+    const raizes = [];
+    lista.forEach((item, index) => {
+      const id = item['ID'] || item['ID da Pasta'] || item['Folder ID'] || item['id'] || ('linha-' + index);
+      porId[id] = { item, id, filhos: [], documentos: arquivosDoItem(item) };
+    });
+    Object.values(porId).forEach(node => {
+      const item = node.item;
+      const pai = item['ID da Pasta Pai'] || item['Parent ID'] || item['parentId'] || item['ID Pai'] || '';
+      if (pai && porId[pai] && pai !== node.id) porId[pai].filhos.push(node);
+      else raizes.push(node);
+    });
+    const ordenar = nodes => {
+      nodes.sort((a,b) => normalizar(a.item['Nome']).localeCompare(normalizar(b.item['Nome']), 'pt-BR'));
+      nodes.forEach(n => ordenar(n.filhos));
+      return nodes;
+    };
+    return ordenar(raizes);
+  }
+
+  function renderNosPastas(nodes, nivel){
+    return nodes.map(node => {
+      const p = node.item;
+      const nome = p['Nome'] || 'Pasta sem nome';
+      const documentos = renderDocumentosDaPasta(node.documentos);
+      const filhos = node.filhos.length ? renderNosPastas(node.filhos, nivel + 1) : '';
+      const total = node.filhos.length + node.documentos.length;
+      const vazio = total ? '' : '<div class="arvore-vazia">Nenhum documento ou subpasta neste nível.</div>';
+      const aberto = nivel === 0 ? ' open' : '';
+      return `
+        <details class="arvore-nivel"${aberto}>
+          <summary>
+            <span class="arvore-titulo"><span class="arvore-seta">›</span><span>📁</span>${escapar(nome)}</span>
+            <span class="arvore-resumo-acoes">${botaoApontarIA('pasta', p['ID'] || p['ID da Pasta'] || '', nome)}<span class="contagem">${total} ${total === 1 ? 'item' : 'itens'}</span></span>
+          </summary>
+          <div class="arvore-conteudo">
+            <a class="arvore-acesso" href="${p['URL'] || '#'}" target="_blank" rel="noopener">Abrir esta pasta no Drive ↗</a>
+            ${documentos}${filhos}${vazio}
+          </div>
+        </details>`;
+    }).join('');
+  }
+
+  function renderAreaHierarquica(lista, nomeArea, tipo){
+    infoContagem.textContent = lista.length + (tipo === 'documentos' ? ' arquivo(s)' : ' pasta(s)');
+    if (!lista.length){ conteudo.innerHTML = '<div class="vazio">Nenhum item encontrado em ' + escapar(nomeArea) + '.</div>'; return; }
+    const arvore = construirArvoreArea(lista, nomeArea, tipo);
+    conteudo.innerHTML = renderNosArea(arvore, 0, tipo);
+  }
+
+  const IDS_AREAS = {
+    'Central': '1UtaFesyapHJNfbwepHIiyc24JxvW8sOu',
+    'Projetos': '1Y2C_uo8FTmoZLjlQ334ItARmAlNWILBM',
+    'Produtos': '1AnxVudPSWc6fTWC5i_SP7l06OtSgjKOI',
+    'Biblioteca': '10eqbDhv6axJftLlnpI4ASiUsy_nzOj3n'
+  };
+
+  function construirArvoreArea(lista, nomeArea, tipo){
+    const raiz = { nome: nomeArea, id: IDS_AREAS[nomeArea] || '', url: '', filhos: [], documentos: [] };
+    const porCaminho = { '': raiz };
+    lista.forEach((item, index) => {
+      let caminho = String(item['Caminho Completo'] || item['Pasta (Nome)'] || '').trim();
+      const partes = caminho.split(' / ').filter(Boolean);
+      if (partes.length && normalizar(partes[0]) === normalizar(nomeArea)) partes.shift();
+      let atual = raiz;
+      let acumulado = '';
+      if (tipo === 'documentos'){
+        const pastaNome = String(item['Pasta (Nome)'] || '').trim();
+        const pastaPartes = partes.length ? partes : (pastaNome && normalizar(pastaNome) !== normalizar(nomeArea) ? [pastaNome] : []);
+        pastaPartes.forEach(parte => {
+          acumulado += '/' + parte;
+          if (!porCaminho[acumulado]) porCaminho[acumulado] = { nome: parte, id: item['Pasta ID'] || '', url: item['Pasta URL'] || '', filhos: [], documentos: [] };
+          if (!porCaminho[acumulado].id && item['Pasta ID']) porCaminho[acumulado].id = item['Pasta ID'];
+          if (!porCaminho[acumulado].url && item['Pasta URL']) porCaminho[acumulado].url = item['Pasta URL'];
+          if (atual.filhos.indexOf(porCaminho[acumulado]) === -1) atual.filhos.push(porCaminho[acumulado]);
+          atual = porCaminho[acumulado];
+        });
+        atual.documentos.push(item);
+      } else {
+        partes.forEach(parte => {
+          acumulado += '/' + parte;
+          if (!porCaminho[acumulado]) porCaminho[acumulado] = { nome: parte, id: '', url: '', filhos: [], documentos: [], item: null };
+          if (atual.filhos.indexOf(porCaminho[acumulado]) === -1) atual.filhos.push(porCaminho[acumulado]);
+          atual = porCaminho[acumulado];
+        });
+        atual.item = item;
+        atual.id = item['ID'] || atual.id || '';
+        atual.url = item['URL'] || atual.url || '';
+        atual.documentos = (atual.documentos || []).concat(arquivosDoItem(item));
+      }
+    });
+    const ordenar = node => {
+      node.filhos.sort((a,b) => normalizar(a.nome).localeCompare(normalizar(b.nome), 'pt-BR'));
+      node.documentos.sort((a,b) => normalizar(documentoNome(a)).localeCompare(normalizar(documentoNome(b)), 'pt-BR'));
+      node.filhos.forEach(ordenar);
+      return node;
+    };
+    return ordenar(raiz);
+  }
+
+  function renderNosArea(node, nivel, tipo){
+    const total = node.filhos.length + node.documentos.length;
+    const aberto = nivel === 0 ? ' open' : '';
+    const conteudoDocs = renderDocumentosDaPasta(node.documentos);
+    const filhos = node.filhos.map(filho => renderNosArea(filho, nivel + 1, tipo)).join('');
+    const acesso = node.url ? '<a class="arvore-acesso" href="' + node.url + '" target="_blank" rel="noopener">Abrir esta pasta no Drive ↗</a>' : '';
+    const apontar = node.id ? botaoApontarIA('pasta', node.id, node.nome) : '';
+    return `
+      <details class="arvore-nivel"${aberto}>
+        <summary><span class="arvore-titulo"><span class="arvore-seta">›</span><span>📁</span>${escapar(node.nome)}</span><span class="arvore-resumo-acoes">${apontar}<span class="contagem">${total} ${total === 1 ? 'item' : 'itens'}</span></span></summary>
+        <div class="arvore-conteudo">${acesso}${conteudoDocs}${filhos || (!conteudoDocs ? '<div class="arvore-vazia">Nenhum item neste nível.</div>' : '')}</div>
+      </details>`;
+  }
+
+  function renderProjetosProdutos(lista){
+    infoContagem.textContent = lista.length + ' item(ns)';
+    if (!lista.length){ conteudo.innerHTML = '<div class="vazio">Nenhum item encontrado.</div>'; return; }
+
+    const grupos = {};
+    lista.forEach(item => {
+      const chave = item['Categoria'] + ' | ' + item['Produto/Projeto (Raiz)'];
+      if (!grupos[chave]) grupos[chave] = { categoria: item['Categoria'], raiz: item['Produto/Projeto (Raiz)'], itens: [] };
+      grupos[chave].itens.push(item);
+    });
+
+    conteudo.innerHTML = Object.values(grupos).map(g => `
+      <details class="grupo" open>
+        <summary>
+          <span>${g.categoria === 'Produto' ? '🧩' : '📌'} ${escapar(g.raiz)}</span>
+          <span class="contagem">${g.itens.length}</span>
+        </summary>
+        ${g.itens.map(it => `
+          <a class="cartao ${g.categoria === 'Produto' ? 'cor-produto' : 'cor-projeto'}" href="${it['URL']||'#'}" target="_blank" rel="noopener">
+            <div class="titulo">${escapar(it['Nome'])}</div>
+            <div class="caminho">${escapar(it['Caminho Completo'])}</div>
+            <div class="chips">
+              <span class="chip">${escapar(g.categoria)}</span>
+              <span class="chip">${escapar(it['Última Modificação'])}</span>
+            </div>
+          </a>
+        `).join('')}
+      </details>
+    `).join('');
+  }
+
+  function renderDocumentos(lista){
+    infoContagem.textContent = lista.length + ' arquivo(s)';
+    if (!lista.length){ conteudo.innerHTML = '<div class="vazio">Nenhum documento encontrado.</div>'; return; }
+
+    const grupos = {};
+    lista.forEach(item => {
+      const chave = item['Categoria'];
+      if (!grupos[chave]) grupos[chave] = [];
+      grupos[chave].push(item);
+    });
+
+    conteudo.innerHTML = Object.keys(grupos).map(cat => `
+      <details class="grupo" open>
+        <summary>
+          <span>📁 ${escapar(cat)}</span>
+          <span class="contagem">${grupos[cat].length}</span>
+        </summary>
+        ${grupos[cat].map(doc => `
+          <a class="cartao cor-doc" href="${doc['URL']||'#'}" target="_blank" rel="noopener">
+            <div class="titulo">${escapar(doc['Nome'])}</div>
+            <div class="caminho">${escapar(doc['Pasta (Nome)'])}</div>
+            <div class="chips">
+              <span class="chip">${escapar(doc['Tipo'])}</span>
+              ${doc['Subcategoria'] ? '<span class="chip">'+escapar(doc['Subcategoria'])+'</span>' : ''}
+              <span class="chip">${escapar(doc['Tamanho (MB)'])} MB</span>
+              <span class="chip">${escapar(doc['Última Modificação'])}</span>
+            </div>
+          </a>
+        `).join('')}
+      </details>
+    `).join('');
+  }
+
+  function escapar(txt){
+    const d = document.createElement('div');
+    d.textContent = txt == null ? '' : String(txt);
+    return d.innerHTML;
+  }
+
+  // ---------- criação e agenda ----------
+  function dataHojeFrontend(){
+    const d = new Date();
+    return d.toISOString().slice(0, 10);
+  }
+  function dataAmanhaFrontend(){
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    return d.toISOString().slice(0, 10);
+  }
+  function abrirModalCriacao(parentId, parentName){
+    const areaIds = { central: IDS_AREAS.Central, projetos: IDS_AREAS.Projetos, produtos: IDS_AREAS.Produtos, biblioteca: IDS_AREAS.Biblioteca };
+    pastaCriacaoAtual = parentId || areaIds[abaAtual] || IDS_AREAS.Central;
+    destinoCriacao.textContent = 'Destino: ' + (parentName || abaAtual) + ' · os dados serão criados no Drive';
+    campoNomeItem.value = '';
+    campoConteudoItem.value = '';
+    campoTipoItem.value = 'pasta';
+    campoConteudoItem.parentElement.style.display = 'none';
+    statusCriarItem.textContent = '';
+    modalCriarItem.classList.add('mostrar');
+    setTimeout(() => campoNomeItem.focus(), 100);
+  }
+  function fecharModalCriacao(){ modalCriarItem.classList.remove('mostrar'); }
+  async function criarItemFrontend(){
+    const nome = campoNomeItem.value.trim();
+    if (!nome){ statusCriarItem.textContent = 'Informe um nome.'; return; }
+    confirmarCriacao.disabled = true;
+    statusCriarItem.textContent = 'Criando no Drive...';
+    try{
+      const r = await chamarApi('criarItem', { name: nome, parentId: pastaCriacaoAtual, type: campoTipoItem.value, content: campoConteudoItem.value });
+      if (!r.ok) throw new Error(r.erro || 'Não foi possível criar o item.');
+      statusCriarItem.textContent = 'Criado: ' + (r.dados && r.dados.nome ? r.dados.nome : nome);
+      cache = { pastas: null, pp: null, doc: null };
+      setTimeout(() => { fecharModalCriacao(); carregarAba(abaAtual, true); }, 600);
+    } catch(e){
+      statusCriarItem.textContent = e.message.indexOf('PERMISSAO_DRIVE_ESCRITA') >= 0
+        ? 'A implantação ainda não recebeu escrita no Drive. No Apps Script, execute autorizarDriveEscrita, conceda a permissão, salve e publique uma Nova versão como proprietário.'
+        : 'Erro: ' + e.message;
+    }
+    finally { confirmarCriacao.disabled = false; }
+  }
+  function abrirModalAgenda(){
+    modalAgenda.classList.add('mostrar');
+    carregarAgenda();
+  }
+  function fecharAgenda(){
+    modalAgenda.classList.remove('mostrar');
+    formRevisao.classList.remove('mostrar');
+  }
+  function limparFormularioRevisao(){
+    campoRevisaoId.value = '';
+    campoRevisaoFileId.value = '';
+    campoRevisaoArquivo.value = '';
+    campoRevisaoData.value = dataAmanhaFrontend();
+    campoRevisaoPeriodicidade.value = '';
+    campoRevisaoResponsavel.value = '';
+    campoRevisaoObservacoes.value = '';
+    campoRevisaoFileId.disabled = false;
+    campoRevisaoArquivo.disabled = false;
+    tituloFormRevisao.textContent = 'Programar revisão';
+    salvarRevisao.textContent = 'Programar revisão';
+    statusRevisao.textContent = '';
+  }
+  function abrirFormularioRevisao(item){
+    limparFormularioRevisao();
+    if (item){
+      campoRevisaoId.value = item['ID da Revisão'] || '';
+      campoRevisaoFileId.value = item['File ID'] || '';
+      campoRevisaoArquivo.value = item['Arquivo'] || '';
+      campoRevisaoData.value = String(item['Data da Revisão'] || '').slice(0, 10);
+      campoRevisaoPeriodicidade.value = item['Periodicidade (dias)'] || '';
+      campoRevisaoResponsavel.value = item['Responsável'] || '';
+      campoRevisaoObservacoes.value = item['Observações'] || '';
+      campoRevisaoFileId.disabled = true;
+      campoRevisaoArquivo.disabled = true;
+      tituloFormRevisao.textContent = 'Editar revisão';
+      salvarRevisao.textContent = 'Salvar alterações';
+    }
+    formRevisao.classList.add('mostrar');
+    setTimeout(() => (item ? campoRevisaoData : campoRevisaoFileId).focus(), 80);
+  }
+  function abrirAgendaParaDocumento(fileId, nome){
+    modalAgenda.classList.add('mostrar');
+    abrirFormularioRevisao({ 'File ID': fileId, 'Arquivo': nome, 'Data da Revisão': dataAmanhaFrontend() });
+    carregarAgenda();
+  }
+  function renderListaRevisoes(lista){
+    if (!lista.length){ listaRevisoesEl.innerHTML = '<div class="vazio">Nenhuma revisão programada.</div>'; return; }
+    listaRevisoesEl.innerHTML = lista.map(item => {
+      const status = normalizar(item['Status'] || 'agendada');
+      const classStatus = status.indexOf('venc') >= 0 ? ' vencida' : (status.indexOf('conclu') >= 0 ? ' concluida' : '');
+      const periodicidade = item['Periodicidade (dias)'] && Number(item['Periodicidade (dias)']) > 0 ? 'a cada ' + item['Periodicidade (dias)'] + ' dias' : 'única';
+      return `<article class="revisao-card${classStatus}">
+        <div class="revisao-topo"><div class="revisao-nome">${escapar(item['Arquivo'] || 'Arquivo sem nome')}</div><div class="revisao-data">${escapar(String(item['Data da Revisão'] || '').slice(0,10))}</div></div>
+        <div class="revisao-meta"><span class="chip">${escapar(item['Status'] || 'agendada')}</span><span class="chip">${escapar(periodicidade)}</span>${item['Responsável'] ? '<span class="chip">'+escapar(item['Responsável'])+'</span>' : ''}</div>
+        ${item['Observações'] ? '<div class="caminho">'+escapar(item['Observações'])+'</div>' : ''}
+        <div class="revisao-acoes"><button type="button" data-agenda-acao="concluir" data-revisao-id="${escapar(item['ID da Revisão'])}">concluir</button><button type="button" data-agenda-acao="editar" data-revisao-id="${escapar(item['ID da Revisão'])}">editar</button><button type="button" data-agenda-acao="excluir" data-revisao-id="${escapar(item['ID da Revisão'])}">excluir</button></div>
+      </article>`;
+    }).join('');
+  }
+  async function carregarAgenda(){
+    listaRevisoesEl.innerHTML = '<div class="carregando">carregando agenda...</div>';
+    try{
+      const r = await chamarApi('listarRevisoes', {});
+      if (!r.ok) throw new Error(r.erro || 'Não foi possível carregar a agenda.');
+      revisoesCache = linhasParaObjetos(r.dados);
+      renderListaRevisoes(revisoesCache);
+    } catch(e){ listaRevisoesEl.innerHTML = '<div class="vazio">Erro: ' + escapar(e.message) + '</div>'; }
+  }
+  async function salvarRevisaoFrontend(){
+    const fileId = campoRevisaoFileId.value.trim();
+    const data = campoRevisaoData.value;
+    if (!fileId || !data){ statusRevisao.textContent = 'Informe o File ID e a data.'; return; }
+    salvarRevisao.disabled = true;
+    statusRevisao.textContent = 'Salvando na planilha...';
+    const revisaoId = campoRevisaoId.value.trim();
+    const payload = { revisaoId: revisaoId, fileId: fileId, dataRevisao: data, periodicidadeDias: campoRevisaoPeriodicidade.value || 0, responsavel: campoRevisaoResponsavel.value, observacoes: campoRevisaoObservacoes.value };
+    try{
+      const r = await chamarApi(revisaoId ? 'atualizarRevisao' : 'criarRevisao', payload);
+      if (!r.ok) throw new Error(r.erro || 'Não foi possível salvar a revisão.');
+      statusRevisao.textContent = 'Agenda salva.';
+      await carregarAgenda();
+      limparFormularioRevisao();
+      formRevisao.classList.remove('mostrar');
+    } catch(e){
+      statusRevisao.textContent = /Invalid file or folder ID|planilha base|e-mail/i.test(e.message)
+        ? 'Planilha base inválida. Use apenas o ID 144Mx5rTEwmUz02AUZNLNQL_tpjOT0MWNKYCvDUaUzc0 em SPREADSHEET_ID; não use e-mail.'
+        : 'Erro: ' + e.message;
+    }
+    finally { salvarRevisao.disabled = false; }
+  }
+  async function acaoAgenda(acao, revisaoId){
+    const item = revisoesCache.find(x => String(x['ID da Revisão']) === String(revisaoId));
+    if (!item) return;
+    if (acao === 'editar'){ abrirFormularioRevisao(item); return; }
+    if (acao === 'excluir' && !window.confirm('Excluir esta revisão da agenda?')) return;
+    try{
+      const payload = { revisaoId: revisaoId, observacoes: item['Observações'] || '' };
+      const r = await chamarApi(acao === 'concluir' ? 'concluirRevisao' : 'excluirRevisao', payload);
+      if (!r.ok) throw new Error(r.erro || 'Operação não concluída.');
+      await carregarAgenda();
+    } catch(e){ statusRevisao.textContent = 'Erro: ' + e.message; }
+  }
+
+  // ---------- assistente de IA ----------
+  function abrirIAFlutuante(){
+    painelIAFlutuante.classList.add('mostrar');
+    if (!chatIniciado){
+      adicionarBolha('ia', 'Olá! Sou o assistente da Central do Conhecimento EU+. Posso ler documentos autorizados, resumir conteúdos e registrar aprendizados. Pergunte sobre qualquer área do Drive.');
+      chatIniciado = true;
+    }
+    setTimeout(() => campoChatIA.focus(), 120);
+  }
+
+  function fecharIAFlutuante(){
+    painelIAFlutuante.classList.remove('mostrar');
+  }
+
+  function atualizarBarraContextoIA(){
+    if (!contextoIA.itens.length){
+      contextoIAEl.textContent = 'Sem documento ou pasta apontado.';
+      return;
+    }
+    const item = contextoIA.itens[0];
+    const total = contextoIA.itens.length > 1 ? ' +' + (contextoIA.itens.length - 1) : '';
+    contextoIAEl.textContent = 'Contexto ativo: ' + (item.tipo === 'pasta' ? 'pasta' : 'documento') + ' — ' + item.nome + total;
+  }
+
+  function apontarParaIA(tipo, id, nome){
+    if (!id) return;
+    contextoIA = {
+      fileIds: tipo === 'documento' ? [id] : [],
+      folderIds: tipo === 'pasta' ? [id] : [],
+      itens: [{ tipo: tipo, id: id, nome: nome || 'item selecionado' }]
+    };
+    atualizarBarraContextoIA();
+    abrirIAFlutuante();
+    adicionarBolha('ia', 'Contexto apontado: ' + (tipo === 'pasta' ? 'pasta' : 'documento') + ' “' + (nome || 'sem nome') + '”. Agora posso usar este item na próxima pergunta.');
+    campoChatIA.value = tipo === 'pasta' ? 'Quais documentos existem nesta pasta e o que há de mais importante neles?' : 'Analise este documento e destaque resumo, decisões, riscos, pendências e aprendizados.';
+    campoChatIA.focus();
+  }
+
+  function limparContextoIA(){
+    contextoIA = { fileIds: [], folderIds: [], itens: [] };
+    atualizarBarraContextoIA();
+    adicionarBolha('ia', 'Contexto limpo. A próxima pergunta usará a busca geral nas áreas autorizadas.');
+  }
+
+  function adicionarBolha(papel, texto, carregando){
+    contadorBolha++;
+    const id = 'bolha-' + contadorBolha;
+    const div = document.createElement('div');
+    div.className = 'bolha ' + papel + (carregando ? ' carregando' : '');
+    div.id = id;
+    div.textContent = texto;
+    chatMensagensEl.appendChild(div);
+    chatMensagensEl.scrollTop = chatMensagensEl.scrollHeight;
+    return id;
+  }
+
+  function removerBolha(id){
+    const el = document.getElementById(id);
+    if (el) el.remove();
+  }
+
+  async function enviarMensagemIA(){
+    const texto = campoChatIA.value.trim();
+    if (!texto) return;
+
+    adicionarBolha('usuario', texto);
+    historicoChatIA.push({ papel: 'usuario', texto });
+    campoChatIA.value = '';
+
+    const idCarregando = adicionarBolha('ia', 'digitando...', true);
+    try{
+      const r = await chamarIA('perguntarIA', {
+        pergunta: texto,
+        historico: historicoChatIA.slice(-10),
+        fileIds: contextoIA.fileIds,
+        folderIds: contextoIA.folderIds
+      });
+      removerBolha(idCarregando);
+      if (r.ok){
+        adicionarBolha('ia', r.resposta);
+        historicoChatIA.push({ papel: 'ia', texto: r.resposta });
+      } else {
+        if (r.erro && r.erro.indexOf('Sessão') !== -1){ sair(); return; }
+        adicionarBolha('ia', 'Erro: ' + r.erro);
+      }
+    } catch(e){
+      removerBolha(idCarregando);
+      adicionarBolha('ia', 'Erro de conexão: ' + e.message);
+    }
+  }
+
+  // ---------- reprocessar ----------
+  function abrirModalReprocessar(){
+    modalReprocessar.classList.add('mostrar');
+    statusReprocessar.textContent = '';
+  }
+  function fecharModal(){
+    modalReprocessar.classList.remove('mostrar');
+    if (poller) clearInterval(poller);
+  }
+
+  async function iniciarReprocessamento(modulo){
+    statusReprocessar.textContent = 'Iniciando...';
+    try{
+      const r = await chamarApi('remapear', { modulo });
+      if (!r.ok){ statusReprocessar.textContent = 'Erro: ' + r.erro; return; }
+      statusReprocessar.textContent = r.mensagem;
+      acompanharStatus(modulo);
+    } catch(e){
+      statusReprocessar.textContent = 'Erro de conexão: ' + e.message;
+    }
+  }
+
+  function acompanharStatus(modulo){
+    if (poller) clearInterval(poller);
+    poller = setInterval(async () => {
+      try{
+        const r = await chamarApi('status', { modulo });
+        if (!r.ok) return;
+        statusReprocessar.textContent = 'Status: ' + r.status + ' · mapeados: ' + r.total + ' · na fila: ' + r.restante;
+        if (r.status === 'concluído'){
+          clearInterval(poller);
+          if (modulo === 'tudo') cache = { pastas: null, pp: null, doc: null };
+          else {
+            const chaveCache = modulo === 'pastas' ? 'pastas' : (modulo === 'projetosProdutos' ? 'pp' : 'doc');
+            cache[chaveCache] = null;
+          } // força recarregar na próxima vez que abrir a aba
+        }
+      } catch(e){ /* silencioso, tenta de novo no próximo ciclo */ }
+    }, 4000);
+  }
+
+  // ---------- eventos ----------
+  btnEntrar.addEventListener('click', tentarEntrar);
+  campoSenha.addEventListener('keydown', e => { if (e.key === 'Enter') tentarEntrar(); });
+
+  btnSair.addEventListener('click', sair);
+  btnConfig.addEventListener('click', () => {
+    alert('A conexão deste painel já está configurada para o Apps Script oficial.');
+  });
+
+  document.querySelectorAll('nav.abas button').forEach(b => {
+    b.addEventListener('click', () => carregarAba(b.dataset.modulo, false));
+  });
+
+  campoBusca.addEventListener('input', () => renderizarAba(abaAtual));
+
+  btnIAFlutuante.addEventListener('click', abrirIAFlutuante);
+  btnFecharIAFlutuante.addEventListener('click', fecharIAFlutuante);
+  btnLimparContextoIA.addEventListener('click', limparContextoIA);
+  conteudo.addEventListener('click', e => {
+    const botaoRevisao = e.target.closest('.btn-agendar-revisao');
+    if (botaoRevisao){
+      e.preventDefault();
+      e.stopPropagation();
+      abrirAgendaParaDocumento(botaoRevisao.dataset.revisaoFileId, botaoRevisao.dataset.revisaoNome);
+      return;
+    }
+    const botao = e.target.closest('.btn-apontar-ia');
+    if (!botao) return;
+    e.preventDefault();
+    e.stopPropagation();
+    apontarParaIA(botao.dataset.iaTipo, botao.dataset.iaId, botao.dataset.iaNome);
+  });
+  btnEnviarIA.addEventListener('click', enviarMensagemIA);
+  campoChatIA.addEventListener('keydown', e => { if (e.key === 'Enter') enviarMensagemIA(); });
+
+  btnCriarItem.addEventListener('click', () => abrirModalCriacao());
+  fecharModalCriar.addEventListener('click', fecharModalCriacao);
+  confirmarCriacao.addEventListener('click', criarItemFrontend);
+  campoTipoItem.addEventListener('change', () => {
+    const texto = campoTipoItem.value === 'texto' || campoTipoItem.value === 'markdown';
+    campoConteudoItem.parentElement.style.display = texto ? 'block' : 'none';
+    confirmarCriacao.textContent = campoTipoItem.value === 'pasta' ? 'Criar pasta' : 'Criar arquivo';
+  });
+  btnAgenda.addEventListener('click', abrirModalAgenda);
+  fecharModalAgenda.addEventListener('click', fecharAgenda);
+  btnNovaRevisao.addEventListener('click', () => abrirFormularioRevisao());
+  cancelarFormRevisao.addEventListener('click', () => { formRevisao.classList.remove('mostrar'); limparFormularioRevisao(); });
+  salvarRevisao.addEventListener('click', salvarRevisaoFrontend);
+  listaRevisoesEl.addEventListener('click', e => {
+    const botao = e.target.closest('[data-agenda-acao]');
+    if (!botao) return;
+    acaoAgenda(botao.dataset.agendaAcao, botao.dataset.revisaoId);
+  });
+
+  btnReprocessar.addEventListener('click', abrirModalReprocessar);
+  fecharModalReprocessar.addEventListener('click', fecharModal);
+  document.querySelectorAll('.opcao-modulo').forEach(b => {
+    b.addEventListener('click', () => iniciarReprocessamento(b.dataset.modulo));
+  });
+
+  // ---------- inicialização ----------
+  atualizarBarraContextoIA();
+  if (sessaoValida()){
+    abrirApp();
+  }
+})();
+</script>
+</body>
+</html>
