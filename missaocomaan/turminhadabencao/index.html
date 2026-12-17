@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turminha da Bênção — COMAAN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --sky-blue: #1E90FF;
+            --sun-yellow: #FFD700;
+            --navy: #0A192F;
+            --gray-bg: #172A45;
+            --card-bg: #112240;
+            --text-light: #F8FAFC;
+            --text-muted: #94A3B8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--navy);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(12px);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 5%;
+            border-bottom: 1px solid rgba(30, 144, 255, 0.15);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px; font-weight: 800;
+            color: var(--sun-yellow); text-decoration: none;
+        }
+
+        .btn-back {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: white; text-decoration: none; font-size: 13px; font-weight: 600;
+            padding: 8px 16px; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .btn-back:hover {
+            border-color: var(--sky-blue); color: var(--sky-blue);
+            background: rgba(30, 144, 255, 0.05);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 160px 5% 80px; text-align: center;
+            background: radial-gradient(circle at center, #17375E 0%, var(--navy) 100%);
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(34px, 6vw, 56px); font-weight: 900;
+            color: var(--text-light); line-height: 1.1; margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span { color: var(--sun-yellow); display: block; font-size: clamp(40px, 7vw, 68px); }
+
+        .speech-bubble {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(30, 144, 255, 0.2);
+            padding: 25px 20px; border-radius: 16px; max-width: 600px; margin: 25px auto 0;
+            backdrop-filter: blur(5px);
+        }
+
+        .speech-bubble h2 { font-family: 'Montserrat', sans-serif; font-size: 20px; color: var(--sun-yellow); margin-bottom: 8px; }
+        .speech-bubble p { font-size: 15px; color: var(--text-light); font-weight: 500; }
+
+        /* PROPÓSITO SECTION */
+        .vision-section { padding: 60px 5%; max-width: 900px; margin: 0 auto; }
+
+        .section-header { text-align: center; margin-bottom: 40px; }
+        .section-header h2 { font-family: 'Montserrat', sans-serif; font-size: 26px; font-weight: 800; }
+        .section-header::after { content: ''; display: block; width: 40px; height: 3px; background: var(--sun-yellow); margin: 12px auto 0; }
+
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .vision-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .vision-card:hover { transform: translateY(-5px); }
+
+        .vision-card i {
+            font-size: 32px;
+            color: var(--sky-blue);
+            margin-bottom: 15px;
+        }
+
+        .vision-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .vision-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* CALL TO ACTION */
+        .cta-box {
+            background: linear-gradient(135deg, #112240 0%, #172A45 100%);
+            border: 1px solid rgba(30, 144, 255, 0.2);
+            border-radius: 12px;
+            padding: 40px 30px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .cta-box h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            color: var(--sun-yellow);
+            margin-bottom: 10px;
+        }
+
+        .cta-box p {
+            font-size: 15px;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* FOOTER */
+        footer { background: #060D1A; padding: 30px 5%; text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 60px; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="/missaocomaan/index.html" class="logo">COMAAN</a>
+        <a href="/missaocomaan/index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Voltar à Home</a>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Turminha da <span>Bênção</span></h1>
+        
+        <div class="speech-bubble">
+            <h2>Um novo amigo está chegando!</h2>
+            <p>Traga seus filhos para aprenderem sobre fé, amizade e o profundo amor de Deus em um ambiente preparado especialmente para eles.</p>
+        </div>
+    </section>
+
+    <!-- PROPÓSITO E ENSINO -->
+    <section class="vision-section">
+        <div class="section-header">
+            <h2>Instruindo no Caminho</h2>
+        </div>
+
+        <div class="vision-grid">
+            <!-- Ensino Bíblico -->
+            <div class="vision-card">
+                <i class="fas fa-book-open"></i>
+                <h3>Ensino Bíblico Relevante</h3>
+                <p>A Palavra de Deus explicada de forma simples, prática e profunda, moldando o caráter cristão desde a infância.</p>
+            </div>
+
+            <!-- Escolinha -->
+            <div class="vision-card">
+                <i class="fas fa-shapes"></i>
+                <h3>Escolinha Ativa</h3>
+                <p>Dinâmicas, atividades e comunhão estruturadas para que o aprendizado seja marcante, alegre e focado no propósito.</p>
+            </div>
+
+            <!-- Cuidado -->
+            <div class="vision-card">
+                <i class="fas fa-heart"></i>
+                <h3>Cuidado e Ministério</h3>
+                <p>Mais do que cuidar, nós ministramos sobre a nova geração. Um ambiente de amor, acolhimento e total segurança.</p>
+            </div>
+        </div>
+
+        <!-- CONVITE FINAL -->
+        <div class="cta-box">
+            <h3>A Igreja tem um lugar para o seu filho</h3>
+            <p>Enquanto você cultua e se alimenta da palavra no templo principal, nossa equipe acolhe as crianças com uma programação inteiramente dedicada a elas. Participe conosco no próximo culto!</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 COMAAN — Casa do Oleiro — Missão Apostólica Antioquia</p>
+    </footer>
+
+</body>
+</html>
