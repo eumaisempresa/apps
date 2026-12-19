@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Gestor | Revista Gestão & Futuro⁺</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #060E18;
+            --card-bg: #0A1624;
+            --dourado: #C4974A;
+            --texto: #EEF0F2;
+            --texto-sec: #7A8FA3;
+            --bordas: rgba(196,151,74,0.3);
+            --alerta: #E53E3E;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg-dark); color: var(--texto); font-family: 'DM Sans', sans-serif; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        #login-screen { max-width: 400px; margin: 100px auto; background: var(--card-bg); border: 1px solid var(--bordas); padding: 30px; border-radius: 8px; text-align: center; }
+        #login-screen h2 { font-family: 'Cormorant Garamond', serif; color: var(--dourado); margin-bottom: 20px; font-size: 28px; }
+
+        header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--bordas); margin-bottom: 25px; }
+        h1 { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--dourado); }
+
+        .tabs { display: flex; gap: 10px; margin-bottom: 25px; }
+        .tab-btn { background: var(--card-bg); color: var(--texto-sec); border: 1px solid var(--bordas); padding: 12px 24px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .tab-btn.active { background: var(--dourado); color: #000; border-color: var(--dourado); }
+
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+
+        .artigo-item { background: var(--card-bg); border: 1px solid var(--bordas); border-radius: 6px; padding: 20px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .artigo-title { font-size: 18px; color: #fff; font-weight: 500; }
+        .artigo-meta { font-size: 12px; color: var(--texto-sec); margin-top: 5px; }
+        .btn-view { background: transparent; border: 1px solid var(--dourado); color: var(--dourado); padding: 8px 16px; border-radius: 4px; text-decoration: none; font-size: 12px; font-weight: bold; }
+
+        .block-card { background: var(--card-bg); border: 1px solid var(--bordas); border-radius: 6px; padding: 25px; margin-bottom: 20px; }
+        .block-title { font-size: 14px; text-transform: uppercase; color: var(--dourado); letter-spacing: 1px; font-weight: bold; margin-bottom: 15px; border-bottom: 1px dashed var(--bordas); padding-bottom: 8px; }
+
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-size: 12px; color: var(--texto-sec); margin-bottom: 6px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 12px; background: #0E1E30; border: 1px solid var(--bordas); color: #fff; border-radius: 4px; font-family: inherit; font-size: 14px; }
+        textarea { resize: vertical; }
+
+        .counter { font-size: 11px; color: var(--texto-sec); text-align: right; margin-top: 4px; }
+        .counter.limit-exceeded { color: var(--alerta); font-weight: bold; }
+
+        .ai-box { background: rgba(196,151,74,0.08); border: 1px solid var(--dourado); padding: 20px; border-radius: 6px; margin-top: 20px; }
+
+        .btn-action { background: var(--dourado); color: #000; padding: 16px; border: none; border-radius: 4px; font-weight: bold; width: 100%; cursor: pointer; text-transform: uppercase; font-size: 15px; letter-spacing: 1px; }
+        .btn-ai { background: #2B6CB0; color: #fff; padding: 12px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; width: 100%; margin-bottom: 15px; text-transform: uppercase; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <h2>Acesso do Gestor</h2>
+        <div class="form-group">
+            <input type="password" id="senhaInput" placeholder="Digite a senha do gestor">
+        </div>
+        <button class="btn-action" onclick="autenticar()">Entrar no Painel</button>
+    </div>
+
+    <div class="container" id="main-panel" style="display: none;">
+        <header>
+            <h1>Gestão & Futuro⁺ — Gestor Editorial</h1>
+            <div>
+                <a href="index.html" class="btn-view" target="_blank">Ver Site Público ↗</a>
+                <button onclick="logout()" class="btn-view" style="margin-left: 10px; cursor: pointer;">Sair</button>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('lista')">Meus Artigos Publicados</button>
+            <button class="tab-btn" onclick="switchTab('novo')">+ Nova Publicação</button>
+        </div>
+
+        <section id="sec-lista" class="content-section active">
+            <div id="loading-artigos" style="color: var(--texto-sec);">Carregando artigos salvos...</div>
+            <div id="lista-artigos"></div>
+        </section>
+
+        <section id="sec-novo" class="content-section">
+            <form id="formPublicacao" onsubmit="salvarPublicacao(event)">
+
+                <div class="block-card">
+                    <div class="block-title">1. Identificação da Matéria</div>
+                    <div class="form-group">
+                        <label>Tema / Título Principal (Máx 120 Chars)</label>
+                        <input type="text" id="tema" required maxlength="120" oninput="atualizarGeral('tema', 120, 'c-tema', 'chars')">
+                        <div class="counter" id="c-tema">0 / 120 caracteres</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Chamada / Linha Fina (Máx 250 Chars)</label>
+                        <textarea id="chamada" rows="2" required maxlength="250" oninput="atualizarGeral('chamada', 250, 'c-chamada', 'chars')"></textarea>
+                        <div class="counter" id="c-chamada">0 / 250 caracteres</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Autor</label>
+                        <input type="text" id="autor" value="Bruno Rodrigo dos Santos Vieira (CRA-ES 28692)" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tempo de Leitura Estimado (Calculado Automaticamente)</label>
+                        <input type="text" id="tempo_leitura" value="1 min" readonly style="background: #060E18; color: var(--dourado); font-weight: bold;">
+                    </div>
+                </div>
+
+                <div class="block-card">
+                    <div class="block-title">2. Box Reflexão e Desafios (Escuro)</div>
+                    <div class="form-group">
+                        <label>Título do Box (Máx 10 palavras)</label>
+                        <input type="text" id="box_reflexao_titulo" value="Reflexão e Desafios" oninput="atualizarGeral('box_reflexao_titulo', 10, 'c-ref-t', 'words')">
+                        <div class="counter" id="c-ref-t">0 / 10 palavras</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Conteúdo (Máx 250 Chars)</label>
+                        <textarea id="box_reflexao_texto" rows="2" maxlength="250" oninput="atualizarGeral('box_reflexao_texto', 250, 'c-ref-c', 'chars')"></textarea>
+                        <div class="counter" id="c-ref-c">0 / 250 caracteres</div>
+                    </div>
+                </div>
+
+                <div class="block-card">
+                    <div class="block-title">3. Resumo Executivo & Parágrafo Inicial</div>
+                    <div class="form-group">
+                        <label>Título Seção 1 (Máx 20 palavras)</label>
+                        <input type="text" id="resumo_executivo_titulo" value="1. Resumo Executivo" oninput="atualizarGeral('resumo_executivo_titulo', 20, 'c-res-t', 'words')">
+                        <div class="counter" id="c-res-t">0 / 20 palavras</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Corpo Resumo Executivo (Máx 800 Palavras)</label>
+                        <textarea id="resumo_executivo_corpo" rows="6" oninput="atualizarGeral('resumo_executivo_corpo', 800, 'c-res-c', 'words')"></textarea>
+                        <div class="counter" id="c-res-c">0 / 800 palavras</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Título Seção 2 (Máx 20 palavras)</label>
+                        <input type="text" id="conteudo_titulo" value="2. Conteúdo da Matéria" oninput="atualizarGeral('conteudo_titulo', 20, 'c-cnt-t', 'words')">
+                        <div class="counter" id="c-cnt-t">0 / 20 palavras</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Inicial do Corpo (Máx 800 Palavras)</label>
+                        <textarea id="conteudo_intro" rows="6" oninput="atualizarGeral('conteudo_intro', 800, 'c-intro', 'words')"></textarea>
+                        <div class="counter" id="c-intro">0 / 800 palavras</div>
+                    </div>
+                </div>
+
+                <div class="block-card">
+                    <div class="block-title">4. Destaque Central & Continuação do Texto</div>
+                    <div class="form-group">
+                        <label>Frase em Destaque Central (Máx 200 Chars)</label>
+                        <textarea id="destaque_central_texto" rows="2" maxlength="200" oninput="atualizarGeral('destaque_central_texto', 200, 'c-dest-t', 'chars')"></textarea>
+                        <div class="counter" id="c-dest-t">0 / 200 caracteres</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Referência do Destaque (Máx 10 palavras)</label>
+                        <input type="text" id="destaque_central_ref" value="— ENTREVISTA EXCLUSIVA • REVISTA GESTÃO E FUTURO⁺" oninput="atualizarGeral('destaque_central_ref', 10, 'c-dest-r', 'words')">
+                        <div class="counter" id="c-dest-r">0 / 10 palavras</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Bloco 1 de Continuação (Obrigatório - Máx 800 Palavras)</label>
+                        <textarea id="conteudo_bloco1" rows="5" oninput="atualizarGeral('conteudo_bloco1', 800, 'c-b1', 'words')"></textarea>
+                        <div class="counter" id="c-b1">0 / 800 palavras</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Bloco 2 de Continuação (Opcional - Máx 800 Palavras)</label>
+                        <textarea id="conteudo_bloco2" rows="5" oninput="atualizarGeral('conteudo_bloco2', 800, 'c-b2', 'words')"></textarea>
+                        <div class="counter" id="c-b2">0 / 800 palavras</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Bloco 3 de Continuação (Opcional - Máx 800 Palavras)</label>
+                        <textarea id="conteudo_bloco3" rows="5" oninput="atualizarGeral('conteudo_bloco3', 800, 'c-b3', 'words')"></textarea>
+                        <div class="counter" id="c-b3">0 / 800 palavras</div>
+                    </div>
+                </div>
+
+                <div class="block-card">
+                    <div class="block-title">5. Box Nota do Editor</div>
+                    <div class="form-group">
+                        <label>Título da Nota (Máx 10 palavras)</label>
+                        <input type="text" id="nota_editor_titulo" value="📌 Nota do Editor (Anotação Pessoal):" oninput="atualizarGeral('nota_editor_titulo', 10, 'c-nota-t', 'words')">
+                        <div class="counter" id="c-nota-t">0 / 10 palavras</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Texto da Nota (Máx 250 Chars)</label>
+                        <textarea id="nota_editor_texto" rows="2" maxlength="250" oninput="atualizarGeral('nota_editor_texto', 250, 'c-nota-c', 'chars')"></textarea>
+                        <div class="counter" id="c-nota-c">0 / 250 caracteres</div>
+                    </div>
+                </div>
+
+                <div class="block-card">
+                    <div class="block-title">6. Aprendizados & Práticas</div>
+                    <div class="form-group">
+                        <label>Principais Aprendizados (Um por linha - Máx 1000 palavras)</label>
+                        <textarea id="aprendizados_itens" rows="6" oninput="atualizarGeral('aprendizados_itens', 1000, 'c-apr', 'words')"></textarea>
+                        <div class="counter" id="c-apr">0 / 1000 palavras</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Práticas Potenciais de Impacto (Um por linha - Máx 1000 palavras)</label>
+                        <textarea id="praticas_itens" rows="6" oninput="atualizarGeral('praticas_itens', 1000, 'c-pra', 'words')"></textarea>
+                        <div class="counter" id="c-pra">0 / 1000 palavras</div>
+                    </div>
+                </div>
+
+                <div class="block-card ai-box">
+                    <div class="block-title">7. Inteligência Artificial (Análise e Meta-dados)</div>
+                    <button type="button" class="btn-ai" onclick="gerarTagsEAnaliseIA()">🤖 Analisar Publicação com IA</button>
+
+                    <div class="form-group">
+                        <label>Análise Crítica Executiva (Gerada pela IA)</label>
+                        <textarea id="analise_ia" rows="3" readonly></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Tags Institucionais</label>
+                        <input type="text" id="tags">
+                    </div>
+                    <div class="form-group">
+                        <label>Hashtags de Presença Digital</label>
+                        <input type="text" id="hashtags">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-action" id="btnSubmit">🚀 Publicar Matéria na Revista</button>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        const APPSCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwkzGw0ltxz2O4INiSCbyEP25CK8mytcJmu2hnG6tUlq3JMhNT9etOxDhoAfU5HLt3D/exec';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = sessionStorage.getItem('gestor_token');
+            if (token === 'autenticado') mostrarPainel();
+        });
+
+        async function autenticar() {
+            const senha = document.getElementById('senhaInput').value;
+            if (!senha) return alert('Digite a senha!');
+
+            try {
+                const res = await fetch(APPSCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ type: 'login_gestor', senha: senha })
+                });
+                const data = await res.json();
+
+                if (data.status === 'sucesso') {
+                    sessionStorage.setItem('gestor_token', 'autenticado');
+                    sessionStorage.setItem('gestor_senha', senha);
+                    mostrarPainel();
+                } else {
+                    alert(data.msg || 'Senha incorreta!');
+                }
+            } catch (e) {
+                alert('Erro na conexão com o servidor.');
+            }
+        }
+
+        function mostrarPainel() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main-panel').style.display = 'block';
+            carregarArtigos();
+        }
+
+        function logout() {
+            sessionStorage.clear();
+            location.reload();
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+
+            if (tab === 'lista') {
+                document.querySelectorAll('.tab-btn')[0].classList.add('active');
+                document.getElementById('sec-lista').classList.add('active');
+                carregarArtigos();
+            } else {
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+                document.getElementById('sec-novo').classList.add('active');
+            }
+        }
+
+        // Função unificada de validação e cálculo automático de tempo de leitura
+        function atualizarGeral(idInput, max, idCounter, tipo) {
+            const val = document.getElementById(idInput).value;
+            const elCounter = document.getElementById(idCounter);
+
+            if (tipo === 'chars') {
+                elCounter.innerText = `${val.length} / ${max} caracteres`;
+                if (val.length >= max) elCounter.classList.add('limit-exceeded');
+                else elCounter.classList.remove('limit-exceeded');
+            } else {
+                const palavras = val.trim() ? val.trim().split(/\s+/).length : 0;
+                elCounter.innerText = `${palavras} / ${max} palavras`;
+                if (palavras > max) elCounter.classList.add('limit-exceeded');
+                else elCounter.classList.remove('limit-exceeded');
+            }
+
+            calcularTempoLeitura();
+        }
+
+        function calcularTempoLeitura() {
+            const campos = [
+                'resumo_executivo_corpo', 'conteudo_intro',
+                'conteudo_bloco1', 'conteudo_bloco2', 'conteudo_bloco3',
+                'aprendizados_itens', 'praticas_itens'
+            ];
+
+            let totalPalavras = 0;
+            campos.forEach(id => {
+                const txt = document.getElementById(id).value.trim();
+                if (txt) totalPalavras += txt.split(/\s+/).length;
+            });
+
+            const minutos = Math.max(1, Math.ceil(totalPalavras / 200));
+            document.getElementById('tempo_leitura').value = `${minutos} min`;
+        }
+
+        async function carregarArtigos() {
+            const container = document.getElementById('lista-artigos');
+            const loading = document.getElementById('loading-artigos');
+            loading.style.display = 'block';
+            container.innerHTML = '';
+
+            try {
+                const res = await fetch(APPSCRIPT_URL);
+                const artigos = await res.json();
+                loading.style.display = 'none';
+
+                if (!artigos || artigos.length === 0) {
+                    container.innerHTML = '<p style="color:var(--texto-sec)">Nenhum artigo publicado ainda.</p>';
+                    return;
+                }
+
+                artigos.forEach(a => {
+                    const item = document.createElement('div');
+                    item.className = 'artigo-item';
+                    item.innerHTML = `
+                        <div>
+                            <div class="artigo-title">[${a.edicao || 'ED 01'}] ${a.tema || 'Sem Título'}</div>
+                            <div class="artigo-meta">Publicado em: ${a.data} • Autor: ${a.autor}</div>
+                        </div>
+                        <a href="materia.html?id=${a.id}" target="_blank" class="btn-view">Visualizar Ver ↗</a>
+                    `;
+                    container.appendChild(item);
+                });
+            } catch (err) {
+                loading.innerText = 'Erro ao carregar artigos.';
+            }
+        }
+
+        async function gerarTagsEAnaliseIA() {
+            const btn = document.querySelector('.btn-ai');
+            btn.innerText = '🔄 Processando com Gemini...';
+            btn.disabled = true;
+
+            const textoCompleto = `
+                Título: ${document.getElementById('tema').value}
+                Chamada: ${document.getElementById('chamada').value}
+                Resumo: ${document.getElementById('resumo_executivo_corpo').value}
+                Conteúdo Intro: ${document.getElementById('conteudo_intro').value}
+                Bloco 1: ${document.getElementById('conteudo_bloco1').value}
+            `;
+
+            try {
+                const res = await fetch(APPSCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        type: 'analisar_ia',
+                        senhaGestor: sessionStorage.getItem('gestor_senha'),
+                        textoCompleto: textoCompleto
+                    })
+                });
+                const result = await res.json();
+
+                if (result.analise_critica) document.getElementById('analise_ia').value = result.analise_critica;
+                if (result.tags) document.getElementById('tags').value = result.tags;
+                if (result.hashtags) document.getElementById('hashtags').value = result.hashtags;
+            } catch (e) {
+                alert('Erro ao conectar com a IA no Apps Script.');
+            } finally {
+                btn.innerText = '🤖 Analisar Publicação com IA';
+                btn.disabled = false;
+            }
+        }
+
+        async function salvarPublicacao(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnSubmit');
+            btn.innerText = 'Salvando...';
+            btn.disabled = true;
+
+            const payload = {
+                type: 'nova_materia',
+                senhaGestor: sessionStorage.getItem('gestor_senha'),
+                tema: document.getElementById('tema').value,
+                chamada: document.getElementById('chamada').value,
+                autor: document.getElementById('autor').value,
+                tempo_leitura: document.getElementById('tempo_leitura').value,
+                box_reflexao_titulo: document.getElementById('box_reflexao_titulo').value,
+                box_reflexao_texto: document.getElementById('box_reflexao_texto').value,
+                resumo_executivo_titulo: document.getElementById('resumo_executivo_titulo').value,
+                resumo_executivo_corpo: document.getElementById('resumo_executivo_corpo').value,
+                conteudo_titulo: document.getElementById('conteudo_titulo').value,
+                conteudo_intro: document.getElementById('conteudo_intro').value,
+                destaque_central_texto: document.getElementById('destaque_central_texto').value,
+                destaque_central_ref: document.getElementById('destaque_central_ref').value,
+                conteudo_bloco1: document.getElementById('conteudo_bloco1').value,
+                conteudo_bloco2: document.getElementById('conteudo_bloco2').value,
+                conteudo_bloco3: document.getElementById('conteudo_bloco3').value,
+                nota_editor_titulo: document.getElementById('nota_editor_titulo').value,
+                nota_editor_texto: document.getElementById('nota_editor_texto').value,
+                aprendizados_itens: document.getElementById('aprendizados_itens').value.split('\n').filter(i => i.trim() !== ''),
+                praticas_itens: document.getElementById('praticas_itens').value.split('\n').filter(i => i.trim() !== ''),
+                tags: document.getElementById('tags').value,
+                hashtags: document.getElementById('hashtags').value,
+                analise_ia: document.getElementById('analise_ia').value
+            };
+
+            try {
+                const res = await fetch(APPSCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
+                const result = await res.json();
+
+                if (result.status === 'sucesso') {
+                    alert(`Matéria publicada com sucesso! ID: ${result.id}`);
+                    switchTab('lista');
+                } else {
+                    alert(result.msg || 'Erro ao publicar.');
+                }
+            } catch (err) {
+                alert('Erro no envio da requisição.');
+            } finally {
+                btn.innerText = '🚀 Publicar Matéria na Revista';
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

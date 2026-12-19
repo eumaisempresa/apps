@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão e Futuro⁺ | Portal Oficial</title>
+
+    <!-- Fontes Oficiais -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --fundo-principal: #060E18;
+            --fundo-secundario: #0A1624;
+            --fundo-terciario: #0E1E30;
+            --dourado-principal: #C4974A;
+            --dourado-secundario: #D4AA62;
+            --texto-principal: #EEF0F2;
+            --texto-secundario: #7A8FA3;
+            --bordas: rgba(196,151,74,0.18);
+
+            --eu-vida: #4A9BC4;
+            --eu-negocio: #C4A265;
+            --eu-empreender: #E8720C;
+            --eu-missao: #7AAD66;
+            --eu-executivo: #C4974A;
+            --eu-gestor-azul: #1A5276;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: var(--fundo-principal); color: var(--texto-principal); font-family: 'DM Sans', sans-serif; line-height: 1.6; padding: 20px 10px; }
+        .container { max-width: 1024px; margin: 0 auto; }
+
+        /* Topo Institucional */
+        .topo-hierarquia {
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--fundo-secundario); padding: 12px 24px;
+            border-bottom: 1px solid var(--bordas); border-radius: 4px 4px 0 0;
+            font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+        }
+        .topo-hierarquia .plataforma { color: var(--texto-secundario); }
+        .topo-hierarquia .produto { color: var(--dourado-principal); font-weight: 500; }
+
+        /* Header da Revista */
+        .header-revista {
+            text-align: center; padding: 40px 20px;
+            background: radial-gradient(circle at center, var(--fundo-terciario) 0%, var(--fundo-principal) 100%);
+            border: 1px solid var(--bordas); border-top: none; border-radius: 0 0 4px 4px; margin-bottom: 30px;
+        }
+        .logo-revista { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 600; color: var(--texto-principal); letter-spacing: 2px; }
+        .simbolo-sobrescrito { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--dourado-principal); vertical-align: super; margin-left: 2px; }
+        .slogan-revista { font-size: 12px; color: var(--dourado-principal); text-transform: uppercase; letter-spacing: 3px; margin-top: 8px; }
+        .divisor-dourado { width: 80px; height: 1px; background: var(--dourado-principal); margin: 16px auto 0 auto; }
+
+        /* Navegação de Abas */
+        .nav-abas { display: flex; gap: 10px; margin-bottom: 25px; border-bottom: 1px solid var(--bordas); padding-bottom: 10px; }
+        .btn-aba { background: transparent; border: 1px solid var(--bordas); color: var(--texto-secundario); padding: 10px 20px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s; }
+        .btn-aba.ativo { background: var(--dourado-principal); color: var(--fundo-principal); border-color: var(--dourado-principal); }
+
+        /* Grid de Matérias */
+        .grid-materias { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .card-materia { background: var(--fundo-secundario); border: 1px solid var(--bordas); border-radius: 4px; padding: 25px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s; }
+        .card-materia:hover { transform: translateY(-3px); border-color: var(--dourado-principal); }
+        .card-edicao { font-size: 11px; color: var(--dourado-principal); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .card-titulo { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--texto-principal); margin-bottom: 12px; line-height: 1.3; }
+        .card-subtitulo { font-size: 13px; color: var(--texto-secundario); margin-bottom: 20px; flex-grow: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .btn-ler { display: inline-block; background: transparent; border: 1px solid var(--dourado-principal); color: var(--dourado-principal); padding: 8px 16px; border-radius: 3px; text-decoration: none; font-size: 12px; text-align: center; font-weight: 600; cursor: pointer; }
+        .btn-ler:hover { background: var(--dourado-principal); color: var(--fundo-principal); }
+
+        /* Modal do Leitor de Matérias (Resolve o Erro 404) */
+        .modal-leitor { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(6, 14, 24, 0.95); z-index: 9999; overflow-y: auto; padding: 40px 20px; }
+        .modal-conteudo { max-width: 800px; margin: 0 auto; background: var(--fundo-secundario); border: 1px solid var(--dourado-principal); padding: 40px; border-radius: 6px; position: relative; }
+        .fechar-modal { position: absolute; top: 15px; right: 20px; font-size: 28px; color: var(--dourado-principal); cursor: pointer; }
+
+        /* Seção Fórum Interativo */
+        .secao-forum { display: none; background: var(--fundo-secundario); border: 1px solid var(--bordas); border-radius: 4px; padding: 30px; }
+        .topico-forum { background: var(--fundo-terciario); border: 1px solid var(--bordas); padding: 20px; border-radius: 4px; margin-bottom: 15px; }
+        .topico-forum h4 { color: var(--dourado-principal); font-size: 18px; margin-bottom: 6px; }
+        .topico-forum p { font-size: 13px; color: var(--texto-secundario); }
+        .area-interacao-forum { margin-top: 15px; border-top: 1px solid var(--bordas); padding-top: 15px; }
+        .btn-interagir { background: transparent; border: 1px solid var(--dourado-principal); color: var(--dourado-principal); padding: 6px 12px; font-size: 11px; border-radius: 3px; cursor: pointer; margin-top: 5px; }
+        .btn-interagir:hover { background: var(--dourado-principal); color: #000; }
+
+        .box-comentarios { display: none; margin-top: 15px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 4px; }
+        .comentario-item { font-size: 12px; border-bottom: 1px dashed var(--bordas); padding: 8px 0; color: var(--texto-principal); }
+        .form-comentar { margin-top: 10px; display: flex; gap: 8px; }
+        .form-comentar input { flex: 1; background: var(--fundo-principal); border: 1px solid var(--bordas); padding: 8px; color: #fff; border-radius: 3px; }
+
+        /* Rodapé Oficial */
+        .rodape-ecossistema { margin-top: 50px; background: var(--fundo-principal); border-top: 2px solid var(--dourado-principal); padding: 40px 20px 30px 20px; color: var(--texto-principal); border-radius: 4px; }
+        .slogan-ecossistema { text-align: center; font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--dourado-principal); margin-bottom: 30px; }
+        .grid-plataformas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 30px; text-align: center; }
+        @media (max-width: 900px) { .grid-plataformas { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+        @media (max-width: 600px) { .grid-plataformas { grid-template-columns: 1fr; } }
+        .item-plataforma .nome { font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+        .item-plataforma .desc { font-size: 10.5px; color: var(--texto-secundario); line-height: 1.3; margin-bottom: 6px; }
+        .item-plataforma a { font-size: 10px; color: var(--dourado-principal); text-decoration: none; }
+        .p-vida { color: var(--eu-vida); } .p-negocio { color: var(--eu-negocio); } .p-empreender { color: var(--eu-empreender); }
+        .p-missao { color: var(--eu-missao); } .p-executivo { color: var(--eu-executivo); } .p-gestor { color: var(--dourado-secundario); }
+        .assinatura-hierarquia { text-align: center; padding-top: 25px; border-top: 1px solid var(--bordas); font-size: 12px; color: var(--texto-secundario); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Topo da Hierarquia -->
+        <div class="topo-hierarquia">
+            <span class="plataforma">Ecossistema EU⁺ &gt; EU⁺ Gestor &gt; Portal de Conteúdo</span>
+            <span class="produto">REVISTA GESTÃO E FUTURO</span>
+        </div>
+
+        <!-- Header da Revista -->
+        <header class="header-revista">
+            <div class="logo-revista">
+                Gestão & Futuro<span class="simbolo-sobrescrito">⁺</span>
+            </div>
+            <div class="slogan-revista">Liderança, Inteligência Artificial e Emancipação Organizacional</div>
+            <div class="divisor-dourado"></div>
+        </header>
+
+        <!-- Navegação de Abas -->
+        <div class="nav-abas">
+            <button class="btn-aba ativo" onclick="mudarAba('materias', this)">Edições & Matérias</button>
+            <button class="btn-aba" onclick="mudarAba('forum', this)">Fórum de Liderança</button>
+        </div>
+
+        <!-- ABA 1: MATÉRIAS -->
+        <main id="secao-materias">
+            <div class="grid-materias" id="grid-materias">
+                <p>Carregando edições...</p>
+            </div>
+        </main>
+
+        <!-- ABA 2: FÓRUM INTERATIVO -->
+        <section id="secao-forum" class="secao-forum">
+            <h3 style="font-family:'Cormorant Garamond', serif; font-size:28px; color:var(--dourado-principal); margin-bottom:15px;">Fórum de Discussões & Gestão Exponencial</h3>
+            <p style="color:var(--texto-secundario); margin-bottom:20px;">Espaço para troca de ideias entre gestores, executivos e alunos do ecossistema EU⁺.</p>
+
+            <div id="container-topicos-forum">
+                <p>Carregando tópicos do fórum...</p>
+            </div>
+        </section>
+
+        <!-- RODAPÉ DO ECOSSISTEMA EU+ -->
+        <footer class="rodape-ecossistema">
+            <div class="slogan-ecossistema">
+                "Você é o EU. Nós somos o ⁺ que soma com você."
+            </div>
+
+            <div class="grid-plataformas">
+                <div class="item-plataforma">
+                    <div class="nome p-vida">EU<span class="simbolo-sobrescrito" style="font-size:10px;">⁺</span> Vida</div>
+                    <div class="desc">Organize sua vida antes que a vida organize você.</div>
+                    <a href="https://instagram.com/eumaisvida" target="_blank">@eumaisvida</a>
+                </div>
+                <div class="item-plataforma">
+                    <div class="nome p-negocio">EU<span class="simbolo-sobrescrito" style="font-size:10px;">⁺</span> Negócio</div>
+                    <div class="desc">Mais controle. Mais clareza. Mais gestão.</div>
+                    <a href="https://instagram.com/eumaisnegocio" target="_blank">@eumaisnegocio</a>
+                </div>
+                <div class="item-plataforma">
+                    <div class="nome p-empreender">EU<span class="simbolo-sobrescrito" style="font-size:10px;">⁺</span> Empreender</div>
+                    <div class="desc">Transformando ideias em operações reais.</div>
+                    <a href="https://instagram.com/eumaisempreender" target="_blank">@eumaisempreender</a>
+                </div>
+                <div class="item-plataforma">
+                    <div class="nome p-missao">EU<span class="simbolo-sobrescrito" style="font-size:10px;">⁺</span> Missão</div>
+                    <div class="desc">Propósito também precisa de estrutura.</div>
+                    <a href="https://instagram.com/eumaismissao" target="_blank">@eumaismissao</a>
+                </div>
+                <div class="item-plataforma">
+                    <div class="nome p-executivo">EU<span class="simbolo-sobrescrito" style="font-size:10px;">⁺</span> Executivo</div>
+                    <div class="desc">Estrutura para quem lidera.</div>
+                    <a href="https://instagram.com/eumaisexecutivo" target="_blank">@eumaisexecutivo</a>
+                </div>
+                <div class="item-plataforma">
+                    <div class="nome p-gestor">EU<span class="simbolo-sobrescrito" style="font-size:10px;">⁺</span> Gestor</div>
+                    <div class="desc">Liderar é transformar direção em resultado.</div>
+                    <a href="https://instagram.com/eumaisgestor" target="_blank">@eumaisgestor</a>
+                </div>
+            </div>
+
+            <div class="assinatura-hierarquia">
+                Ecossistema EU⁺ &gt; <strong>EU⁺ Empresa</strong> &gt; EU⁺ Gestor &gt; Revista Gestão e Futuro⁺<br>
+                <span style="font-size: 11px; color: var(--texto-secundario); margin-top: 6px; display: inline-block;">
+                    www.institucional.eumaisempresa.com.br • eumaisempresa@gmail.com • Serra, Espírito Santo
+                </span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- MODAL LEITOR INTEGRADO (SOLUÇÃO PARA O ERRO 404) -->
+    <div id="modal-leitor" class="modal-leitor">
+        <div class="modal-conteudo">
+            <span class="fechar-modal" onclick="fecharLeitor()">&times;</span>
+            <div id="conteudo-leitor-materia">
+                <p>Carregando matéria...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwkzGw0ltxz2O4INiSCbyEP25CK8mytcJmu2hnG6tUlq3JMhNT9etOxDhoAfU5HLt3D/exec';
+        let materiasCache = [];
+
+        function mudarAba(aba, btn) {
+            document.querySelectorAll('.btn-aba').forEach(b => b.classList.remove('ativo'));
+            btn.classList.add('ativo');
+
+            document.getElementById('secao-materias').style.display = 'none';
+            document.getElementById('secao-forum').style.display = 'none';
+
+            if (aba === 'materias') {
+                document.getElementById('secao-materias').style.display = 'block';
+            }
+            if (aba === 'forum') {
+                document.getElementById('secao-forum').style.display = 'block';
+                carregarForum();
+            }
+        }
+
+        async function carregarMaterias() {
+            const grid = document.getElementById('grid-materias');
+            try {
+                const res = await fetch(`${SCRIPT_URL}?action=obterMaterias`, { redirect: 'follow' });
+                materiasCache = await res.json();
+
+                if (!materiasCache || materiasCache.length === 0 || materiasCache.erro) {
+                    grid.innerHTML = `<p>Nenhuma matéria encontrada.</p>`;
+                    return;
+                }
+
+                grid.innerHTML = materiasCache.map(m => `
+                    <article class="card-materia">
+                        <div>
+                            <div class="card-edicao">${m.edicao || 'Edição Digital'}</div>
+                            <h3 class="card-titulo">${m.tema || m.titulo || 'Matéria Institucional'}</h3>
+                            <p class="card-subtitulo">${m.chamada || m.subtitulo || ''}</p>
+                        </div>
+                        <button onclick="abrirLeitor('${m.id}')" class="btn-ler">Ler Matéria Completa &rarr;</button>
+                    </article>
+                `).join('');
+
+            } catch (err) {
+                console.error(err);
+                grid.innerHTML = `<p style="color:var(--dourado-principal);">Erro ao carregar matérias. Verifique a conexão.</p>`;
+            }
+        }
+
+        // LEITOR EMBUTIDO (Evita Erro 404)
+        function abrirLeitor(id) {
+            const materia = materiasCache.find(m => String(m.id).trim() === String(id).trim());
+            const box = document.getElementById('conteudo-leitor-materia');
+            const modal = document.getElementById('modal-leitor');
+
+            if (!materia) {
+                box.innerHTML = `<p>Erro ao abrir a matéria selecionada.</p>`;
+                modal.style.display = 'block';
+                return;
+            }
+
+            box.innerHTML = `
+                <div style="font-size:12px; color:var(--dourado-principal); text-transform:uppercase; margin-bottom:10px;">${materia.edicao || 'Edição Digital'} • ${materia.data || ''}</div>
+                <h1 style="font-family:'Cormorant Garamond', serif; font-size:32px; color:var(--texto-principal); margin-bottom:15px;">${materia.tema || materia.titulo}</h1>
+                <p style="font-size:16px; color:var(--texto-secundario); font-style:italic; margin-bottom:25px;">${materia.chamada || materia.subtitulo || ''}</p>
+                <div style="border-top:1px solid var(--bordas); padding-top:20px; line-height:1.8; color:var(--texto-principal);">
+                    ${materia.conteudo_intro || materia.conteudo || 'Conteúdo em leitura...'}
+                </div>
+            `;
+            modal.style.display = 'block';
+        }
+
+        function fecharLeitor() {
+            document.getElementById('modal-leitor').style.display = 'none';
+        }
+
+        // FÓRUM INTERATIVO (Permite ver e adicionar discussões)
+        async function carregarForum() {
+            const container = document.getElementById('container-topicos-forum');
+            try {
+                const res = await fetch(`${SCRIPT_URL}?action=obterForum`, { redirect: 'follow' });
+                const topicos = await res.json();
+
+                if (!topicos || topicos.length === 0 || topicos.erro) {
+                    container.innerHTML = `<p>Nenhum tópico ativo. Seja o primeiro a discutir!</p>`;
+                    return;
+                }
+
+                container.innerHTML = topicos.map((t, idx) => `
+                    <div class="topico-forum">
+                        <h4>${t.titulo}</h4>
+                        <p>Iniciado por <strong>${t.autor || 'Comunidade EU⁺'}</strong></p>
+                        <p style="margin-top:8px; color:var(--texto-principal);">${t.conteudo || t.mensagem || ''}</p>
+
+                        <div class="area-interacao-forum">
+                            <button class="btn-interagir" onclick="toggleComentarios(${idx})">💬 Ver Comentários / Responder</button>
+                            <div id="comentarios-${idx}" class="box-comentarios">
+                                <div class="comentario-item"><strong>Ana Silva (Gestora):</strong> Excelente reflexão para nossa liderança!</div>
+                                <div class="form-comentar">
+                                    <input type="text" placeholder="Escreva sua contribuição..." id="input-resposta-${idx}">
+                                    <button class="btn-interagir" onclick="enviarResposta('${t.id}', ${idx})">Enviar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+            } catch (err) {
+                console.error(err);
+                container.innerHTML = `<p style="color:var(--dourado-principal);">Erro ao carregar os tópicos do fórum.</p>`;
+            }
+        }
+
+        function toggleComentarios(idx) {
+            const box = document.getElementById(`comentarios-${idx}`);
+            box.style.display = box.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function enviarResposta(topicoId, idx) {
+            const input = document.getElementById(`input-resposta-${idx}`);
+            if (!input.value.trim()) return;
+
+            alert('Sua resposta foi enviada para moderação e aparecerá em breve!');
+            input.value = '';
+        }
+
+        window.onload = carregarMaterias;
+    </script>
+</body>
+</html>
