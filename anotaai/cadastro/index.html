@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anota Aí+ | Cadastro Premium</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-color: #060E18; --gold-color: #C4A265; --text-main: #EEF0F2; --text-sec: #A0B1C1; }
+        body { background-color: var(--bg-color); color: var(--text-main); font-family: 'DM Sans', sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+        .container { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .card { background-color: rgba(255, 255, 255, 0.02); border: 1px solid rgba(196, 162, 101, 0.3); border-radius: 15px; padding: 40px; backdrop-filter: blur(10px); width: 100%; max-width: 750px; }
+        .brand-title { font-size: 3rem; color: var(--text-main); text-align: center; letter-spacing: 5px; font-family: 'Cormorant Garamond', serif; margin-bottom: 30px; }
+        .brand-plus { color: var(--gold-color); font-weight: bold; }
+        .section-title { color: var(--gold-color) !important; border-bottom: 1px solid rgba(196, 162, 101, 0.3); padding-bottom: 10px; margin-bottom: 25px; font-size: 1.4rem; font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+        .form-label { color: var(--text-main) !important; font-weight: 500; font-size: 0.9rem; margin-bottom: 8px; }
+        .form-control, .form-select { background-color: rgba(255, 255, 255, 0.05) !important; border: 1px solid rgba(196, 162, 101, 0.4) !important; color: #FFFFFF !important; border-radius: 8px; padding: 12px; }
+        .form-control:focus, .form-select:focus { background-color: rgba(255, 255, 255, 0.1) !important; border-color: var(--gold-color) !important; color: #FFFFFF !important; box-shadow: none; }
+        .btn-gold { background-color: var(--gold-color); color: var(--bg-color); font-weight: 700; border: none; padding: 16px; border-radius: 8px; text-transform: uppercase; width: 100%; transition: 0.3s; }
+        .btn-gold:hover { background-color: #d4b375; transform: translateY(-2px); }
+        .footer { text-align: center; padding: 30px; font-size: 0.8rem; color: var(--text-sec); letter-spacing: 2px; text-transform: uppercase; }
+        #successScreen, #forgotScreen { display: none; text-align: center; }
+        .cred-box { background: rgba(196, 162, 101, 0.1); border: 1px solid var(--gold-color); padding: 25px; border-radius: 12px; margin: 30px 0; }
+        .cred-value { color: #FFFFFF !important; font-size: 1.3rem; font-weight: 600; display: block; margin-bottom: 10px; }
+        .btn-whatsapp { background-color: #25D366; color: white !important; font-weight: 700; padding: 15px; border-radius: 8px; width: 100%; border: none; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card" id="formScreen">
+            <h1 class="brand-title">ANOTA AÍ<span class="brand-plus">+</span></h1>
+            <div style="background: rgba(196, 162, 101, 0.1); border: 1px solid var(--gold-color); color: var(--gold-color); padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 35px; font-weight: 600;">7 DIAS DE ACESSO PREMIUM ILIMITADO.</div>
+            
+            <form id="cadastroForm">
+                <div class="section-title">Identificação do Negócio</div>
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label">Nome da Empresa</label>
+                        <input type="text" class="form-control" id="nomeEmpresa" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Nome do Responsável</label>
+                        <input type="text" class="form-control" id="nomeResponsavel" required>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Segmento de Atuação</label>
+                    <select class="form-select" id="tipoServico" onchange="toggleOutro(this.value)" required>
+                        <option value="">Selecione...</option>
+                        <option value="Lavanderia">Lavanderia</option>
+                        <option value="Academia">Academia</option>
+                        <option value="Pet Shop">Pet Shop</option>
+                        <option value="Consultoria">Consultoria</option>
+                        <option value="Outro">Outro (especificar)</option>
+                    </select>
+                </div>
+                <div class="mb-4" id="divOutro" style="display: none;">
+                    <label class="form-label">Especifique o Segmento</label>
+                    <input type="text" class="form-control" id="outroServico">
+                </div>
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label">E-mail Corporativo</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">WhatsApp</label>
+                        <input type="tel" class="form-control" id="whatsapp" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-gold" id="btnSubmit">Finalizar e Iniciar Premium</button>
+                <div class="text-center mt-3">
+                    <a href="javascript:void(0)" onclick="showForgot()" style="color: var(--text-sec); font-size: 0.8rem;">Esqueci minha senha</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="card" id="forgotScreen">
+            <h2 class="gold-text mb-4">Recuperar Senha</h2>
+            <p class="mb-4">Digite seu e-mail para receber as credenciais.</p>
+            <input type="email" id="forgotEmail" class="form-control mb-3" placeholder="Seu e-mail de cadastro">
+            <button onclick="recuperarSenha()" class="btn btn-gold mb-3" id="btnForgot">ENVIAR SENHA</button>
+            <a href="javascript:void(0)" onclick="showForm()" class="d-block" style="color: var(--text-sec);">Voltar ao cadastro</a>
+        </div>
+
+        <div class="card" id="successScreen">
+            <h2 style="color: var(--gold-color); font-family: 'Cormorant Garamond', serif;">Anota Aí<span class="brand-plus">+</span></h2>
+            <div class="cred-box">
+                <span style="color: var(--gold-color); font-size: 0.8rem; text-transform: uppercase;">ID Cliente Mais</span>
+                <span class="cred-value" id="resID">---</span>
+                <span style="color: var(--gold-color); font-size: 0.8rem; text-transform: uppercase;">Usuário (E-mail)</span>
+                <span class="cred-value" id="resEmail">---</span>
+                <span style="color: var(--gold-color); font-size: 0.8rem; text-transform: uppercase;">Senha Gerada</span>
+                <span class="cred-value" id="resSenha">---</span>
+            </div>
+            <a href="javascript:void(0)" onclick="enviarWhats()" class="btn-whatsapp">SALVAR NO WHATSAPP</a>
+            <a href="https://eumaisempresa.github.io/anotaai/painel.html" class="btn btn-outline-light w-100">ACESSAR MEU PAINEL</a>
+        </div>
+    </div>
+
+    <footer class="footer">Ecossistema EU+ / Eu+ Empresa / Eu+ Negócio</footer>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxj7oDDxK3j6t_RNKmjUSZjRLXcK_lfRvP1smYUCKuLlj-5gXyMVjsw0BtKAr4u3OxX/exec';
+
+        function toggleOutro(val) { document.getElementById('divOutro').style.display = val === 'Outro' ? 'block' : 'none'; }
+        function showForgot() { document.getElementById('formScreen').style.display = 'none'; document.getElementById('forgotScreen').style.display = 'block'; }
+        function showForm() { document.getElementById('forgotScreen').style.display = 'none'; document.getElementById('formScreen').style.display = 'block'; }
+
+        document.getElementById('cadastroForm').onsubmit = function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnSubmit');
+            btn.disabled = true; btn.innerText = 'CONECTANDO AO GOOGLE...';
+            const params = new URLSearchParams({
+                action: 'cadastrar_prestador',
+                nomeEmpresa: document.getElementById('nomeEmpresa').value,
+                nomeResponsavel: document.getElementById('nomeResponsavel').value,
+                tipoServico: document.getElementById('tipoServico').value,
+                outroServico: document.getElementById('outroServico').value,
+                email: document.getElementById('email').value,
+                whatsapp: document.getElementById('whatsapp').value,
+                callback: 'handleResponse'
+            });
+            const script = document.createElement('script');
+            script.src = `${SCRIPT_URL}?${params.toString()}`;
+            document.body.appendChild(script);
+        };
+
+        function handleResponse(res) {
+            if(res.success) {
+                document.getElementById('formScreen').style.display = 'none';
+                document.getElementById('successScreen').style.display = 'block';
+                document.getElementById('resID').innerText = res.id_cliente_mais;
+                document.getElementById('resEmail').innerText = res.email;
+                document.getElementById('resSenha').innerText = res.senha;
+                window.userWhats = document.getElementById('whatsapp').value.replace(/\D/g,'');
+            } else { alert('Erro: ' + res.message); document.getElementById('btnSubmit').disabled = false; document.getElementById('btnSubmit').innerText = 'TENTAR NOVAMENTE'; }
+        }
+
+        function recuperarSenha() {
+            const email = document.getElementById('forgotEmail').value;
+            if(!email) return alert('Digite seu e-mail');
+            const btn = document.getElementById('btnForgot');
+            btn.disabled = true; btn.innerText = 'ENVIANDO...';
+            const script = document.createElement('script');
+            script.src = `${SCRIPT_URL}?action=recuperar_senha&email=${email}&callback=handleForgot`;
+            document.body.appendChild(script);
+        }
+
+        function handleForgot(res) {
+            alert(res.message);
+            document.getElementById('btnForgot').disabled = false;
+            document.getElementById('btnForgot').innerText = 'ENVIAR SENHA';
+            if(res.success) showForm();
+        }
+
+        function enviarWhats() {
+            const msg = `*Anota Aí+*\nID: ${document.getElementById('resID').innerText}\nUsuário: ${document.getElementById('resEmail').innerText}\nSenha: ${document.getElementById('resSenha').innerText}\n\nAcesse: https://eumaisempresa.github.io/anotaai/painel.html`;
+            window.open(`https://wa.me/${window.userWhats}?text=${encodeURIComponent(msg)}`);
+        }
+    </script>
+</body>
+</html>
