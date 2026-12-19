@@ -60,4 +60,4 @@ Este catálogo descreve o conteúdo encontrado no commit de origem. A presença 
 - `agenda/`, `avaliacao/`, `eumaisvarejo/` e `vidaecarreira/` contêm apenas arquivos de transferência/redirecionamento no commit documentado. Os destinos configurados podem ser antigos; valide-os antes de divulgar como endereços atuais.
 - Existem nomes que parecem variantes ou produtos relacionados (por exemplo, `sabermais`/`sabermais2`, `minhalojamais`/`minhalojamais2` e `vendamais`/`vendamais2`); foram mantidos separados porque são pastas distintas.
 - `dashclientes/` e `mapavivodacarreira/` contêm arquivos grandes/bundles cuja interface e funcionamento não puderam ser verificados integralmente.
-- A página `index.html` na raiz do repositório não foi alterada nesta etapa; seu conteúdo atual ainda apresenta as seis plataformas, não este catálogo.
+- A página `index.html` na raiz apresenta o catálogo pesquisável das ferramentas e usa o domínio `apps.eumaisempresa.com.br` como endereço canônico.
