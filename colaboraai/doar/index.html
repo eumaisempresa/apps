@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doar agora | Colabora AI⁺</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #060E18;
+            --bg-secondary: #0A1624;
+            --gold-primary: #C4974A;
+            --green-missao: #7AAD66;
+            --text-primary: #EEF0F2;
+        }
+        body { background-color: var(--bg-primary); color: var(--text-primary); font-family: 'DM Sans', sans-serif; }
+        .font-serif { font-family: 'Cormorant Garamond', serif; }
+        .gold-text { color: var(--gold-primary); }
+        .green-text { color: var(--green-missao); }
+        .glass-card { background: var(--bg-secondary); border: 1px solid rgba(196, 151, 74, 0.1); }
+        .num-btn {
+            height: 45px; display: flex; align-items: center; justify-content: center;
+            border-radius: 10px; font-size: 12px; font-weight: bold; cursor: pointer;
+            transition: all 0.2s; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .num-vago { background: rgba(122, 173, 102, 0.1); color: var(--green-missao); border-color: rgba(122, 173, 102, 0.2); }
+        .num-selecionado { background: var(--gold-primary); color: #000; border-color: var(--gold-primary); }
+        .num-reservado { background: rgba(251, 191, 36, 0.1); color: #fbbf24; border-color: rgba(251, 191, 36, 0.2); cursor: not-allowed; }
+        .num-pago { background: rgba(239, 68, 68, 0.1); color: #ef4444; border-color: rgba(239, 68, 68, 0.2); cursor: not-allowed; }
+        .btn-green { background-color: var(--green-missao); color: #060E18; font-weight: 900; }
+        input { color: #000 !important; } /* Garante visibilidade do texto digitado */
+    </style>
+</head>
+<body class="min-h-screen pb-20">
+
+    <header class="w-full py-8 px-4 text-center space-y-2">
+        <h1 class="text-4xl font-serif font-semibold tracking-tighter">COLABORA AI<span class="gold-text">⁺</span></h1>
+        <div class="space-y-1">
+            <p class="text-[10px] font-bold gold-text uppercase tracking-widest" id="idInstituicao">ID: ---</p>
+            <p class="text-xs font-serif italic text-zinc-400" id="nomeInstituicao">Carregando Instituição...</p>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 space-y-8">
+        <section class="glass-card rounded-[2rem] p-8 space-y-6 text-center">
+            <h2 class="text-3xl font-serif italic" id="nomeCampanha">---</h2>
+            <div class="flex justify-center gap-8 py-4 border-y border-white/5">
+                <div>
+                    <p class="text-[9px] font-bold text-zinc-500 uppercase">Cota de Doação</p>
+                    <p class="text-2xl font-black gold-text" id="valorCota">R$ 0,00</p>
+                </div>
+                <div>
+                    <p class="text-[9px] font-bold text-zinc-500 uppercase">Status</p>
+                    <p class="text-2xl font-black green-text" id="statusCampanha">---</p>
+                </div>
+            </div>
+            <div class="text-left space-y-4">
+                <div>
+                    <p class="text-[10px] font-bold green-text uppercase mb-1">Propósito</p>
+                    <p class="text-sm text-zinc-300 leading-relaxed" id="descPropisito">---</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-4">
+            <div class="flex justify-between items-center px-2">
+                <h3 class="text-xl font-serif italic">Escolha suas cotas</h3>
+                <div class="flex gap-3 text-[9px] font-bold uppercase">
+                    <span class="flex items-center gap-1"><div class="w-2 h-2 rounded-full bg-green-600"></div> Livres</span>
+                    <span class="flex items-center gap-1"><div class="w-2 h-2 rounded-full bg-amber-500"></div> Reservados</span>
+                </div>
+            </div>
+            <div class="glass-card rounded-[2rem] p-6">
+                <div id="gridNumeros" class="grid grid-cols-6 md:grid-cols-10 gap-2"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="footerCheckout" class="fixed bottom-0 left-0 w-full bg-[#0A1624] border-t border-gold-primary/20 p-4 transform translate-y-full transition-all duration-300 z-50">
+        <div class="max-w-3xl mx-auto flex items-center justify-between">
+            <div>
+                <p class="text-[10px] font-bold text-zinc-500 uppercase">Selecionadas</p>
+                <p id="txtCheckout" class="text-sm font-black gold-text">Nenhuma</p>
+            </div>
+            <button onclick="abrirModalReserva()" class="btn-green px-8 py-3 rounded-xl uppercase text-xs tracking-widest shadow-xl">
+                DOAR <span id="totalCheckout">R$ 0,00</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="modalReserva" class="fixed inset-0 bg-black/95 z-[100] hidden items-center justify-center p-4">
+        <div class="glass-card rounded-[2.5rem] p-8 max-w-md w-full space-y-6">
+            <div class="text-center">
+                <h2 class="text-3xl font-serif italic green-text">Confirmar Doação</h2>
+                <p class="text-[9px] text-zinc-500 uppercase tracking-widest mt-1">Identifique-se para validar sua cota</p>
+            </div>
+            <form id="formReserva" class="space-y-4">
+                <input type="text" id="nomeDoador" placeholder="Seu Nome" class="w-full rounded-xl px-4 py-4 outline-none font-bold" required>
+                <input type="tel" id="zapDoador" placeholder="WhatsApp" class="w-full rounded-xl px-4 py-4 outline-none font-bold" required>
+                
+                <div class="bg-black/40 p-5 rounded-2xl space-y-3 border border-white/5">
+                    <div class="flex justify-between items-center"><span class="text-[10px] uppercase text-zinc-500">Chave PIX:</span><span id="pixCampanha" class="font-bold green-text">---</span></div>
+                    <button type="button" onclick="copiarPix()" class="w-full text-[9px] font-bold text-zinc-400 uppercase border border-zinc-700 py-2 rounded-lg hover:bg-white/5"><i class="fa-solid fa-copy mr-1"></i> Copiar Chave PIX</button>
+                    <div class="h-[1px] bg-white/5 my-1"></div>
+                    <div class="flex justify-between text-xs"><span class="text-zinc-500">Cotas:</span><span id="resumoCotas" class="font-bold gold-text">---</span></div>
+                    <div class="flex justify-between text-lg font-black"><span class="text-white">Total:</span><span id="resumoTotal" class="gold-text">R$ 0,00</span></div>
+                </div>
+
+                <p class="text-[9px] text-zinc-500 text-center italic">"Envio meu nome e telefone de forma voluntária para participar da ação social."</p>
+
+                <button type="submit" id="btnConfirmar" class="w-full btn-green py-4 rounded-xl uppercase text-xs tracking-widest shadow-xl">
+                    RESERVAR E ENVIAR COMPROVANTE
+                </button>
+                <button type="button" onclick="fecharModalReserva()" class="w-full text-zinc-500 text-[10px] font-bold uppercase">Cancelar</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycby3plm3c3F14xqTQBT46XDWX2n9esatskO2ny0jpdlwDfMGyQkf78tSHjY1vmWw34J0kw/exec";
+        const urlParams = new URLSearchParams(window.location.search);
+        const idCampanha = urlParams.get('id');
+        const idCliente = urlParams.get('cli');
+
+        let dadosCampanha = null;
+        let selecionados = [];
+        let ocupados = {};
+
+        async function init() {
+            if(!idCampanha || !idCliente) { alert("Link inválido."); return; }
+            await carregarDados();
+        }
+
+        async function carregarDados() {
+            try {
+                // Carrega nome da instituição para o cabeçalho
+                const resL = await fetch(`${API_URL}?action=validarlogin&idCliente=${idCliente}&senha=DUMMY`);
+                const jsonL = await resL.json();
+                document.getElementById("idInstituicao").innerText = "ID: " + idCliente;
+                document.getElementById("nomeInstituicao").innerText = jsonL.nomeInstituicao || "Instituição Colaboradora";
+
+                const resC = await fetch(`${API_URL}?action=listarcampanhas&idCliente=${idCliente}`);
+                const jsonC = await resC.json();
+                dadosCampanha = jsonC.campanhas.find(c => c.id === idCampanha);
+                
+                document.getElementById("nomeCampanha").innerText = dadosCampanha.nome;
+                document.getElementById("valorCota").innerText = `R$ ${dadosCampanha.valorCota.toFixed(2)}`;
+                document.getElementById("statusCampanha").innerText = dadosCampanha.status;
+                document.getElementById("descPropisito").innerText = dadosCampanha.descricaoPremios;
+                document.getElementById("pixCampanha").innerText = dadosCampanha.chavePix;
+                
+                const resR = await fetch(`${API_URL}?action=listarreservas&idCliente=${idCliente}&idCampanha=${idCampanha}`);
+                const jsonR = await resR.json();
+                ocupados = {};
+                jsonR.reservas.forEach(r => {
+                    const nums = r.numero.split(", ");
+                    nums.forEach(n => ocupados[parseInt(n)] = r.statusPagamento === "Aprovado" ? "pago" : "reservado");
+                });
+                renderizarGrid();
+            } catch(e) { console.error(e); }
+        }
+
+        function renderizarGrid() {
+            const grid = document.getElementById("gridNumeros");
+            grid.innerHTML = "";
+            const total = parseInt(dadosCampanha.totalNumeros);
+            for(let i=1; i<=total; i++) {
+                const btn = document.createElement("div");
+                btn.className = "num-btn ";
+                btn.innerText = i.toString().padStart(3, '0');
+                if(ocupados[i]) { btn.className += ocupados[i] === "pago" ? "num-pago" : "num-reservado"; }
+                else {
+                    btn.className += selecionados.includes(i) ? "num-selecionado" : "num-vago";
+                    btn.onclick = () => alternarSelecao(i);
+                }
+                grid.appendChild(btn);
+            }
+        }
+
+        function alternarSelecao(num) {
+            if(selecionados.includes(num)) { selecionados = selecionados.filter(n => n !== num); }
+            else { selecionados.push(num); }
+            renderizarGrid(); atualizarCheckout();
+        }
+
+        function atualizarCheckout() {
+            const footer = document.getElementById("footerCheckout");
+            if(selecionados.length > 0) {
+                footer.classList.remove("translate-y-full");
+                document.getElementById("txtCheckout").innerText = selecionados.sort((a,b)=>a-b).join(", ");
+                document.getElementById("totalCheckout").innerText = `R$ ${(selecionados.length * dadosCampanha.valorCota).toFixed(2)}`;
+            } else { footer.classList.add("translate-y-full"); }
+        }
+
+        function abrirModalReserva() {
+            document.getElementById("resumoCotas").innerText = selecionados.join(", ");
+            document.getElementById("resumoTotal").innerText = `R$ ${(selecionados.length * dadosCampanha.valorCota).toFixed(2)}`;
+            document.getElementById("modalReserva").classList.remove("hidden");
+            document.getElementById("modalReserva").classList.add("flex");
+        }
+
+        function fecharModalReserva() { document.getElementById("modalReserva").classList.add("hidden"); document.getElementById("modalReserva").classList.remove("flex"); }
+
+        function copiarPix() {
+            const pix = document.getElementById("pixCampanha").innerText;
+            navigator.clipboard.writeText(pix); alert("Chave PIX copiada!");
+        }
+
+        document.getElementById("formReserva").onsubmit = async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("btnConfirmar");
+            btn.disabled = true; btn.innerText = "PROCESSANDO...";
+            const dados = {
+                action: "registrardoacao",
+                idCliente: idCliente,
+                idCampanha: idCampanha,
+                comprador: document.getElementById("nomeDoador").value,
+                whatsapp: document.getElementById("zapDoador").value,
+                numeros: selecionados.map(n => n.toString().padStart(3, '0')).join(", ")
+            };
+            try {
+                const res = await fetch(API_URL, { method: "POST", body: JSON.stringify(dados) });
+                const json = await res.json();
+                if(json.status === "sucesso") {
+                    alert("Reserva realizada! Clique em OK para enviar o comprovante.");
+                    const msg = `Olá, realizei uma doação na campanha ${dadosCampanha.nome}.\n\nCotas: ${dados.numeros}\nTotal: ${document.getElementById("resumoTotal").innerText}\nChave PIX: ${dadosCampanha.chavePix}\n\nEstou enviando o comprovante em anexo.`;
+                    window.location.href = `https://api.whatsapp.com/send?phone=27997161826&text=${encodeURIComponent(msg)}`;
+                }
+            } catch(e) { alert("Erro ao processar."); }
+            btn.disabled = false; btn.innerText = "RESERVAR E ENVIAR COMPROVANTE";
+        };
+        init();
+    </script>
+</body>
+</html>
