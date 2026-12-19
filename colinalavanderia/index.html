@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lavanderia Colinas | Cuidado Inteligente</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        :root {
+            --blue-primary: #1e3c72;
+            --blue-light: #2a5298;
+            --blue-soft: #eef2f7;
+            --accent-green: #25d366;
+            --accent-dark: #128c7e;
+            --text-dark: #2c3e50;
+            --text-muted: #7f8c8d;
+            --white: #ffffff;
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- 1. AJUSTE: LOGO PREENCHENDO TODO O ESPAÇO NATAL DO CONTÊINER --- */
+        .logo-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            overflow: hidden;
+            border: 3px solid var(--white);
+            background-color: var(--white);
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* --- 2. AJUSTE: BOTÃO "COMO CHEGAR" VISUALMENTE INDICANDO MAPA (ÍCONE EM CSS) --- */
+        .btn-maps {
+            background-color: var(--blue-primary);
+            color: var(--white);
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(30, 60, 114, 0.2);
+        }
+
+        .btn-maps::before {
+            content: '';
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .btn-maps:hover {
+            background-color: var(--blue-light);
+            transform: translateY(-1px);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, var(--blue-soft) 0%, #e6ecf5 100%);
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            color: var(--blue-primary);
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            max-width: 700px;
+            margin: 0 auto 25px auto;
+            color: var(--text-dark);
+        }
+
+        /* --- IMAGEM ÚNICA DA LAVANDERIA --- */
+        .main-image-box {
+            width: 100%;
+            max-width: 750px;
+            height: 380px;
+            margin: -10px auto 40px auto;
+            border-radius: var(--radius);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            background-color: #d3dce6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 4px solid var(--white);
+        }
+
+        .main-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- CORPORATE SECTION --- */
+        .corporate-section {
+            background-color: var(--blue-primary);
+            color: var(--white);
+            padding: 45px 35px;
+            border-radius: var(--radius);
+            margin-bottom: 50px;
+        }
+
+        .corp-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .corp-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .corp-content h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .corp-content p {
+            margin-bottom: 20px;
+            color: #cbd5e1;
+            font-size: 1rem;
+        }
+
+        .corp-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 580px) {
+            .corp-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .corp-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .corp-list li::before {
+            content: "✓";
+            color: var(--accent-green);
+            font-weight: 900;
+        }
+
+        /* --- 3. AJUSTE: LINK NO BOX B2B QUE LEVA AO FORMULÁRIO --- */
+        .btn-corp-trigger {
+            display: block;
+            text-align: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border-left: 2px solid rgba(255,255,255,0.2);
+            padding-left: 20px;
+            color: var(--accent-green);
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-corp-trigger:hover {
+            color: var(--white);
+            transform: scale(1.02);
+        }
+
+        @media (max-width: 768px) {
+            .btn-corp-trigger {
+                border-left: none;
+                border-top: 2px solid rgba(255,255,255,0.2);
+                padding-left: 0;
+                padding-top: 20px;
+            }
+        }
+
+        /* --- FORMULÁRIO DE TRIAGEM --- */
+        .form-section {
+            padding: 50px 0;
+            background-color: var(--blue-soft);
+            border-radius: var(--radius);
+            scroll-behavior: smooth;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--blue-primary);
+            font-size: 1.8rem;
+        }
+
+        .main-form-card {
+            background: var(--white);
+            max-width: 750px;
+            margin: 0 auto;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, var(--blue-primary) 0%, var(--blue-light) 100%);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .form-body {
+            padding: 30px 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label.main-label {
+            display: block;
+            font-weight: 700;
+            color: var(--blue-primary);
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background-color: #f8fafc;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            border-color: var(--blue-light);
+            background-color: var(--white);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .type-selector-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .type-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .type-option label {
+            display: block;
+            text-align: center;
+            background: #f1f5f9;
+            border: 2px solid #e2e8f0;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .type-option input[type="radio"]:checked + label {
+            background-color: var(--blue-soft);
+            border-color: var(--blue-primary);
+            color: var(--blue-primary);
+        }
+
+        /* --- 4. AJUSTE: VISÃO EXCLUSIVA DO B2B (CAMPOS ESCONDIDOS POR PADRÃO) --- */
+        .b2b-exclusive-fields {
+            display: none;
+            background-color: #f0fdf4;
+            border: 2px dashed var(--accent-green);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* RECURSO DE INFRAESTRUTURA ABRIR/FECHAR RESIDENCIAL */
+        .conditional-service-box {
+            background-color: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .service-trigger-header {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            background-color: #ffffff;
+        }
+
+        .service-trigger-header input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--blue-primary);
+        }
+
+        .service-trigger-header span {
+            font-weight: 700;
+            color: var(--blue-primary);
+        }
+
+        .service-content-slider {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+            background-color: #f8fafc;
+        }
+
+        .conditional-service-box.open .service-content-slider {
+            max-height: 1200px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .inner-padding {
+            padding: 20px;
+        }
+
+        .sub-services-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--blue-light);
+            margin: 15px 0 8px 0;
+            font-weight: 700;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .sub-services-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .checkbox-group-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .inner-checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .inner-checkbox-item label {
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* BOTÃO DO WHATSAPP */
+        button.btn-whatsapp-submit {
+            width: 100%;
+            background-color: var(--accent-green);
+            color: var(--white);
+            border: none;
+            padding: 16px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        button.btn-whatsapp-submit:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-1px);
+        }
+
+        /* --- RODAPÉ --- */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 40px 0 25px 0;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-address {
+            margin-bottom: 20px;
+            color: #cbd5e1;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .footer-socials a {
+            text-decoration: none;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 20px;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .social-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .social-facebook {
+            background-color: #1877f2;
+        }
+
+        .footer-socials a:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .credits {
+            border-top: 1px solid #1e293b;
+            padding-top: 20px;
+            font-size: 0.8rem;
+        }
+
+        .credits .brand-link {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 700;
+            border-bottom: 1px dashed #38bdf8;
+            padding-bottom: 1px;
+            transition: var(--transition);
+        }
+
+        .credits .brand-link:hover {
+            color: var(--white);
+            border-color: var(--white);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-flex">
+            <div class="logo-container">
+                <img src="logo.png" alt="Logo Lavanderia Colinas">
+            </div>
+            <a href="https://maps.app.goo.gl/g3hCYL2JRWaSU6TA9" class="btn-maps" target="_blank">
+                Como Chegar
+            </a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Roupas prontas para o guarda-roupa</h1>
+            <p>Economize água, energia e tempo livre. Entregamos suas peças perfeitamente limpas, cheirosas e passadas. Escolha os serviços abaixo e solicite seus valores pelo WhatsApp.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="main-image-box">
+            <img src="imagem_lavanderia.png" alt="Estrutura de Lavanderia Profissional Colinas">
+        </div>
+    </div>
+
+    <section class="container">
+        <div class="corporate-section">
+            <div class="corp-grid">
+                <div class="corp-content">
+                    <h2>Atendimento Exclusivo para Empresas</h2>
+                    <p>Processamento de alta volumetria com agilidade operacional e faturamento facilitado para negócios da região.</p>
+                    <ul class="corp-list">
+                        <li>Salões de Beleza & Clínicas</li>
+                        <li>Restaurantes & Cafeterias</li>
+                        <li>Pousadas, Hotéis & Airbnb</li>
+                        <li>Uniformes & EPIs de Tecido</li>
+                    </ul>
+                </div>
+                <a href="#solicitar-cotacao" class="btn-corp-trigger" onclick="selectB2BProfile()">
+                    CONTRATOS MENSAIS B2B
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container form-section" id="solicitar-cotacao">
+        <div class="section-title">
+            <h2>Solicite seu Orçamento Comercial</h2>
+        </div>
+
+        <div class="main-form-card">
+            <div class="form-header">
+                <p id="instruction-text" style="font-weight: 600; font-size: 0.95rem;">Selecione abaixo para abrir e detalhar as opções</p>
+            </div>
+
+            <form id="lavanderiaForm" class="form-body">
+                
+                <div class="form-group">
+                    <label class="main-label" for="nome">Seu Nome:</label>
+                    <input type="text" id="nome" required placeholder="Digite seu nome">
+                </div>
+
+                <div class="form-group">
+                    <label class="main-label">Perfil de Atendimento:</label>
+                    <div class="type-selector-grid">
+                        <div class="type-option">
+                            <input type="radio" id="perfil_residencial" name="perfil" value="Uso Pessoal / Residencial" checked onchange="handleProfileChange()">
+                            <label for="perfil_residencial">Uso Pessoal</label>
+                        </div>
+                        <div class="type-option">
+                            <input type="radio" id="perfil_empresa" name="perfil" value="Empresarial / Corporativo (B2B)" onchange="handleProfileChange()">
+                            <label for="perfil_empresa">Empresa / B2B</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="b2b-exclusive-fields" id="b2b-fields">
+                    <div class="form-group">
+                        <label class="main-label" for="nome_empresa" style="color: #166534;">1. Nome da Empresa:</label>
+                        <input type="text" id="nome_empresa" placeholder="Ex: Salão Beleza Viva, Hotel Central...">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="main-label" for="detalhe_necessidade" style="color: #166534;">2. Detalhe sua Necessidade:</label>
+                        <textarea id="detalhe_necessidade" placeholder="Descreva os tipos de peças, volume médio semanal ou mensal e frequência desejada para coleta/entrega..."></textarea>
+                    </div>
+                </div>
+
+                <div id="residential-services-container">
+                    <div class="conditional-service-box" id="box_lava_passa">
+                        <div class="service-trigger-header" onclick="toggleServiceBox('box_lava_passa', 'chk_lava_passa')">
+                            <input type="checkbox" id="chk_lava_passa" onchange="stopPropagation(event)">
+                            <span>1. Lava e Passa (Peças Avulsas / Planos Mensais)</span>
+                        </div>
+                        
+                        <div class="service-content-slider">
+                            <div class="inner-padding">
+                                <div class="sub-services-title">Planos Mensais - Uso Pessoal</div>
+                                <div class="checkbox-group-grid">
+                                    <div class="inner-checkbox-item"><input type="checkbox" name="servicos" id="p_07" value="Plano 07 peças/semana"><label for="p_07">07 Peças por Semana</label></div>
+                                    <div class="inner-checkbox-item"><input type="checkbox" name="servicos" id="p_10" value="Plano 10 peças/semana"><label for="p_10">10 Peças por Semana</label></div>
+                                    <div class="inner-checkbox-item"><input type="checkbox" name="servicos" id="p_15" value="Plano 15 peças/semana"><label for="p_15">15 Peças por Semana</label></div>
+                                    <div class="inner-checkbox-item"><input type="checkbox" name="servicos" id="p_20" value="Plano 20 peças/semana"><label for="p_20">20 Peças por Semana</label></div>
+                                    <div class="inner-checkbox-item"><input type="checkbox" name="servicos" id="p_30" value="Plano 30 peças/semana"><label for="p_30">30 Peças por Semana</label></div>
+                                    <div class="inner-checkbox-item"><input type="checkbox" name="servicos" id="p_40" value="Plano 40 peças/semana"><label for="p_40">40 Peças por Semana</label></div>
+                                    <div class="inner-checkbox-item"><input type="checkbox" name="servicos" id="p_60" value="Plano 60 peças/semana"><label for="p_60">60 Peças por Semana</label></div>
+                                    <div class="inner-checkbox-item"><input type="checkbox" name="servicos" id="p_80" value="Plano 80 peças/semana"><label for="p_80">80 Peças por Semana</label></div>
+                                    <div class="inner-checkbox-item"><input type="checkbox" name="servicos" id="p_terno" value="Pacote Terno Mensal"><label for="p_terno">Pacote Terno</label></div>
+                                </div>
+
+                                <div class="sub-services-title">Planos Mensais - Cama & Banho</div>
+                                <div class="checkbox-group-grid">
+                                    <div class="inner-checkbox-item"><input type="checkbox" name="servicos" id="plano_01" value="Plano Cama/Banho 01"><label for="plano_01">Plano 01 (05 pcs/sem)</label></div>
+                                    <div class="inner-checkbox-item"><input type="checkbox" name="servicos" id="plano_02" value="Plano Cama/Banho 02"><label for="plano_02">Plano 02 (10 pcs/sem)</label></div>
+                                    <div class="inner-checkbox-item"><input type="checkbox" name="servicos" id="plano_03" value="Plano Cama/Banho 03"><label for="plano_03">Plano 03 (12 pcs/sem)</label></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="conditional-service-box" id="box_passadoria">
+                        <div class="service-trigger-header" onclick="toggleServiceBox('box_passadoria', 'chk_passadoria')">
+                            <input type="checkbox" id="chk_passadoria" onchange="stopPropagation(event)">
+                            <span>2. Serviço Exclusivo de Passar (Passadoria)</span>
+                        </div>
+                        
+                        <div class="service-content-slider">
+                            <div class="inner-padding">
+                                <div class="form-group">
+                                    <label class="main-label" for="qtd_passar" style="color: var(--text-dark); font-size: 0.8rem;">Quantidade estimada de peças:</label>
+                                    <input type="text" id="qtd_passar" placeholder="Ex: 15 peças">
+                                </div>
+                                <div class="inner-checkbox-item" style="max-width: 250px;">
+                                    <input type="checkbox" id="passar_festa" value="Sim">
+                                    <label for="passar_festa">Inclui Roupas de Festa</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-whatsapp-submit">
+                    Solicitar Orçamento via WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="footer-address">Rua Monte Sinai, 54 - Colina de Laranjeiras, Serra - ES</p>
+            
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/lavanderiacolinas" class="social-instagram" target="_blank">Instagram</a>
+                <a href="https://www.facebook.com/share/198Ljc3xrg/" class="social-facebook" target="_blank">Facebook</a>
+            </div>
+
+            <div class="credits">
+                Tecnologia e Soluções Comerciais desenvolvidas por 
+                <a href="https://eumaisempresa.github.io/eumaisempreendedor/" class="brand-link" target="_blank">EU+ Empreendedor</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // GERENCIADOR DE TRANSIÇÃO VISUAL DO FORMULÁRIO (MUDANÇA DE PERFIL)
+        function handleProfileChange() {
+            const isB2B = document.getElementById('perfil_empresa').checked;
+            const b2bFields = document.getElementById('b2b-fields');
+            const residentialFields = document.getElementById('residential-services-container');
+            const instructionText = document.getElementById('instruction-text');
+            const inputEmpresa = document.getElementById('nome_empresa');
+
+            if (isB2B) {
+                b2bFields.style.display = 'block';
+                residentialFields.style.display = 'none';
+                instructionText.textContent = "Preencha os detalhes da sua empresa para receber uma proposta customizada";
+                inputEmpresa.setAttribute('required', 'true');
+            } else {
+                b2bFields.style.display = 'none';
+                residentialFields.style.display = 'block';
+                instructionText.textContent = "Selecione abaixo para abrir e detalhar as opções";
+                inputEmpresa.removeAttribute('required');
+            }
+        }
+
+        // FUNÇÃO ATIVADA AO CLICAR NO LINK DO CARD CORPORATIVO
+        function selectB2BProfile() {
+            document.getElementById('perfil_empresa').checked = true;
+            handleProfileChange();
+        }
+
+        function toggleServiceBox(boxId, checkboxId) {
+            const box = document.getElementById(boxId);
+            const checkbox = document.getElementById(checkboxId);
+            checkbox.checked = !checkbox.checked;
+            
+            if(checkbox.checked) {
+                box.classList.add('open');
+            } else {
+                box.classList.remove('open');
+                limparCamposInternos(box);
+            }
+        }
+
+        function stopPropagation(event) {
+            event.stopPropagation();
+            const checkbox = event.target;
+            const box = checkbox.closest('.conditional-service-box');
+            
+            if(checkbox.checked) {
+                box.classList.add('open');
+            } else {
+                box.classList.remove('open');
+                limparCamposInternos(box);
+            }
+        }
+
+        function limparCamposInternos(box) {
+            const checkboxes = box.querySelectorAll('input[type="checkbox"]:not([id^="chk_"])');
+            checkboxes.forEach(chk => chk.checked = false);
+            const inputsText = box.querySelectorAll('input[type="text"]');
+            inputsText.forEach(ipt => ipt.value = '');
+        }
+
+        // COMPILADOR DE CONVERSÃO PARA WHATSAPP
+        document.getElementById('lavanderiaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nome = document.getElementById('nome').value.trim();
+            const isB2B = document.getElementById('perfil_empresa').checked;
+            const perfil = isB2B ? "Empresarial / Corporativo (B2B)" : "Uso Pessoal / Residencial";
+
+            let msg = `*SOLICITAÇÃO DE COTAÇÃO - LAVANDERIA COLINAS*\n`;
+            msg += `-------------------------------------------\n\n`;
+            msg += `• *Responsável:* ${nome}\n`;
+            msg += `• *Perfil:* ${perfil}\n`;
+
+            if (isB2B) {
+                const empresa = document.getElementById('nome_empresa').value.trim();
+                const necessidade = document.getElementById('detalhe_necessidade').value.trim();
+
+                msg += `• *Empresa:* ${empresa}\n\n`;
+                msg += `*NECESSIDADE INFORMADA:*\n`;
+                msg += `"${necessidade ? necessidade : 'Contrato corporativo sob demanda.'}"\n`;
+            } else {
+                const querLavaPassa = document.getElementById('chk_lava_passa').checked;
+                const querPassaria = document.getElementById('chk_passadoria').checked;
+
+                if(!querLavaPassa && !querPassaria) {
+                    alert('Selecione ao menos um serviço para gerar seu orçamento.');
+                    return;
+                }
+
+                msg += `\n*SERVIÇOS DE INTERESSE:*\n`;
+
+                if(querLavaPassa) {
+                    msg += `\n» *1. LAVA E PASSA:*\n`;
+                    const itens = [];
+                    const checkboxes = document.querySelectorAll('input[name="servicos"]:checked');
+                    checkboxes.forEach(item => itens.push(`  - ${item.value}`));
+                    msg += itens.length > 0 ? itens.join('\n') + `\n` : `  - Especificar peças no balcão\n`;
+                }
+
+                if(querPassaria) {
+                    msg += `\n» *2. SERVIÇO DE PASSAR EXCLUSIVO:*\n`;
+                    const qtd = document.getElementById('qtd_passar').value.trim();
+                    const festa = document.getElementById('passar_festa').checked ? "Sim" : "Não";
+                    msg += `  - *Quantidade:* ${qtd ? qtd : 'A alinhar'}\n`;
+                    msg += `  - *Roupas de Festa:* ${festa}\n`;
+                }
+            }
+
+            msg += `\n-------------------------------------------\n`;
+            msg += `_Olá! Preenchi minhas preferências na página e gostaria de alinhar os próximos passos do atendimento._`;
+
+            window.open(`https://api.whatsapp.com/send?phone=5527998295035&text=${encodeURIComponent(msg)}`, '_blank');
+        });
+    </script>
+</body>
+</html>
