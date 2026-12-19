@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | Fluent⁺ — EU⁺ Executivo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-principal: #060E18;
+            --bg-secundario: #0A1624;
+            --dourado: #C4974A;
+            --dourado-subtle: rgba(196,151,74,0.18);
+            --txt-principal: #EEF0F2;
+            --txt-secundario: #7A8FA3;
+        }
+        body {
+            background-color: var(--bg-principal);
+            color: var(--txt-principal);
+            font-family: 'DM Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        .card-cadastro {
+            background-color: var(--bg-secundario);
+            border: 1px solid var(--dourado-subtle);
+            padding: 50px;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 4px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            font-size: 2.2rem;
+            color: var(--txt-principal);
+            margin: 0 0 10px 0;
+            letter-spacing: 0.02em;
+        }
+        h1 span.sup {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            color: var(--dourado);
+            font-size: 0.42em;
+            vertical-align: super;
+        }
+        .tagline {
+            color: var(--txt-secundario);
+            font-size: 0.95rem;
+            margin-bottom: 35px;
+            font-weight: 300;
+        }
+        .form-group {
+            margin-bottom: 22px;
+        }
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--txt-secundario);
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+        input, select {
+            width: 100%;
+            background-color: var(--bg-principal);
+            border: 1px solid var(--dourado-subtle);
+            padding: 12px 16px;
+            color: var(--txt-principal);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            border-radius: 2px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--dourado);
+        }
+        button, .btn-wa {
+            width: 100%;
+            background-color: transparent;
+            border: 1px solid var(--dourado);
+            color: var(--txt-principal);
+            padding: 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+        button:hover, .btn-wa:hover {
+            background-color: var(--dourado);
+            color: var(--bg-principal);
+        }
+        .sucesso-container {
+            display: none;
+            text-align: center;
+        }
+        .sucesso-info {
+            background-color: var(--bg-principal);
+            border: 1px solid var(--dourado-subtle);
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            border-radius: 2px;
+        }
+        .sucesso-info div {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        .sucesso-info strong {
+            color: var(--dourado);
+        }
+        footer {
+            padding: 25px;
+            text-align: center;
+            border-top: 1px solid var(--dourado-subtle);
+            font-size: 0.8rem;
+            color: var(--txt-secundario);
+            letter-spacing: 0.05em;
+        }
+        footer a {
+            color: var(--txt-secundario);
+            text-decoration: none;
+        }
+        footer a:hover { color: var(--dourado); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card-cadastro">
+            <h1>Fluent<span class="sup">⁺</span></h1>
+
+            <div id="blocoFormulario">
+                <div class="tagline">Estrutura para quem lidera. Entre no ecossistema.</div>
+                <form id="formCadastro">
+                    <div class="form-group">
+                        <label>Nome Completo</label>
+                        <input type="text" id="nome" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail</label>
+                        <input type="email" id="email" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label>WhatsApp</label>
+                        <input type="tel" id="whatsapp" placeholder="Ex: 27999998888" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label>Nível Estimado de Inglês</label>
+                        <select id="nivel_inicial">
+                            <option value="A1">A1 - Iniciante Prático</option>
+                            <option value="B1">B1 - Intermediário Técnico</option>
+                            <option value="C1">C1 - Executivo / Fluente</option>
+                        </select>
+                    </div>
+                    <button type="submit">Acesse 7 dias Premium grátis — sem cartão</button>
+                </form>
+            </div>
+
+            <div id="blocoSucesso" class="sucesso-container">
+                <div class="tagline" style="color: #7AAD66; margin-bottom: 20px; font-weight: 500;">✓ Cadastro efetuado com sucesso!</div>
+                <p style="font-size: 0.95rem; color: var(--txt-principal); line-height: 1.5; margin: 0;">Suas credenciais de acesso já foram enviadas automaticamente para o seu e-mail. Você também pode recebê-las por WhatsApp clicando no botão abaixo.</p>
+
+                <div class="sucesso-info">
+                    <div><strong>E-mail de acesso:</strong> <span id="infoEmail"></span></div>
+                    <div><strong>Link do Aluno:</strong> <span style="font-size: 0.85rem; color: var(--txt-secundario);">https://eumaisempresa.github.io/fluentmais/painel/</span></div>
+                </div>
+
+                <a href="#" id="lnkWhatsApp" target="_blank" class="btn-wa">Também receber a senha por WhatsApp</a>
+                <a href="https://eumaisempresa.github.io/fluentmais/aluno/" id="lnkIrAluno" style="border-color: transparent; color: var(--txt-secundario); font-size: 0.8rem;" class="btn-wa">Ir para página do Aluno</a>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <a href="https://www.eumaisempresa.com.br" target="_blank">Ecossistema EU⁺</a> &gt;
+        <a href="https://linkedin.com/company/eumaisempresa" target="_blank">EU⁺ Empresa</a> &gt;
+        <a href="@eumaisexecutivo">EU⁺ Executivo</a> &gt; Fluent<span style="font-size:0.7em;vertical-align:super;">⁺</span>
+    </footer>
+
+    <script>
+        // ATENÇÃO: troque pela URL /exec gerada no seu último deploy do Apps Script.
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxP8AjgZ92Rloxe43CZxMFBRPAhgCSHG1Zm0PC65zo9c1biSeA2yGgZVMv2lsV01J4i/exec";
+
+        document.getElementById('formCadastro').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const textoBotaoOriginal = btn.innerText;
+
+            btn.innerText = "PROCESSANDO...";
+            btn.disabled = true;
+
+            const whatsappLimpo = document.getElementById('whatsapp').value.replace(/\D/g, '');
+            const emailInjetado = document.getElementById('email').value.trim();
+
+            const payload = {
+                acao: "cadastrar_aluno",
+                dados: {
+                    nome: document.getElementById('nome').value.trim(),
+                    email: emailInjetado,
+                    whatsapp: whatsappLimpo,
+                    nivel_inicial: document.getElementById('nivel_inicial').value,
+                    plano: "Premium Trial"
+                }
+            };
+
+            try {
+                // text/plain evita o preflight que o Apps Script não responde,
+                // e ainda assim conseguimos LER a resposta de verdade (sem no-cors).
+                const response = await fetch(WEB_APP_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                const resultado = await response.json();
+
+                if (resultado.status === "sucesso") {
+                    // A senha chega automaticamente por e-mail (enviada pelo backend).
+                    // O link do WhatsApp aqui é só um canal extra, opcional -- ainda
+                    // exige um clique de "Enviar" dentro do próprio WhatsApp, isso é
+                    // uma restrição deles, não nossa.
+                    const mensagemTexto = `Bem vindo\n\nVocê agora faz parte do Speak AI do EU+ Executivo do Ecossistema EU+\n\nQue o seu nível de proficiência avance assim como a sua carreira.\n\nAbaixo sua senha de acesso: *${resultado.senha}*\n\nSegue o link para a página do Aluno:\nhttps://eumaisempresa.github.io/fluentmais/aluno/\n\nAtenciosamente, Ecossistema EU+`;
+
+                    const whatsappUrl = `https://wa.me/55${whatsappLimpo}?text=${encodeURIComponent(mensagemTexto)}`;
+
+                    document.getElementById('infoEmail').innerText = emailInjetado;
+                    document.getElementById('lnkWhatsApp').href = whatsappUrl;
+                    document.getElementById('lnkIrAluno').href = `https://eumaisempresa.github.io/fluentmais/painel/?email=${encodeURIComponent(emailInjetado)}`;
+
+                    document.getElementById('blocoFormulario').style.display = "none";
+                    document.getElementById('blocoSucesso').style.display = "block";
+                } else {
+                    alert("Aviso do Sistema: " + resultado.message);
+                    btn.innerText = textoBotaoOriginal;
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Falha de rede ou sincronização. Verifique se as permissões de acesso da URL estão publicadas corretamente.");
+                btn.innerText = textoBotaoOriginal;
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
