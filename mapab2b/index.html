@@ -1,260 +1,706 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Catálogo de Ferramentas EU⁺ | Aplicações e soluções</title>
-  <meta name="description" content="Explore o catálogo completo de ferramentas EU⁺: aplicações, sistemas e soluções para gestão, aprendizagem, negócios, missão, carreira e muito mais.">
-  <link rel="canonical" href="https://apps.eumaisempresa.com.br/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Catálogo de Ferramentas EU⁺">
-  <meta property="og:description" content="Encontre aplicações e soluções do ecossistema EU⁺ em um catálogo pesquisável.">
-  <meta property="og:url" content="https://apps.eumaisempresa.com.br/">
-  <meta name="theme-color" content="#123b4a">
-  <style>
-    :root{color-scheme:light;--ink:#17313d;--muted:#5b6c74;--teal:#176b78;--gold:#c49a53;--paper:#f3f6f5;--white:#fff;--line:#dce6e4}
-    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-    header,main,footer{width:min(1180px,calc(100% - 40px));margin:auto}header{padding:24px 0;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:850;letter-spacing:.04em;color:var(--teal);text-decoration:none}header a:not(.brand),footer a{color:var(--teal)}
-    .hero{padding:64px 0 34px;max-width:850px}.eyebrow{color:#9a742f;font-weight:750;text-transform:uppercase;letter-spacing:.14em;font-size:.78rem}h1{font-size:clamp(2.35rem,6vw,4.4rem);line-height:1.05;letter-spacing:-.045em;margin:.45rem 0 1rem}.intro{font-size:1.15rem;color:var(--muted);max-width:740px;margin:0}
-    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0 22px}.search{width:min(100%,480px);border:1px solid #cbd9d8;border-radius:12px;background:white;padding:13px 16px;color:var(--ink);font:inherit}.search:focus{outline:3px solid #176b7830;border-color:var(--teal)}.count{color:var(--muted);font-size:.92rem;white-space:nowrap}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;padding:0 0 70px}.card{min-width:0;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 2px 7px #14354008;transition:transform .15s,box-shadow .15s}.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px #14354012}.card-top{margin-bottom:7px}.tag{display:inline-block;border-radius:999px;padding:3px 10px;background:#eaf2f1;color:#41656b;font-size:.72rem;font-weight:750;letter-spacing:.02em}.card h2{margin:0 0 8px;font-size:1.23rem;line-height:1.3}.card h2 a{color:var(--teal);text-decoration:none}.card h2 a:hover{text-decoration:underline}.card p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.55}.card-link{margin-top:auto;padding-top:16px;color:var(--teal);font-weight:750;text-decoration:none}.card-link:hover{text-decoration:underline}.empty{grid-column:1/-1;padding:30px;text-align:center;background:white;border-radius:14px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:22px 0 38px;color:var(--muted);font-size:.92rem}
-    @media(max-width:620px){header{align-items:flex-start;flex-direction:column}.hero{padding-top:42px}.toolbar{align-items:stretch;flex-direction:column;gap:8px}.count{white-space:normal}}
-  </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Catálogo de Ferramentas EU⁺","url":"https://apps.eumaisempresa.com.br/","mainEntity":{"@type":"ItemList","numberOfItems":35,"itemListElement":[{"@type":"ListItem","position":1,"name":"Agenda — redirecionamento","url":"https://apps.eumaisempresa.com.br/agenda/"},{"@type":"ListItem","position":2,"name":"AgroPec — Inteligência Agropecuária","url":"https://apps.eumaisempresa.com.br/agropec/"},{"@type":"ListItem","position":3,"name":"Anota Aí+","url":"https://apps.eumaisempresa.com.br/anotaai/"},{"@type":"ListItem","position":4,"name":"Monitor MapBiomas Alerta","url":"https://apps.eumaisempresa.com.br/appbiomas/"},{"@type":"ListItem","position":5,"name":"ArrecadaMais — arrecadação missionária COMAAN+ e Missão Josué","url":"https://apps.eumaisempresa.com.br/arrecadamais/"},{"@type":"ListItem","position":6,"name":"Ferramenta de avaliação","url":"https://apps.eumaisempresa.com.br/avaliacao/"},{"@type":"ListItem","position":7,"name":"EU⁺ Central do Gestor","url":"https://apps.eumaisempresa.com.br/central/"},{"@type":"ListItem","position":8,"name":"AILs Central de Clientes Venda+","url":"https://apps.eumaisempresa.com.br/centraldeclientesvendamais/"},{"@type":"ListItem","position":9,"name":"Central do Conhecimento EU⁺","url":"https://apps.eumaisempresa.com.br/centraldoconhecimento/"},{"@type":"ListItem","position":10,"name":"Central do Conhecimento EU+ — Painel do Drive","url":"https://apps.eumaisempresa.com.br/centraldoconhecimentoeumais/"},{"@type":"ListItem","position":11,"name":"Colabora AI⁺","url":"https://apps.eumaisempresa.com.br/colaboraai/"},{"@type":"ListItem","position":12,"name":"Lavanderia Colinas","url":"https://apps.eumaisempresa.com.br/colinalavanderia/"},{"@type":"ListItem","position":13,"name":"Comunica⁺","url":"https://apps.eumaisempresa.com.br/comunicamais/"},{"@type":"ListItem","position":14,"name":"AILs Central de Clientes Venda+ · EU⁺ Negócio","url":"https://apps.eumaisempresa.com.br/dashclientes/"},{"@type":"ListItem","position":15,"name":"EU Mais Varejo","url":"https://apps.eumaisempresa.com.br/eumaisvarejo/"},{"@type":"ListItem","position":16,"name":"Eu na Universidade","url":"https://apps.eumaisempresa.com.br/eunauniversidade/"},{"@type":"ListItem","position":17,"name":"FireBrazil","url":"https://apps.eumaisempresa.com.br/firebrazil/"},{"@type":"ListItem","position":18,"name":"Fluent⁺ — EU⁺ Executivo","url":"https://apps.eumaisempresa.com.br/fluentmais/"},{"@type":"ListItem","position":19,"name":"Gestão e Futuro⁺","url":"https://apps.eumaisempresa.com.br/gestao-e-futuro/"},{"@type":"ListItem","position":20,"name":"Gestão+ — Gestão para lavanderias","url":"https://apps.eumaisempresa.com.br/gestaomais/"},{"@type":"ListItem","position":21,"name":"CRASH","url":"https://apps.eumaisempresa.com.br/joguinho%20meme/"},{"@type":"ListItem","position":22,"name":"Lavanderia · Gestão","url":"https://apps.eumaisempresa.com.br/lavanderias/"},{"@type":"ListItem","position":23,"name":"Me olhando do Espaço","url":"https://apps.eumaisempresa.com.br/meolhandodoespaco/"},{"@type":"ListItem","position":24,"name":"Mestre da Redação⁺","url":"https://apps.eumaisempresa.com.br/mestredasredacoes/"},{"@type":"ListItem","position":25,"name":"Minha Loja + — Virtuosas Brechó +","url":"https://apps.eumaisempresa.com.br/minhalojamais/"},{"@type":"ListItem","position":26,"name":"Minha Loja + (EU+ Negócio)","url":"https://apps.eumaisempresa.com.br/minhalojamais2/"},{"@type":"ListItem","position":27,"name":"COMAAN — Casa de Oração Missão Apostólica Antioquia","url":"https://apps.eumaisempresa.com.br/missaocomaan/"},{"@type":"ListItem","position":28,"name":"EU⁺ Publica+","url":"https://apps.eumaisempresa.com.br/publicamais/"},{"@type":"ListItem","position":29,"name":"RepresentaMais","url":"https://apps.eumaisempresa.com.br/representamais/"},{"@type":"ListItem","position":30,"name":"Saber+ — Ambiente de aprendizagem e gestão AILs","url":"https://apps.eumaisempresa.com.br/sabermais/"},{"@type":"ListItem","position":31,"name":"Saber⁺ — EU⁺ Executivo","url":"https://apps.eumaisempresa.com.br/sabermais2/"},{"@type":"ListItem","position":32,"name":"Speak AI⁺","url":"https://apps.eumaisempresa.com.br/speakai/"},{"@type":"ListItem","position":33,"name":"Central de Clientes Venda+","url":"https://apps.eumaisempresa.com.br/vendamais/"},{"@type":"ListItem","position":34,"name":"VENDA⁺","url":"https://apps.eumaisempresa.com.br/vendamais2/"},{"@type":"ListItem","position":35,"name":"Vida e Carreira","url":"https://apps.eumaisempresa.com.br/vidaecarreira/"}]}}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa B2B ES</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060E18;--bg2:#0A1624;--bg3:#0E1E30;
+  --gold:#C4974A;--neg:#C4A265;
+  --text:#EEF0F2;--text2:#7A8FA3;--text3:#4a6278;
+  --border:rgba(196,151,74,0.18);--border2:rgba(196,151,74,0.35);
+  --green:#4CAF7D;--red:#E05555;--orange:#E8720C;
+  --pw:300px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;}
+
+/* LOGIN */
+#login{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9999;padding:24px;}
+.lbox{width:100%;max-width:340px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:36px 28px;position:relative;overflow:hidden;}
+.lbox::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.llogo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--text);text-align:center;margin-bottom:4px;}
+.llogo sup{font-size:10px;color:var(--gold);}
+.lsub{font-size:10px;color:var(--text2);text-align:center;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;}
+.lf{margin-bottom:14px;}
+.lf label{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);margin-bottom:6px;}
+.lf input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:11px 12px;font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;}
+.lf input:focus{border-color:var(--border2);}
+.lf input::placeholder{color:var(--text2);opacity:0.4;}
+.lbtn{width:100%;padding:12px;background:linear-gradient(135deg,var(--gold),var(--neg));border:none;border-radius:8px;font-size:13px;font-weight:500;color:var(--bg);cursor:pointer;font-family:'DM Sans',sans-serif;}
+.lerr{font-size:11px;color:var(--red);text-align:center;margin-top:10px;display:none;}
+
+/* APP */
+#app{display:none;height:100%;flex-direction:column;}
+
+/* HEADER */
+.hdr{height:50px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 18px;flex-shrink:0;z-index:200;}
+.hbrand{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px;}
+.hbrand sup{font-size:9px;color:var(--gold);}
+.hsep{width:1px;height:14px;background:var(--border2);}
+.htitle{font-size:12px;color:var(--text2);}
+.hright{display:flex;align-items:center;gap:10px;}
+.hstat{text-align:right;}
+.hstat-v{font-family:'DM Mono',monospace;font-size:16px;color:var(--gold);line-height:1;}
+.hstat-l{font-size:9px;color:var(--text2);letter-spacing:1px;}
+.btn-hdr{padding:6px 12px;border-radius:7px;font-size:11px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.2s;}
+.btn-exp{background:none;border:1px solid var(--border2);color:var(--neg);}
+.btn-exp:hover{background:rgba(196,162,101,0.1);}
+.btn-sair{background:none;border:1px solid var(--border);color:var(--text2);}
+.btn-sair:hover{color:var(--text);border-color:var(--border2);}
+
+/* BODY */
+.body{display:flex;flex:1;overflow:hidden;}
+
+/* PAINEL */
+.panel{width:var(--pw);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0;}
+.ptabs{display:flex;border-bottom:1px solid var(--border);flex-shrink:0;}
+.ptab{flex:1;padding:10px 4px;font-size:11px;cursor:pointer;color:var(--text2);border-bottom:2px solid transparent;transition:all 0.2s;text-align:center;background:none;border-left:none;border-right:none;border-top:none;font-family:'DM Sans',sans-serif;}
+.ptab.active{color:var(--gold);border-bottom-color:var(--gold);}
+.pbody{flex:1;overflow-y:auto;padding:12px;}
+.psec{display:none;}
+.psec.active{display:block;}
+
+/* FILTROS */
+.flbl{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);margin-bottom:5px;margin-top:12px;display:block;font-family:'DM Mono',monospace;}
+.flbl:first-child{margin-top:0;}
+.fsel,.finp{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:8px 10px;font-size:12px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;appearance:none;margin-bottom:3px;}
+.fsel:focus,.finp:focus{border-color:var(--border2);}
+.finp::placeholder{color:var(--text2);opacity:0.4;}
+.btn-filtrar{width:100%;padding:9px;background:linear-gradient(135deg,var(--gold),var(--neg));border:none;border-radius:7px;font-size:12px;font-weight:500;color:var(--bg);cursor:pointer;margin-top:8px;font-family:'DM Sans',sans-serif;}
+.btn-limpar{width:100%;padding:7px;background:none;border:1px solid var(--border);border-radius:7px;font-size:11px;color:var(--text2);cursor:pointer;margin-top:4px;font-family:'DM Sans',sans-serif;}
+.btn-limpar:hover{border-color:var(--border2);color:var(--text);}
+
+/* STATS */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px;}
+.scard{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:10px 12px;}
+.scard-v{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);line-height:1;margin-bottom:2px;}
+.scard-l{font-size:9px;color:var(--text2);letter-spacing:1px;text-transform:uppercase;}
+.chart-w{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:10px;}
+.chart-t{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);margin-bottom:8px;font-family:'DM Mono',monospace;}
+.brow{display:flex;align-items:center;gap:7px;margin-bottom:5px;}
+.bname{font-size:10px;color:var(--text2);width:90px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.btrack{flex:1;height:4px;background:rgba(255,255,255,0.05);border-radius:99px;overflow:hidden;}
+.bfill{height:100%;border-radius:99px;}
+.bcnt{font-size:10px;color:var(--text2);font-family:'DM Mono',monospace;width:28px;text-align:right;flex-shrink:0;}
+
+/* LISTA */
+.lista-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.lista-count{font-size:11px;color:var(--text2);font-family:'DM Mono',monospace;}
+.emp-card{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:12px;margin-bottom:8px;transition:border-color 0.15s;}
+.emp-card:hover{border-color:var(--border2);}
+.emp-cat{font-size:9px;color:var(--neg);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;font-family:'DM Mono',monospace;}
+.emp-nome{font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px;line-height:1.3;}
+.emp-meta{font-size:11px;color:var(--text2);margin-bottom:6px;line-height:1.5;}
+.emp-badges{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;}
+.badge{font-size:9px;padding:2px 7px;border-radius:4px;font-weight:500;letter-spacing:0.3px;}
+.b-ativa{background:rgba(76,175,125,0.1);color:var(--green);}
+.b-inativa{background:rgba(224,85,85,0.1);color:var(--red);}
+.b-mei{background:rgba(122,143,163,0.1);color:var(--text2);}
+.b-me{background:rgba(76,175,125,0.1);color:var(--green);}
+.b-epp{background:rgba(196,151,74,0.12);color:var(--gold);}
+.b-medio{background:rgba(232,114,12,0.1);color:var(--orange);}
+.b-grande{background:rgba(224,85,85,0.1);color:var(--red);}
+.b-receita{background:rgba(0,150,255,0.1);color:#4a9fff;}
+.b-gov{background:rgba(155,89,255,0.1);color:#9b59ff;}
+.emp-acoes{display:flex;gap:5px;flex-wrap:wrap;}
+.btn-acao{padding:5px 10px;border-radius:6px;font-size:10px;font-family:'DM Sans',sans-serif;cursor:pointer;border:none;display:flex;align-items:center;gap:4px;transition:opacity 0.2s;text-decoration:none;}
+.btn-acao:hover{opacity:0.8;}
+.btn-wa{background:#25D366;color:#fff;}
+.btn-email{background:rgba(196,151,74,0.15);color:var(--gold);border:1px solid rgba(196,151,74,0.3);}
+.btn-copy{background:var(--bg2);color:var(--text2);border:1px solid var(--border);}
+.btn-copy:hover{color:var(--text);}
+.emp-fat{font-size:10px;color:var(--gold);font-family:'DM Mono',monospace;margin-top:5px;}
+
+/* MAP */
+#map{flex:1;}
+
+/* LOADING */
+.overlay{position:fixed;inset:0;background:rgba(6,14,24,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:8000;}
+.spinner{width:36px;height:36px;border:2px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin 0.8s linear infinite;margin-bottom:14px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-txt{font-size:12px;color:var(--text2);font-family:'DM Mono',monospace;}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:9px 18px;font-size:12px;color:var(--neg);z-index:9000;opacity:0;transition:opacity 0.3s;white-space:nowrap;font-family:'DM Mono',monospace;}
+.toast.show{opacity:1;}
+
+/* LEAFLET */
+.leaflet-control-attribution{background:rgba(6,14,24,0.8)!important;color:#4a6278!important;font-size:9px!important;}
+.leaflet-control-attribution a{color:#4a6278!important;}
+.leaflet-control-zoom a{background:var(--bg2)!important;border-color:var(--border)!important;color:var(--text2)!important;}
+.leaflet-control-zoom a:hover{background:rgba(196,151,74,0.1)!important;color:var(--gold)!important;}
+.leaflet-popup-content-wrapper{background:var(--bg2)!important;border:1px solid var(--border)!important;border-radius:10px!important;color:var(--text)!important;box-shadow:0 8px 24px rgba(0,0,0,0.6)!important;}
+.leaflet-popup-tip{background:var(--bg2)!important;}
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(196,151,74,0.2)!important;}
+.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:rgba(196,151,74,0.6)!important;color:var(--bg)!important;font-family:'DM Mono',monospace!important;font-size:11px!important;font-weight:700!important;}
+.pop-cat{font-size:9px;color:var(--neg);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;font-family:'DM Mono',monospace;}
+.pop-nome{font-size:13px;font-weight:500;color:var(--text);margin-bottom:6px;}
+.pop-row{display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid var(--border);}
+.pop-row:last-child{border-bottom:none;}
+.pop-lbl{color:var(--text2);}
+.pop-val{color:var(--text);font-family:'DM Mono',monospace;font-size:10px;text-align:right;max-width:150px;overflow:hidden;text-overflow:ellipsis;}
+
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px;}
+@media(max-width:768px){:root{--pw:260px;}.hstat{display:none;}}
+</style>
 </head>
 <body>
-  <header><a class="brand" href="/" aria-label="Catálogo EU⁺">EU⁺ · Ferramentas</a><a href="https://www.eumaisempresa.com.br/">Conheça a EU⁺ Empresa</a></header>
-  <main>
-    <section class="hero"><div class="eyebrow">Catálogo de aplicações</div><h1>Ferramentas para colocar ideias em movimento.</h1><p class="intro">Explore as ferramentas do ecossistema EU⁺. Pesquise pelo nome ou tema e acesse a página de cada solução. As descrições resumem o conteúdo documentado em cada pasta.</p></section>
-    <section class="toolbar" aria-label="Busca no catálogo"><label class="sr-only" for="search" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Buscar ferramentas</label><input class="search" id="search" type="search" placeholder="Buscar por nome ou tema…" autocomplete="off"><span class="count" id="count" aria-live="polite">35 ferramentas</span></section>
-    <section class="grid" id="catalog" aria-label="Todas as ferramentas">
-      <article class="card" data-search="agenda — redirecionamento agenda redirecionamento/legado esta pasta contém apenas páginas que encaminham para novos endereços da ferramenta agenda. a implementação funcional não está nesta pasta.">
-        <div class="card-top"><span class="tag">Redirecionamento/legado</span></div>
-        <h2><a href="./agenda/">Agenda — redirecionamento</a></h2>
-        <p>Esta pasta contém apenas páginas que encaminham para novos endereços da ferramenta Agenda. A implementação funcional não está nesta pasta.</p>
-        <a class="card-link" href="./agenda/" aria-label="Abrir Agenda — redirecionamento">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="agropec — inteligência agropecuária agropec aplicação aplicação web em português para monitoramento agrícola e pecuário. a interface apresenta recursos de cadastro e consulta de propriedades, clima, análises automáticas, bases estaduais e conta. o código implementa chamadas a uma api configurada no frontend e consultas a serviços externos, mas as evidências não comprovam que esses serviços estejam operacionais.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./agropec/">AgroPec — Inteligência Agropecuária</a></h2>
-        <p>Aplicação web em português para monitoramento agrícola e pecuário. A interface apresenta recursos de cadastro e consulta de propriedades, clima, análises automáticas, bases estaduais e conta. O código implementa chamadas a uma API configurada no frontend e consultas a serviços externos, mas as evidências não comprovam que esses serviços estejam operacionais.</p>
-        <a class="card-link" href="./agropec/" aria-label="Abrir AgroPec — Inteligência Agropecuária">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="anota aí+ anotaai aplicação conjunto de três páginas html para cadastro de negócios, acesso a um painel de clientes e uma área de gestão master. a interface apresenta recursos de cadastro e consulta, enquanto o código implementa chamadas a um endpoint do google apps script, cujo endereço foi redigido nas evidências.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./anotaai/">Anota Aí+</a></h2>
-        <p>Conjunto de três páginas HTML para cadastro de negócios, acesso a um painel de clientes e uma área de gestão master. A interface apresenta recursos de cadastro e consulta, enquanto o código implementa chamadas a um endpoint do Google Apps Script, cujo endereço foi redigido nas evidências.</p>
-        <a class="card-link" href="./anotaai/" aria-label="Abrir Anota Aí+">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="monitor mapbiomas alerta appbiomas aplicação painel web em português para exibir alertas de desmatamento em uma lista e em um mapa. a interface solicita dados cadastrais antes de liberar o painel e apresenta indicadores de área total, quantidade de alertas e bioma mais afetado. o código implementa uma tentativa de cadastro via requisição a um endpoint do google apps script, mas não comprova que o serviço ou os dados estejam operacionais.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./appbiomas/">Monitor MapBiomas Alerta</a></h2>
-        <p>Painel web em português para exibir alertas de desmatamento em uma lista e em um mapa. A interface solicita dados cadastrais antes de liberar o painel e apresenta indicadores de área total, quantidade de alertas e bioma mais afetado. O código implementa uma tentativa de cadastro via requisição a um endpoint do Google Apps Script, mas não comprova que o serviço ou os dados estejam operacionais.</p>
-        <a class="card-link" href="./appbiomas/" aria-label="Abrir Monitor MapBiomas Alerta">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="arrecadamais — arrecadação missionária comaan+ e missão josué arrecadamais aplicação conjunto de páginas html independentes para exibir campanhas de arrecadação por cotas numeradas e oferecer interfaces públicas de reserva e painéis administrativos. o código implementa chamadas a um endpoint externo para consultar e enviar dados, mas os arquivos fornecidos não incluem a implementação desse serviço; portanto, não é possível confirmar sua disponibilidade ou operação.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./arrecadamais/">ArrecadaMais — arrecadação missionária COMAAN+ e Missão Josué</a></h2>
-        <p>Conjunto de páginas HTML independentes para exibir campanhas de arrecadação por cotas numeradas e oferecer interfaces públicas de reserva e painéis administrativos. O código implementa chamadas a um endpoint externo para consultar e enviar dados, mas os arquivos fornecidos não incluem a implementação desse serviço; portanto, não é possível confirmar sua disponibilidade ou operação.</p>
-        <a class="card-link" href="./arrecadamais/" aria-label="Abrir ArrecadaMais — arrecadação missionária COMAAN+ e Missão Josué">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="ferramenta de avaliação avaliacao redirecionamento/legado esta pasta contém uma página que encaminha visitantes para /ferramentas/avaliacao/. não contém a implementação funcional da ferramenta.">
-        <div class="card-top"><span class="tag">Redirecionamento/legado</span></div>
-        <h2><a href="./avaliacao/">Ferramenta de avaliação</a></h2>
-        <p>Esta pasta contém uma página que encaminha visitantes para /ferramentas/avaliacao/. Não contém a implementação funcional da ferramenta.</p>
-        <a class="card-link" href="./avaliacao/" aria-label="Abrir Ferramenta de avaliação">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="eu⁺ central do gestor central aplicação aplicação web administrativa em português para gestão de rede comercial, ferramentas e planos, clientes, assinaturas, pagamentos e regras de comissão. inclui uma tela de login com opções de e-mail e senha ou link por e-mail. a interface e o código demonstram integrações com supabase, mas não comprovam que o serviço, os dados, a autenticação ou o ambiente estejam operacionais.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./central/">EU⁺ Central do Gestor</a></h2>
-        <p>Aplicação web administrativa em português para gestão de rede comercial, ferramentas e planos, clientes, assinaturas, pagamentos e regras de comissão. Inclui uma tela de login com opções de e-mail e senha ou link por e-mail. A interface e o código demonstram integrações com Supabase, mas não comprovam que o serviço, os dados, a autenticação ou o ambiente estejam operacionais.</p>
-        <a class="card-link" href="./central/" aria-label="Abrir EU⁺ Central do Gestor">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="ails central de clientes venda+ centraldeclientesvendamais aplicação interface de gestão de clientes e operação comercial com áreas para carteira, indicadores, preços, auditoria, produtos, cotações, importação de relatórios e gestão. o código inclui um painel operacional react com dados de exemplo e integração opcional por requisições a um apps script; a presença do código não comprova que esse serviço ou seus dados estejam disponíveis.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./centraldeclientesvendamais/">AILs Central de Clientes Venda+</a></h2>
-        <p>Interface de gestão de clientes e operação comercial com áreas para carteira, indicadores, preços, auditoria, produtos, cotações, importação de relatórios e gestão. O código inclui um painel operacional React com dados de exemplo e integração opcional por requisições a um Apps Script; a presença do código não comprova que esse serviço ou seus dados estejam disponíveis.</p>
-        <a class="card-link" href="./centraldeclientesvendamais/" aria-label="Abrir AILs Central de Clientes Venda+">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="central do conhecimento eu⁺ centraldoconhecimento apresentação página de apresentação de uma proposta de camada de organização e inteligência para conhecimento armazenado no google drive. descreve recursos planejados ou oferecidos como parte de projetos, mas as evidências disponíveis não comprovam a implementação funcional desses recursos.">
-        <div class="card-top"><span class="tag">Apresentação</span></div>
-        <h2><a href="./centraldoconhecimento/">Central do Conhecimento EU⁺</a></h2>
-        <p>Página de apresentação de uma proposta de camada de organização e inteligência para conhecimento armazenado no Google Drive. Descreve recursos planejados ou oferecidos como parte de projetos, mas as evidências disponíveis não comprovam a implementação funcional desses recursos.</p>
-        <a class="card-link" href="./centraldoconhecimento/" aria-label="Abrir Central do Conhecimento EU⁺">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="central do conhecimento eu+ — painel do drive centraldoconhecimentoeumais aplicação aplicação web de página única, em português, para navegar por áreas e mapeamentos de pastas e documentos do drive. a interface inclui busca, criação de itens, agenda de revisões e assistente de ia. o código implementa chamadas a um web app do google apps script configurado no html, mas os arquivos fornecidos não incluem o backend nem comprovam a disponibilidade dos serviços ou dos dados.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./centraldoconhecimentoeumais/">Central do Conhecimento EU+ — Painel do Drive</a></h2>
-        <p>Aplicação web de página única, em português, para navegar por áreas e mapeamentos de pastas e documentos do Drive. A interface inclui busca, criação de itens, agenda de revisões e assistente de IA. O código implementa chamadas a um Web App do Google Apps Script configurado no HTML, mas os arquivos fornecidos não incluem o backend nem comprovam a disponibilidade dos serviços ou dos dados.</p>
-        <a class="card-link" href="./centraldoconhecimentoeumais/" aria-label="Abrir Central do Conhecimento EU+ — Painel do Drive">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="colabora ai⁺ colaboraai aplicação aplicação web estática, em português, que apresenta uma plataforma de arrecadação para instituições. o conjunto inclui uma página promocional, formulários de cadastro, um painel administrativo no navegador e uma interface pública de doação por cotas. o código cliente envia e consulta dados por meio de uma api configurada como endpoint do google apps script, mas sua disponibilidade e o funcionamento do serviço não são verificados aqui.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./colaboraai/">Colabora AI⁺</a></h2>
-        <p>Aplicação web estática, em português, que apresenta uma plataforma de arrecadação para instituições. O conjunto inclui uma página promocional, formulários de cadastro, um painel administrativo no navegador e uma interface pública de doação por cotas. O código cliente envia e consulta dados por meio de uma API configurada como endpoint do Google Apps Script, mas sua disponibilidade e o funcionamento do serviço não são verificados aqui.</p>
-        <a class="card-link" href="./colaboraai/" aria-label="Abrir Colabora AI⁺">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="lavanderia colinas colinalavanderia apresentação página institucional em português da lavanderia colinas, com informações para clientes residenciais e empresas e formulário de solicitação de orçamento que prepara uma mensagem para envio pelo whatsapp.">
-        <div class="card-top"><span class="tag">Apresentação</span></div>
-        <h2><a href="./colinalavanderia/">Lavanderia Colinas</a></h2>
-        <p>Página institucional em português da Lavanderia Colinas, com informações para clientes residenciais e empresas e formulário de solicitação de orçamento que prepara uma mensagem para envio pelo WhatsApp.</p>
-        <a class="card-link" href="./colinalavanderia/" aria-label="Abrir Lavanderia Colinas">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="comunica⁺ comunicamais aplicação conjunto de páginas html com uma apresentação comercial, formulário de cadastro, painel de conteúdo e área de gestão. o código inclui chamadas previstas a um endpoint do google apps script, além de caminhos de demonstração executados quando as chamadas falham. a existência das integrações ou de serviços operacionais não é confirmada pelos arquivos.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./comunicamais/">Comunica⁺</a></h2>
-        <p>Conjunto de páginas HTML com uma apresentação comercial, formulário de cadastro, painel de conteúdo e área de gestão. O código inclui chamadas previstas a um endpoint do Google Apps Script, além de caminhos de demonstração executados quando as chamadas falham. A existência das integrações ou de serviços operacionais não é confirmada pelos arquivos.</p>
-        <a class="card-link" href="./comunicamais/" aria-label="Abrir Comunica⁺">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="ails central de clientes venda+ · eu⁺ negócio dashclientes inconclusivo pasta com um arquivo html cujo título e metadados identificam uma página como “ails central de clientes venda+ · eu⁺ negócio”. as evidências disponíveis não permitem determinar suas funcionalidades ou seu fluxo.">
-        <div class="card-top"><span class="tag">Inconclusivo</span></div>
-        <h2><a href="./dashclientes/">AILs Central de Clientes Venda+ · EU⁺ Negócio</a></h2>
-        <p>Pasta com um arquivo HTML cujo título e metadados identificam uma página como “AILs Central de Clientes Venda+ · EU⁺ Negócio”. As evidências disponíveis não permitem determinar suas funcionalidades ou seu fluxo.</p>
-        <a class="card-link" href="./dashclientes/" aria-label="Abrir AILs Central de Clientes Venda+ · EU⁺ Negócio">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="eu mais varejo eumaisvarejo redirecionamento/legado a pasta contém apenas uma página de redirecionamento que encaminha visitantes para o endereço indicado em /ferramentas/eumaisvarejo/. a implementação funcional da ferramenta não está nesta pasta.">
-        <div class="card-top"><span class="tag">Redirecionamento/legado</span></div>
-        <h2><a href="./eumaisvarejo/">EU Mais Varejo</a></h2>
-        <p>A pasta contém apenas uma página de redirecionamento que encaminha visitantes para o endereço indicado em /ferramentas/eumaisvarejo/. A implementação funcional da ferramenta não está nesta pasta.</p>
-        <a class="card-link" href="./eumaisvarejo/" aria-label="Abrir EU Mais Varejo">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="eu na universidade eunauniversidade aplicação aplicação web de preparação para o enem, com área de treino para estudantes e painel de gestão. o código implementa a interface e o envio de operações a uma api configurada externamente; a implementação dessa api não está entre os arquivos fornecidos.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./eunauniversidade/">Eu na Universidade</a></h2>
-        <p>Aplicação web de preparação para o ENEM, com área de treino para estudantes e painel de gestão. O código implementa a interface e o envio de operações a uma API configurada externamente; a implementação dessa API não está entre os arquivos fornecidos.</p>
-        <a class="card-link" href="./eunauniversidade/" aria-label="Abrir Eu na Universidade">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="firebrazil firebrazil aplicação aplicação web em português para monitoramento experimental de focos de incêndio no brasil. a interface apresenta acesso por login ou cadastro e um painel com mapa, indicadores, cidades com registros e orientações de emergência.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./firebrazil/">FireBrazil</a></h2>
-        <p>Aplicação web em português para monitoramento experimental de focos de incêndio no Brasil. A interface apresenta acesso por login ou cadastro e um painel com mapa, indicadores, cidades com registros e orientações de emergência.</p>
-        <a class="card-link" href="./firebrazil/" aria-label="Abrir FireBrazil">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="fluent⁺ — eu⁺ executivo fluentmais aplicação conjunto de páginas html para apresentar o fluent⁺, exibir um formulário de cadastro e oferecer interfaces de aluno e gestor. o código completo de páginas arquivadas implementa uma interface de missões e chat que se comunica com um endpoint externo, mas os arquivos fornecidos não comprovam que esse serviço esteja disponível ou operacional. as extrações de painel e gestor permitem descrever suas interfaces, não confirmar seu funcionamento.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./fluentmais/">Fluent⁺ — EU⁺ Executivo</a></h2>
-        <p>Conjunto de páginas HTML para apresentar o Fluent⁺, exibir um formulário de cadastro e oferecer interfaces de aluno e gestor. O código completo de páginas arquivadas implementa uma interface de missões e chat que se comunica com um endpoint externo, mas os arquivos fornecidos não comprovam que esse serviço esteja disponível ou operacional. As extrações de painel e gestor permitem descrever suas interfaces, não confirmar seu funcionamento.</p>
-        <a class="card-link" href="./fluentmais/" aria-label="Abrir Fluent⁺ — EU⁺ Executivo">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="gestão e futuro⁺ gestao-e-futuro aplicação portal web de revista digital sobre liderança, gestão e inteligência artificial, acompanhado de uma interface de gestão editorial. o código implementa carregamento de matérias e tópicos por requisições a um google apps script; não há evidência fornecida sobre a disponibilidade ou o funcionamento desse serviço externo.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./gestao-e-futuro/">Gestão e Futuro⁺</a></h2>
-        <p>Portal web de revista digital sobre liderança, gestão e inteligência artificial, acompanhado de uma interface de gestão editorial. O código implementa carregamento de matérias e tópicos por requisições a um Google Apps Script; não há evidência fornecida sobre a disponibilidade ou o funcionamento desse serviço externo.</p>
-        <a class="card-link" href="./gestao-e-futuro/" aria-label="Abrir Gestão e Futuro⁺">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="gestão+ — gestão para lavanderias gestaomais apresentação página de apresentação em português brasileiro de uma ferramenta web anunciada para organizar operações de lavanderias. apresenta módulos e fluxos por meio de textos e imagens, mas o arquivo fornecido contém somente html e css de uma página institucional; não comprova a implementação funcional do sistema descrito.">
-        <div class="card-top"><span class="tag">Apresentação</span></div>
-        <h2><a href="./gestaomais/">Gestão+ — Gestão para lavanderias</a></h2>
-        <p>Página de apresentação em português brasileiro de uma ferramenta web anunciada para organizar operações de lavanderias. Apresenta módulos e fluxos por meio de textos e imagens, mas o arquivo fornecido contém somente HTML e CSS de uma página institucional; não comprova a implementação funcional do sistema descrito.</p>
-        <a class="card-link" href="./gestaomais/" aria-label="Abrir Gestão+ — Gestão para lavanderias">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="crash joguinho%20meme aplicação jogo casual para navegador, em português, no qual a pessoa escolhe um personagem e coloca bonequinhos na área de jogo para acumular pontos e avançar de fase.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./joguinho%20meme/">CRASH</a></h2>
-        <p>Jogo casual para navegador, em português, no qual a pessoa escolhe um personagem e coloca bonequinhos na área de jogo para acumular pontos e avançar de fase.</p>
-        <a class="card-link" href="./joguinho%20meme/" aria-label="Abrir CRASH">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="lavanderia · gestão lavanderias aplicação aplicação web de gestão de lavanderia, com interface em português para acompanhar clientes, pedidos e etapas de produção e, para o perfil dono, produtos/planos e movimentações financeiras. o código implementa uma interface que envia operações a uma api externa; os arquivos fornecidos não comprovam que essa api ou os dados estejam disponíveis.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./lavanderias/">Lavanderia · Gestão</a></h2>
-        <p>Aplicação web de gestão de lavanderia, com interface em português para acompanhar clientes, pedidos e etapas de produção e, para o perfil Dono, produtos/planos e movimentações financeiras. O código implementa uma interface que envia operações a uma API externa; os arquivos fornecidos não comprovam que essa API ou os dados estejam disponíveis.</p>
-        <a class="card-link" href="./lavanderias/" aria-label="Abrir Lavanderia · Gestão">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="me olhando do espaço meolhandodoespaco aplicação aplicação web em português para cadastrar um usuário e uma propriedade e consultar uma interface de mapas, clima, eventos ambientais e análises. o código comprova a interface e chamadas a serviços externos, mas não comprova que esses serviços ou dados estejam disponíveis ou operacionais.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./meolhandodoespaco/">Me olhando do Espaço</a></h2>
-        <p>Aplicação web em português para cadastrar um usuário e uma propriedade e consultar uma interface de mapas, clima, eventos ambientais e análises. O código comprova a interface e chamadas a serviços externos, mas não comprova que esses serviços ou dados estejam disponíveis ou operacionais.</p>
-        <a class="card-link" href="./meolhandodoespaco/" aria-label="Abrir Me olhando do Espaço">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="mestre da redação⁺ mestredasredacoes aplicação aplicação web em português para preparação de redação do enem. a interface apresenta cadastro e login de alunos, banco de temas, envio de foto de redação para avaliação, histórico de correções e exportação ou compartilhamento de resultados. o código implementa essas interações no navegador e chamadas a uma api externa, mas não comprova que o serviço externo ou seus dados estejam operacionais.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./mestredasredacoes/">Mestre da Redação⁺</a></h2>
-        <p>Aplicação web em português para preparação de redação do ENEM. A interface apresenta cadastro e login de alunos, banco de temas, envio de foto de redação para avaliação, histórico de correções e exportação ou compartilhamento de resultados. O código implementa essas interações no navegador e chamadas a uma API externa, mas não comprova que o serviço externo ou seus dados estejam operacionais.</p>
-        <a class="card-link" href="./mestredasredacoes/" aria-label="Abrir Mestre da Redação⁺">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="minha loja + — virtuosas brechó + minhalojamais aplicação conjunto de páginas html para um catálogo de brechó, uma área administrativa demonstrativa e um formulário de cadastro de loja. o catálogo implementa busca, filtros e carrinho no navegador; a área administrativa exibe dados fixos e oferece ações de navegação e cópia de texto. o cadastro tenta enviar informações a um endpoint externo, mas os arquivos não comprovam que esse serviço esteja disponível ou operacional.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./minhalojamais/">Minha Loja + — Virtuosas Brechó +</a></h2>
-        <p>Conjunto de páginas HTML para um catálogo de brechó, uma área administrativa demonstrativa e um formulário de cadastro de loja. O catálogo implementa busca, filtros e carrinho no navegador; a área administrativa exibe dados fixos e oferece ações de navegação e cópia de texto. O cadastro tenta enviar informações a um endpoint externo, mas os arquivos não comprovam que esse serviço esteja disponível ou operacional.</p>
-        <a class="card-link" href="./minhalojamais/" aria-label="Abrir Minha Loja + — Virtuosas Brechó +">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="minha loja + (eu+ negócio) minhalojamais2 aplicação conjunto de páginas html para exibir um catálogo de produtos com carrinho e formulário de cadastro de loja. o catálogo usa produtos fictícios gerados no próprio código; o cadastro tenta enviar os dados preenchidos para um endpoint externo, mas os arquivos fornecidos não permitem confirmar que esse serviço esteja operacional.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./minhalojamais2/">Minha Loja + (EU+ Negócio)</a></h2>
-        <p>Conjunto de páginas HTML para exibir um catálogo de produtos com carrinho e formulário de cadastro de loja. O catálogo usa produtos fictícios gerados no próprio código; o cadastro tenta enviar os dados preenchidos para um endpoint externo, mas os arquivos fornecidos não permitem confirmar que esse serviço esteja operacional.</p>
-        <a class="card-link" href="./minhalojamais2/" aria-label="Abrir Minha Loja + (EU+ Negócio)">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="comaan — casa de oração missão apostólica antioquia missaocomaan aplicação site institucional estático da comaan, com páginas para apresentar a igreja e seus ministérios. o código inclui navegação para três páginas de ministérios, formulários que montam mensagens para envio pelo whatsapp e uma janela com chave pix e ação de cópia. esses recursos são implementados no navegador; a documentação não confirma que os links externos ou os serviços estejam operacionais.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./missaocomaan/">COMAAN — Casa de Oração Missão Apostólica Antioquia</a></h2>
-        <p>Site institucional estático da COMAAN, com páginas para apresentar a igreja e seus ministérios. O código inclui navegação para três páginas de ministérios, formulários que montam mensagens para envio pelo WhatsApp e uma janela com chave PIX e ação de cópia. Esses recursos são implementados no navegador; a documentação não confirma que os links externos ou os serviços estejam operacionais.</p>
-        <a class="card-link" href="./missaocomaan/" aria-label="Abrir COMAAN — Casa de Oração Missão Apostólica Antioquia">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="eu⁺ publica+ publicamais aplicação conjunto de páginas html para apresentação do publica+, cadastro de clientes e gestão administrativa. a página principal divulga a organização de conteúdo de laboratório e roadmap; cadastro e gestor contêm código de interface que tenta se comunicar com uma api externa cuja url está indicada como espaço reservado.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./publicamais/">EU⁺ Publica+</a></h2>
-        <p>Conjunto de páginas HTML para apresentação do Publica+, cadastro de clientes e gestão administrativa. A página principal divulga a organização de conteúdo de laboratório e roadmap; cadastro e gestor contêm código de interface que tenta se comunicar com uma API externa cuja URL está indicada como espaço reservado.</p>
-        <a class="card-link" href="./publicamais/" aria-label="Abrir EU⁺ Publica+">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="representamais representamais aplicação interface web em português para uma operação comercial de representantes. apresenta áreas de visão geral, clientes, indústrias, catálogo, pedidos e comissões, com dados de demonstração definidos no próprio código.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./representamais/">RepresentaMais</a></h2>
-        <p>Interface web em português para uma operação comercial de representantes. Apresenta áreas de visão geral, clientes, indústrias, catálogo, pedidos e comissões, com dados de demonstração definidos no próprio código.</p>
-        <a class="card-link" href="./representamais/" aria-label="Abrir RepresentaMais">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="saber+ — ambiente de aprendizagem e gestão ails sabermais aplicação conjunto de páginas html para o saber+, apresentado como ambiente personalizado de aprendizagem, com uma página institucional, interfaces de cadastro e acesso de alunos e um console de gestão. o código implementa interações no navegador e chamadas a um endpoint google apps script, mas não comprova que o serviço remoto, contas ou operações estejam disponíveis.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./sabermais/">Saber+ — Ambiente de aprendizagem e gestão AILs</a></h2>
-        <p>Conjunto de páginas HTML para o Saber+, apresentado como ambiente personalizado de aprendizagem, com uma página institucional, interfaces de cadastro e acesso de alunos e um console de gestão. O código implementa interações no navegador e chamadas a um endpoint Google Apps Script, mas não comprova que o serviço remoto, contas ou operações estejam disponíveis.</p>
-        <a class="card-link" href="./sabermais/" aria-label="Abrir Saber+ — Ambiente de aprendizagem e gestão AILs">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="saber⁺ — eu⁺ executivo sabermais2 aplicação conjunto de páginas estáticas para apresentar a plataforma saber⁺, exibir planos e curso, oferecer cadastro e interfaces de painel para alunos e gestores. o código implementa chamadas a um endpoint do google apps script para operações de cadastro, autenticação, consulta e atualização, mas os endpoints estão redigidos e não há evidência de que os serviços estejam disponíveis ou operacionais.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./sabermais2/">Saber⁺ — EU⁺ Executivo</a></h2>
-        <p>Conjunto de páginas estáticas para apresentar a plataforma Saber⁺, exibir planos e curso, oferecer cadastro e interfaces de painel para alunos e gestores. O código implementa chamadas a um endpoint do Google Apps Script para operações de cadastro, autenticação, consulta e atualização, mas os endpoints estão redigidos e não há evidência de que os serviços estejam disponíveis ou operacionais.</p>
-        <a class="card-link" href="./sabermais2/" aria-label="Abrir Saber⁺ — EU⁺ Executivo">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="speak ai⁺ speakai aplicação site estático em português brasileiro com uma página de apresentação e telas de cadastro, acesso do aluno e gestão. o código dessas telas implementa chamadas a um endpoint do google apps script, mas o endereço está redigido no material fornecido; portanto, não é possível confirmar a integração ou a operação dos serviços.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./speakai/">Speak AI⁺</a></h2>
-        <p>Site estático em português brasileiro com uma página de apresentação e telas de cadastro, acesso do aluno e gestão. O código dessas telas implementa chamadas a um endpoint do Google Apps Script, mas o endereço está redigido no material fornecido; portanto, não é possível confirmar a integração ou a operação dos serviços.</p>
-        <a class="card-link" href="./speakai/" aria-label="Abrir Speak AI⁺">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="central de clientes venda+ vendamais apresentação página institucional em português que apresenta a central de clientes venda+ como uma base comercial personalizável para organizar informações de clientes, carteiras, produtos e rotinas de venda. a página descreve possibilidades e etapas de estruturação; o painel exibido é explicitamente ilustrativo, não uma base ativa.">
-        <div class="card-top"><span class="tag">Apresentação</span></div>
-        <h2><a href="./vendamais/">Central de Clientes Venda+</a></h2>
-        <p>Página institucional em português que apresenta a Central de Clientes Venda+ como uma base comercial personalizável para organizar informações de clientes, carteiras, produtos e rotinas de venda. A página descreve possibilidades e etapas de estruturação; o painel exibido é explicitamente ilustrativo, não uma base ativa.</p>
-        <a class="card-link" href="./vendamais/" aria-label="Abrir Central de Clientes Venda+">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="venda⁺ vendamais2 aplicação aplicação web em português voltada à gestão de pré-pedidos para representantes comerciais. a pasta contém uma página de apresentação, uma tela de cadastro, um painel do representante e uma área de gestão. o código implementa fluxos de interface e tentativas de comunicação com um endpoint google apps script, mas não comprova que esse serviço ou os dados estejam disponíveis.">
-        <div class="card-top"><span class="tag">Aplicação</span></div>
-        <h2><a href="./vendamais2/">VENDA⁺</a></h2>
-        <p>Aplicação web em português voltada à gestão de pré-pedidos para representantes comerciais. A pasta contém uma página de apresentação, uma tela de cadastro, um painel do representante e uma área de gestão. O código implementa fluxos de interface e tentativas de comunicação com um endpoint Google Apps Script, mas não comprova que esse serviço ou os dados estejam disponíveis.</p>
-        <a class="card-link" href="./vendamais2/" aria-label="Abrir VENDA⁺">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-      <article class="card" data-search="vida e carreira vidaecarreira redirecionamento/legado esta pasta contém somente páginas de redirecionamento para o novo endereço da ferramenta vida e carreira. a implementação funcional não está nesta pasta.">
-        <div class="card-top"><span class="tag">Redirecionamento/legado</span></div>
-        <h2><a href="./vidaecarreira/">Vida e Carreira</a></h2>
-        <p>Esta pasta contém somente páginas de redirecionamento para o novo endereço da ferramenta Vida e Carreira. A implementação funcional não está nesta pasta.</p>
-        <a class="card-link" href="./vidaecarreira/" aria-label="Abrir Vida e Carreira">Acessar ferramenta <span aria-hidden="true">→</span></a>
-      </article>
-    </section>
-  </main>
-  <footer>Catálogo das ferramentas hospedadas em <strong>apps.eumaisempresa.com.br</strong>. A disponibilidade de serviços e integrações externos pode variar. <a href="https://institucional.eumaisempresa.com.br/faleconosco/">Fale com a equipe</a>.</footer>
-  <script>
-    const search = document.getElementById('search');
-    const cards = [...document.querySelectorAll('.card')];
-    const count = document.getElementById('count');
-    const grid = document.getElementById('catalog');
-    const empty = document.createElement('p');
-    empty.className = 'empty'; empty.textContent = 'Nenhuma ferramenta encontrada. Tente outro termo.'; empty.hidden = true; grid.appendChild(empty);
-    search.addEventListener('input', () => {
-      const term = search.value.trim().toLocaleLowerCase('pt-BR');
-      let visible = 0;
-      for (const card of cards) { const show = card.dataset.search.includes(term); card.hidden = !show; if (show) visible++; }
-      count.textContent = `${visible} ${visible === 1 ? 'ferramenta' : 'ferramentas'}`;
-      empty.hidden = visible !== 0;
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="lbox">
+    <div class="llogo">EU<sup>⁺</sup></div>
+    <div class="lsub">Mapa B2B · Espírito Santo</div>
+    <div class="lf">
+      <label>Senha</label>
+      <input type="password" id="l-senha" placeholder="••••••••" onkeydown="if(event.key==='Enter')entrar()"/>
+    </div>
+    <button class="lbtn" onclick="entrar()">Entrar</button>
+    <div class="lerr" id="l-err">Senha incorreta.</div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div class="overlay" id="loading" style="display:none">
+  <div class="spinner"></div>
+  <div class="load-txt" id="load-txt">Carregando base...</div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+  <div class="hdr">
+    <div class="hbrand">EU<sup>⁺</sup><div class="hsep"></div><span class="htitle">Mapa B2B · ES</span></div>
+    <div class="hright">
+      <div class="hstat"><div class="hstat-v" id="h-total">—</div><div class="hstat-l">Total</div></div>
+      <div class="hstat"><div class="hstat-v" id="h-filtrado" style="color:var(--neg)">—</div><div class="hstat-l">Filtrados</div></div>
+      <button class="btn-hdr btn-exp" onclick="exportar()">⬇ Excel</button>
+      <button class="btn-hdr btn-sair" onclick="sair()">Sair</button>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- PAINEL -->
+    <div class="panel">
+      <div class="ptabs">
+        <button class="ptab active" onclick="showPTab('filtros',this)">Filtros</button>
+        <button class="ptab" onclick="showPTab('stats',this)">Painel</button>
+        <button class="ptab" onclick="showPTab('lista',this)">Lista</button>
+      </div>
+      <div class="pbody">
+
+        <!-- FILTROS -->
+        <div class="psec active" id="ps-filtros">
+          <span class="flbl">Município</span>
+          <select class="fsel" id="f-mun"><option value="">Todos</option></select>
+          <span class="flbl">Categoria</span>
+          <select class="fsel" id="f-cat"><option value="">Todas</option></select>
+          <span class="flbl">Ramo de Atividade</span>
+          <select class="fsel" id="f-ramo"><option value="">Todos</option></select>
+          <span class="flbl">Porte</span>
+          <select class="fsel" id="f-porte">
+            <option value="">Todos</option>
+            <option value="MEI">MEI — até R$81mil</option>
+            <option value="ME">ME — até R$360mil</option>
+            <option value="EPP">EPP — até R$4,8M</option>
+            <option value="MEDIO">Médio — até R$300M</option>
+            <option value="GRANDE">Grande</option>
+          </select>
+          <span class="flbl">Situação</span>
+          <select class="fsel" id="f-sit">
+            <option value="">Todas</option>
+            <option value="ATIVA">Ativa</option>
+            <option value="SUSPENSA">Suspensa</option>
+            <option value="INAPTA">Inapta</option>
+            <option value="BAIXADA">Baixada</option>
+          </select>
+          <span class="flbl">Fonte</span>
+          <select class="fsel" id="f-fonte">
+            <option value="">Todas</option>
+            <option value="RECEITA">Receita Federal</option>
+            <option value="GOVERNO_ES">Governo ES</option>
+          </select>
+          <span class="flbl">Buscar por nome</span>
+          <input class="finp" type="text" id="f-busca" placeholder="Nome da empresa..."/>
+          <button class="btn-filtrar" onclick="aplicarFiltros()">Aplicar Filtros</button>
+          <button class="btn-limpar" onclick="limparFiltros()">Limpar</button>
+        </div>
+
+        <!-- STATS -->
+        <div class="psec" id="ps-stats">
+          <div class="sgrid">
+            <div class="scard"><div class="scard-v" id="s-total">—</div><div class="scard-l">Empresas</div></div>
+            <div class="scard"><div class="scard-v" id="s-ativas" style="color:var(--green)">—</div><div class="scard-l">Ativas</div></div>
+            <div class="scard"><div class="scard-v" id="s-fat" style="color:var(--neg);font-size:16px">—</div><div class="scard-l">Fat. Estimado</div></div>
+            <div class="scard"><div class="scard-v" id="s-muns" style="color:var(--text2)">—</div><div class="scard-l">Municípios</div></div>
+          </div>
+          <div class="chart-w"><div class="chart-t">Por Categoria</div><div id="ch-cat"></div></div>
+          <div class="chart-w"><div class="chart-t">Por Município (Top 10)</div><div id="ch-mun"></div></div>
+          <div class="chart-w"><div class="chart-t">Por Porte</div><div id="ch-porte"></div></div>
+        </div>
+
+        <!-- LISTA -->
+        <div class="psec" id="ps-lista">
+          <div class="lista-header">
+            <span class="lista-count" id="lista-count">— empresas</span>
+            <button class="btn-hdr btn-exp" onclick="exportar()" style="padding:4px 10px;font-size:10px">⬇ Excel</button>
+          </div>
+          <div id="lista-cards"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MAPA -->
+    <div id="map"></div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const SCRIPT_URL = '';
+
+const PORTE_TETO = {MEI:81000,ME:360000,EPP:4800000,MEDIO:300000000,GRANDE:999999999};
+
+const CORES = ['#C4974A','#E8720C','#4CAF7D','#4A9BC4','#9b59ff',
+  '#E05555','#D4AA62','#22c55e','#60a5fa','#f472b6',
+  '#a78bfa','#34d399','#fbbf24','#f87171','#38bdf8',
+  '#fb923c','#a3e635','#e879f9','#2dd4bf','#818cf8',
+  '#f43f5e','#84cc16','#06b6d4','#8b5cf6','#ec4899'];
+
+const COORDS_ES = {
+  'VITORIA':[-20.3155,-40.3128],'VILA VELHA':[-20.3297,-40.2920],
+  'CARIACICA':[-20.2635,-40.4169],'SERRA':[-20.1288,-40.3072],
+  'VIANA':[-20.3928,-40.4946],'GUARAPARI':[-20.6709,-40.4986],
+  'ANCHIETA':[-20.8054,-40.6463],'PIUMA':[-20.8355,-40.7268],
+  'CACHOEIRO DE ITAPEMIRIM':[-20.8500,-41.1124],
+  'COLATINA':[-19.5395,-40.6300],'LINHARES':[-19.3917,-40.0675],
+  'SAO MATEUS':[-18.7197,-39.8586],'ARACRUZ':[-19.8197,-40.2744],
+  'FUNDAO':[-19.9339,-40.4061],'IBIRACU':[-19.8283,-40.3722],
+  'JOAO NEIVA':[-19.7583,-40.3872],'ALFREDO CHAVES':[-20.6394,-40.7544],
+  'ICONHA':[-20.7933,-40.8111],'RIO NOVO DO SUL':[-20.8639,-40.9361],
+  'PRESIDENTE KENNEDY':[-21.0961,-41.0536],'ITAPEMIRIM':[-21.0097,-40.8336],
+  'MARATAIZES':[-21.0436,-40.8319],'ALEGRE':[-20.7628,-41.5317],
+  'GUACUI':[-20.7736,-41.6803],'IUNA':[-20.3547,-41.5331],
+  'MUNIZ FREIRE':[-20.4642,-41.4094],'CASTELO':[-20.6047,-41.1972],
+  'VENDA NOVA DO IMIGRANTE':[-20.3392,-41.1372],
+  'DOMINGOS MARTINS':[-20.3617,-40.6589],
+  'SANTA MARIA DE JETIBA':[-20.0281,-40.7447],
+  'SANTA LEOPOLDINA':[-20.0964,-40.5339],
+  'AFONSO CLAUDIO':[-20.0736,-41.1183],
+  'CONCEICAO DO CASTELO':[-20.3703,-41.2378],
+  'BOM JESUS DO NORTE':[-21.1183,-41.6797],
+  'SAO JOSE DO CALCADO':[-21.0522,-41.6478],
+  'MIMOSO DO SUL':[-21.0639,-41.3622],
+  'JERONIMO MONTEIRO':[-20.7925,-41.3919],
+  'NOVA VENECIA':[-18.7122,-40.4036],
+  'BOA ESPERANCA':[-18.5392,-40.2947],
+  'ECOPORANGA':[-17.9967,-40.8347],
+  'BARRA DE SAO FRANCISCO':[-18.7522,-40.8933],
+  'AGUA DOCE DO NORTE':[-18.5522,-40.9789],
+  'PINHEIROS':[-18.4083,-40.1950],'MONTANHA':[-18.1256,-40.3617],
+  'MUCURICI':[-18.0817,-40.5550],'PEDRO CANARIO':[-18.3019,-39.9664],
+  'CONCEICAO DA BARRA':[-18.5933,-39.7336],
+  'JAGUARE':[-18.9050,-40.0836],
+  'SAO GABRIEL DA PALHA':[-19.0258,-40.5358],
+  'VILA VALERIO':[-19.1667,-40.4883],
+  'ALTO RIO NOVO':[-19.0694,-41.0225],'PANCAS':[-19.2194,-40.8589],
+  'MANTENOPOLIS':[-18.8622,-41.1225],'SOORETAMA':[-19.1886,-40.0931],
+  'GOVERNADOR LINDENBERG':[-19.2069,-40.4439],
+  'MARECHAL FLORIANO':[-20.4122,-40.6800],
+  'SANTA TERESA':[-19.9358,-40.5961],'ITAGUACU':[-19.7958,-40.8589],
+  'LARANJA DA TERRA':[-19.9028,-41.0650],
+  'BAIXO GUANDU':[-19.5214,-41.0133],
+  'AGUIA BRANCA':[-18.9833,-40.7383],
+  'MARILANDIA':[-19.4283,-40.5486],'RIO BANANAL':[-19.2675,-40.3325],
+};
+
+let SENHA='', BASE=[], FILTRADA=[], map, cluster, catList=[];
+
+// ============================================================
+// LOGIN
+async function entrar(){
+  const s=document.getElementById('l-senha').value.trim();
+  document.getElementById('l-err').style.display='none';
+  try{
+    const r=await fetch(`${SCRIPT_URL}?acao=login&senha=${encodeURIComponent(s)}`);
+    const d=await r.json();
+    if(d.ok){SENHA=s;iniciar();}
+    else document.getElementById('l-err').style.display='block';
+  }catch(e){
+    document.getElementById('l-err').style.display='block';
+  }
+}
+
+function sair(){
+  SENHA='';BASE=[];FILTRADA=[];
+  document.getElementById('app').style.display='none';
+  document.getElementById('login').style.display='flex';
+  document.getElementById('l-senha').value='';
+}
+
+// ============================================================
+// INICIAR
+async function iniciar(){
+  document.getElementById('login').style.display='none';
+  document.getElementById('app').style.display='flex';
+  initMap();
+  await Promise.all([carregarFiltros(), carregarDados()]);
+}
+
+// ============================================================
+// MAPA
+function initMap(){
+  map=L.map('map',{center:[-19.8,-40.3],zoom:8});
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
+    attribution:'© OpenStreetMap © CARTO',subdomains:'abcd',maxZoom:19
+  }).addTo(map);
+  cluster=L.markerClusterGroup({maxClusterRadius:50,showCoverageOnHover:false});
+  map.addLayer(cluster);
+}
+
+// ============================================================
+// CARREGAR DADOS
+async function carregarDados(){
+  mostrarLoad('Carregando empresas...');
+  try{
+    const r=await fetch(`${SCRIPT_URL}?acao=dados&senha=${encodeURIComponent(SENHA)}&limite=2000`);
+    const d=await r.json();
+    BASE=d.empresas||[];
+  }catch(e){BASE=gerarDemo();}
+  ocultarLoad();
+  aplicarFiltros();
+}
+
+async function carregarFiltros(){
+  try{
+    const r=await fetch(`${SCRIPT_URL}?acao=filtros&senha=${encodeURIComponent(SENHA)}`);
+    const d=await r.json();
+    popularSelect('f-mun',d.MUNICIPIO||[]);
+    popularSelect('f-cat',d.CATEGORIA||[]);
+    popularSelect('f-ramo',d.RAMO_ATIVIDADE||[]);
+  }catch(e){}
+}
+
+function popularSelect(id,lista){
+  const sel=document.getElementById(id);
+  const first=sel.options[0];
+  sel.innerHTML='';
+  sel.appendChild(first);
+  lista.forEach(v=>{
+    const o=document.createElement('option');
+    o.value=v;o.textContent=capFirst(v);
+    sel.appendChild(o);
+  });
+}
+
+// ============================================================
+// FILTROS
+function aplicarFiltros(){
+  const mun  =document.getElementById('f-mun').value;
+  const cat  =document.getElementById('f-cat').value;
+  const ramo =document.getElementById('f-ramo').value;
+  const porte=document.getElementById('f-porte').value;
+  const sit  =document.getElementById('f-sit').value;
+  const fonte=document.getElementById('f-fonte').value;
+  const busca=document.getElementById('f-busca').value.toLowerCase().trim();
+
+  FILTRADA=BASE.filter(e=>{
+    if(mun  && normMun(e.MUNICIPIO)!==normMun(mun))   return false;
+    if(cat  && e.CATEGORIA!==cat)             return false;
+    if(ramo && e.RAMO_ATIVIDADE!==ramo)                return false;
+    if(porte && e.PORTE!==porte)                       return false;
+    if(sit  && !(e.SITUACAO||'').includes(sit))        return false;
+    if(fonte && e.FONTE!==fonte)                       return false;
+    if(busca){
+      const t=(e.RAZAO_SOCIAL+' '+e.NOME_FANTASIA).toLowerCase();
+      if(!t.includes(busca)) return false;
+    }
+    return true;
+  });
+
+  renderMapa();
+  renderStats();
+  renderLista();
+  atualizarHeader();
+}
+
+function limparFiltros(){
+  ['f-mun','f-cat','f-ramo','f-porte','f-sit','f-fonte'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-busca').value='';
+  aplicarFiltros();
+}
+
+// ============================================================
+// MAPA RENDER
+function renderMapa(){
+  cluster.clearLayers();
+  catList=[...new Set(FILTRADA.map(e=>e.CATEGORIA))];
+
+  FILTRADA.forEach(e=>{
+    let lat=parseFloat(e.LAT), lng=parseFloat(e.LNG);
+    if(isNaN(lat)||isNaN(lng)){
+      const k=normMun(e.MUNICIPIO);
+      const c=COORDS_ES[k];
+      if(!c)return;
+      lat=c[0]+(Math.random()-0.5)*0.04;
+      lng=c[1]+(Math.random()-0.5)*0.04;
+    }
+
+    const ci=catList.indexOf(e.CATEGORIA);
+    const cor=CORES[ci%CORES.length]||'#C4974A';
+    const r=e.PORTE==='GRANDE'?8:e.PORTE==='MEDIO'?7:e.PORTE==='EPP'?6:5;
+
+    const m=L.circleMarker([lat,lng],{
+      radius:r,fillColor:cor,color:cor,weight:0,fillOpacity:0.85
     });
-  </script>
+
+    const nome=e.NOME_FANTASIA||e.RAZAO_SOCIAL||'—';
+    const tel =formatTel(e.DDD1,e.TELEFONE1);
+    const fat =PORTE_TETO[e.PORTE]||0;
+
+    m.bindPopup(`
+      <div class="pop-cat">${e.CATEGORIA||'—'}</div>
+      <div class="pop-nome">${nome}</div>
+      <div class="pop-row"><span class="pop-lbl">Razão Social</span><span class="pop-val">${e.RAZAO_SOCIAL||'—'}</span></div>
+      <div class="pop-row"><span class="pop-lbl">CNPJ</span><span class="pop-val">${e.CNPJ_FORMATADO||'—'}</span></div>
+      <div class="pop-row"><span class="pop-lbl">Cidade</span><span class="pop-val">${capFirst(e.MUNICIPIO||'—')}</span></div>
+      <div class="pop-row"><span class="pop-lbl">Situação</span><span class="pop-val" style="color:${(e.SITUACAO||'').includes('ATIVA')?'var(--green)':'var(--red)'}">${e.SITUACAO||'—'}</span></div>
+      <div class="pop-row"><span class="pop-lbl">Telefone</span><span class="pop-val">${tel||'—'}</span></div>
+      <div class="pop-row"><span class="pop-lbl">Fat. Est.</span><span class="pop-val" style="color:var(--gold)">${fat>0?'R$ '+fmtMoeda(fat)+'/ano':'—'}</span></div>
+      ${e.EMAIL?`<div class="pop-row"><span class="pop-lbl">E-mail</span><span class="pop-val">${e.EMAIL}</span></div>`:''}
+    `,{maxWidth:280});
+
+    cluster.addLayer(m);
+  });
+}
+
+// ============================================================
+// STATS RENDER
+function renderStats(){
+  const total =FILTRADA.length;
+  const ativas=FILTRADA.filter(e=>(e.SITUACAO||'').includes('ATIVA')).length;
+  const fat   =FILTRADA.reduce((s,e)=>s+(PORTE_TETO[e.PORTE]||0),0);
+  const muns  =new Set(FILTRADA.map(e=>e.MUNICIPIO)).size;
+
+  document.getElementById('s-total').textContent =total.toLocaleString('pt-BR');
+  document.getElementById('s-ativas').textContent=ativas.toLocaleString('pt-BR');
+  document.getElementById('s-fat').textContent   ='R$ '+fmtMoeda(fat);
+  document.getElementById('s-muns').textContent  =muns;
+
+  const catC={},munC={},portC={};
+  FILTRADA.forEach(e=>{
+    const c=e.CATEGORIA||'Outros';
+    const m=capFirst(e.MUNICIPIO||'N/D');
+    const p=e.PORTE||'N/D';
+    catC[c]=(catC[c]||0)+1;
+    munC[m]=(munC[m]||0)+1;
+    portC[p]=(portC[p]||0)+1;
+  });
+
+  renderBars('ch-cat',catC,10);
+  renderBars('ch-mun',munC,10);
+  renderBars('ch-porte',portC,5);
+}
+
+function renderBars(elId,data,max){
+  const el=document.getElementById(elId);
+  const sorted=Object.entries(data).sort((a,b)=>b[1]-a[1]).slice(0,max);
+  const maxV=sorted[0]?.[1]||1;
+  el.innerHTML=sorted.map(([n,c],i)=>`
+    <div class="brow">
+      <span class="bname" title="${n}">${n}</span>
+      <div class="btrack"><div class="bfill" style="width:${(c/maxV*100).toFixed(0)}%;background:${CORES[i%CORES.length]}"></div></div>
+      <span class="bcnt">${c}</span>
+    </div>`).join('');
+}
+
+// ============================================================
+// LISTA RENDER
+function renderLista(){
+  const el=document.getElementById('lista-cards');
+  document.getElementById('lista-count').textContent=`${FILTRADA.length.toLocaleString('pt-BR')} empresas`;
+
+  const lista=FILTRADA.slice(0,100);
+  el.innerHTML=lista.map(e=>{
+    const nome=e.NOME_FANTASIA||e.RAZAO_SOCIAL||'—';
+    const tel =formatTel(e.DDD1,e.TELEFONE1);
+    const fat =PORTE_TETO[e.PORTE]||0;
+    const sit =(e.SITUACAO||'').includes('ATIVA');
+    const wa  =null; // desativado na demonstração
+
+    return `<div class="emp-card">
+      <div class="emp-cat">${e.CATEGORIA||'—'}</div>
+      <div class="emp-nome">${nome}</div>
+      <div class="emp-meta">
+        ${capFirst(e.MUNICIPIO||'')}${e.BAIRRO?' · '+e.BAIRRO:''}<br>
+        ${e.CNPJ_FORMATADO||''} ${e.CNAE_PRINCIPAL?'· CNAE '+e.CNAE_PRINCIPAL:''}
+      </div>
+      <div class="emp-badges">
+        <span class="badge ${sit?'b-ativa':'b-inativa'}">${e.SITUACAO||'N/D'}</span>
+        ${e.PORTE?`<span class="badge b-${(e.PORTE||'').toLowerCase()}">${e.PORTE}</span>`:''}
+        <span class="badge ${e.FONTE==='RECEITA'?'b-receita':'b-gov'}">${e.FONTE==='RECEITA'?'Receita':'Gov ES'}</span>
+      </div>
+      ${fat>0?`<div class="emp-fat">Fat. est: R$ ${fmtMoeda(fat)}/ano</div>`:''}
+      <div class="emp-acoes">
+        ${wa?`<a href="${wa}" target="_blank" class="btn-acao btn-wa">💬 WhatsApp</a>`:''}
+        ${e.EMAIL?`<a href="mailto:${e.EMAIL}" class="btn-acao btn-email">✉ E-mail</a>`:''}
+        ${tel?`<button class="btn-acao btn-copy" onclick="copiar('${tel}','Telefone copiado!')">📋 ${tel}</button>`:''}
+        ${e.EMAIL?`<button class="btn-acao btn-copy" onclick="copiar('${e.EMAIL}','E-mail copiado!')">📋 E-mail</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+
+  if(FILTRADA.length>100){
+    el.innerHTML+=`<div style="text-align:center;font-size:11px;color:var(--text2);padding:14px">
+      Exibindo 100 de ${FILTRADA.length.toLocaleString('pt-BR')}. Use os filtros ou exporte para Excel.
+    </div>`;
+  }
+}
+
+// ============================================================
+// EXPORTAR EXCEL
+function exportar(){
+  if(!FILTRADA.length){alert('Nenhum dado para exportar.');return;}
+  const dados=FILTRADA.map(e=>({
+    'CNPJ':              e.CNPJ_FORMATADO||'',
+    'Razão Social':      e.RAZAO_SOCIAL||'',
+    'Nome Fantasia':     e.NOME_FANTASIA||'',
+    'Categoria':         e.CATEGORIA||'',
+    'Ramo Atividade':    e.RAMO_ATIVIDADE||'',
+    'CNAE':              e.CNAE_PRINCIPAL||'',
+    'Descrição CNAE':    e.CNAE_DESC||'',
+    'Situação':          e.SITUACAO||'',
+    'Porte':             e.PORTE||'',
+    'Fat. Estimado R$':  PORTE_TETO[e.PORTE]||0,
+    'Município':         capFirst(e.MUNICIPIO||''),
+    'Bairro':            e.BAIRRO||'',
+    'Logradouro':        (e.TIPO_LOGRADOURO+' '+e.LOGRADOURO).trim(),
+    'Número':            e.NUMERO||'',
+    'CEP':               e.CEP||'',
+    'DDD':               e.DDD1||'',
+    'Telefone':          e.TELEFONE1||'',
+    'E-mail':            e.EMAIL||'',
+    'Data Abertura':     e.DATA_ABERTURA||'',
+    'Natureza Jurídica': e.NATUREZA_JURIDICA||'',
+    'Fonte':             e.FONTE||'',
+  }));
+  const ws=XLSX.utils.json_to_sheet(dados);
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,'Mapa B2B ES');
+  XLSX.writeFile(wb,`MapaB2B_ES_${new Date().toLocaleDateString('pt-BR').replace(/\//g,'-')}.xlsx`);
+  toast('Excel exportado com sucesso!');
+}
+
+// ============================================================
+// HELPERS
+function atualizarHeader(){
+  document.getElementById('h-total').textContent   =BASE.length.toLocaleString('pt-BR');
+  document.getElementById('h-filtrado').textContent=FILTRADA.length.toLocaleString('pt-BR');
+}
+
+function showPTab(id,btn){
+  document.querySelectorAll('.psec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('ps-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='stats')renderStats();
+  if(id==='lista')renderLista();
+}
+
+function mostrarLoad(txt){
+  document.getElementById('load-txt').textContent=txt||'Carregando...';
+  document.getElementById('loading').style.display='flex';
+}
+function ocultarLoad(){document.getElementById('loading').style.display='none';}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+function copiar(txt,msg){
+  navigator.clipboard.writeText(txt).then(()=>toast(msg||'Copiado!'));
+}
+
+function formatTel(ddd,tel){
+  const d=String(ddd||'').trim().replace(/\D/g,'');
+  const t=String(tel||'').trim().replace(/\D/g,'');
+  if(d&&t) return `(${d}) ${t.length===9?t.slice(0,5)+'-'+t.slice(5):t.slice(0,4)+'-'+t.slice(4)}`;
+  if(t) return t;
+  return '';
+}
+
+function fmtMoeda(v){
+  if(v>=1000000000)return (v/1000000000).toFixed(1).replace('.',',')+' bi';
+  if(v>=1000000)   return (v/1000000).toFixed(1).replace('.',',')+' M';
+  if(v>=1000)      return (v/1000).toFixed(0)+' mil';
+  return v.toLocaleString('pt-BR');
+}
+
+function capFirst(s){
+  return String(s).toLowerCase().replace(/\b\w/g,l=>l.toUpperCase());
+}
+
+function normMun(s){
+  return String(s||'').toUpperCase().trim()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+}
+
+// ============================================================
+// DEMO DATA
+function gerarDemo(){
+  const cats=['Supermercados e Mercearias','Restaurantes, Cozinhas e Refeitórios',
+    'Padarias, Confeitarias e Casa de Bolos','Açougues e Casas de Carnes',
+    'Cafeterias, Lanchonetes e Salgaderias','Distribuidoras de Bebidas'];
+  const cidades=Object.keys(COORDS_ES);
+  const portes=['MEI','ME','ME','EPP','MEDIO'];
+  return Array.from({length:150},(_,i)=>{
+    const cidade=cidades[Math.floor(Math.random()*cidades.length)];
+    const c=COORDS_ES[cidade];
+    const porte=portes[Math.floor(Math.random()*portes.length)];
+    return {
+      CNPJ_FORMATADO:`${String(i).padStart(2,'0')}.000.000/0001-00`,
+      RAZAO_SOCIAL:`Empresa Exemplo ${i+1} Ltda`,
+      NOME_FANTASIA:`Loja ${i+1}`,
+      SITUACAO:'ATIVA',PORTE:porte,
+      CATEGORIA:cats[Math.floor(Math.random()*cats.length)],
+      RAMO_ATIVIDADE:'Alimentício',
+      MUNICIPIO:cidade,BAIRRO:'Centro',
+      TIPO_LOGRADOURO:'RUA',LOGRADOURO:'das Flores',NUMERO:String(i+1),
+      DDD1:'27',TELEFONE1:'000000000',
+      EMAIL:i%3===0?`contato${i}@exemplo.com`:'',
+      CNAE_PRINCIPAL:'4711301',CNAE_DESC:'Comércio varejista',
+      DATA_ABERTURA:'01/01/2010',NATUREZA_JURIDICA:'LTDA',
+      FONTE:i%2===0?'RECEITA':'GOVERNO_ES',
+      LAT:String(c[0]+(Math.random()-0.5)*0.1),
+      LNG:String(c[1]+(Math.random()-0.5)*0.1),
+    };
+  });
+}
+</script>
+<script>
+// MODO DEMONSTRAÇÃO: sem login e sem servidor, somente dados fictícios
+async function carregarFiltros(){const u=k=>[...new Set(BASE.map(e=>e[k]))].sort();popularSelect('f-mun',u('MUNICIPIO'));popularSelect('f-cat',u('CATEGORIA'));popularSelect('f-ramo',u('RAMO_ATIVIDADE'));}
+window.fetch=()=>Promise.resolve({json:async()=>({ok:true,empresas:gerarDemo()})});
+iniciar();
+</script>
+<div style="position:fixed;bottom:8px;left:8px;z-index:99999;background:#111;color:#fff;padding:4px 10px;border-radius:6px;font:12px sans-serif">Demonstração · dados fictícios</div>
 </body>
 </html>
