@@ -1,70 +1,62 @@
-# Mapa B2B ES — Grupo Coutinho
+# Catálogo de ferramentas EU⁺
 
-**Pasta:** `mapab2b/`
-**Tipo observado:** Aplicação — o código contém interface e/ou lógica da ferramenta; integrações e disponibilidade não foram testadas.
+> Repositório de aplicações e páginas do ecossistema EU⁺. O domínio configurado em `CNAME` é `apps.eumaisempresa.com.br`.
 
-## Objetivo
+Este catálogo descreve o conteúdo encontrado no commit de origem. A presença de código não comprova que uma ferramenta, conta, API ou integração esteja operacional. Não foram executados testes funcionais. Cada pasta contém um `README.md` com o objetivo, o fluxo observado, os componentes e limitações.
 
-Página HTML única que apresenta a interface de um mapa de empresas no Espírito Santo, com filtros, indicadores, listagem e opção de exportação. O código prevê carregar dados e opções de filtro de um endpoint do Google Apps Script e gerar dados de demonstração em caso de falha no carregamento principal.
+## Como ler os status
 
-## Funcionalidades observadas
+- **Aplicação**: há interface e/ou lógica de ferramenta na pasta; disponibilidade de integrações não verificada.
+- **Apresentação**: página que descreve uma solução, sem comprovar que o produto apresentado esteja operacional.
+- **Redirecionamento/legado**: a pasta encaminha para outra localização; a implementação funcional não está presente ali.
+- **Inconclusivo/compilado**: bundle ou extração limitada não permitem caracterizar todo o funcionamento.
 
-- Descritos na interface: mapa, filtros por município, categoria, ramo, porte, situação, fonte e nome; painel de indicadores; lista de empresas; exportação identificada como Excel.
-- Comprovados pelo código: filtragem local dos registros recebidos, atualização dos indicadores e gráficos, exibição de até 100 cartões de empresas e geração de planilha XLSX a partir dos registros filtrados.
-- Comprovados pelo código: marcadores agrupados no mapa, pop-ups com campos da empresa, botões para abrir WhatsApp ou e-mail quando há dados disponíveis e cópia de telefone ou e-mail.
-- Comprovados pelo código: se a solicitação principal de dados falhar, gerarDemo() cria 150 registros fictícios. Essa alternativa não comprova a existência ou a qualidade de uma base real.
+## Ferramentas
 
-## Como funciona
+| Pasta | Nome | Tipo observado | Descrição baseada no código | Documentação |
+|---|---|---|---|---|
+| [`agenda/`](./agenda/) | Agenda — redirecionamento | Redirecionamento/legado | Esta pasta contém apenas páginas que encaminham para novos endereços da ferramenta Agenda. A implementação funcional não está nesta pasta. | [README](./agenda/README.md) |
+| [`agropec/`](./agropec/) | AgroPec — Inteligência Agropecuária | Aplicação | Aplicação web em português para monitoramento agrícola e pecuário. A interface apresenta recursos de cadastro e consulta de propriedades, clima, análises automáticas, bases estaduais e conta. O código implementa chamadas a uma API… | [README](./agropec/README.md) |
+| [`anotaai/`](./anotaai/) | Anota Aí+ | Aplicação | Conjunto de três páginas HTML para cadastro de negócios, acesso a um painel de clientes e uma área de gestão master. A interface apresenta recursos de cadastro e consulta, enquanto o código implementa chamadas a um endpoint do Google… | [README](./anotaai/README.md) |
+| [`appbiomas/`](./appbiomas/) | Monitor MapBiomas Alerta | Aplicação | Painel web em português para exibir alertas de desmatamento em uma lista e em um mapa. A interface solicita dados cadastrais antes de liberar o painel e apresenta indicadores de área total, quantidade de alertas e bioma mais afetado. O… | [README](./appbiomas/README.md) |
+| [`arrecadamais/`](./arrecadamais/) | ArrecadaMais — arrecadação missionária COMAAN+ e Missão Josué | Aplicação | Conjunto de páginas HTML independentes para exibir campanhas de arrecadação por cotas numeradas e oferecer interfaces públicas de reserva e painéis administrativos. O código implementa chamadas a um endpoint externo para consultar e… | [README](./arrecadamais/README.md) |
+| [`avaliacao/`](./avaliacao/) | Ferramenta de avaliação | Redirecionamento/legado | Esta pasta contém uma página que encaminha visitantes para /ferramentas/avaliacao/. Não contém a implementação funcional da ferramenta. | [README](./avaliacao/README.md) |
+| [`central/`](./central/) | EU⁺ Central do Gestor | Aplicação | Aplicação web administrativa em português para gestão de rede comercial, ferramentas e planos, clientes, assinaturas, pagamentos e regras de comissão. Inclui uma tela de login com opções de e-mail e senha ou link por e-mail. A interface… | [README](./central/README.md) |
+| [`centraldeclientesvendamais/`](./centraldeclientesvendamais/) | AILs Central de Clientes Venda+ | Aplicação | Interface de gestão de clientes e operação comercial com áreas para carteira, indicadores, preços, auditoria, produtos, cotações, importação de relatórios e gestão. O código inclui um painel operacional React com dados de exemplo e… | [README](./centraldeclientesvendamais/README.md) |
+| [`centraldoconhecimento/`](./centraldoconhecimento/) | Central do Conhecimento EU⁺ | Apresentação | Página de apresentação de uma proposta de camada de organização e inteligência para conhecimento armazenado no Google Drive. Descreve recursos planejados ou oferecidos como parte de projetos, mas as evidências disponíveis não comprovam… | [README](./centraldoconhecimento/README.md) |
+| [`centraldoconhecimentoeumais/`](./centraldoconhecimentoeumais/) | Central do Conhecimento EU+ — Painel do Drive | Aplicação | Aplicação web de página única, em português, para navegar por áreas e mapeamentos de pastas e documentos do Drive. A interface inclui busca, criação de itens, agenda de revisões e assistente de IA. O código implementa chamadas a um Web… | [README](./centraldoconhecimentoeumais/README.md) |
+| [`colaboraai/`](./colaboraai/) | Colabora AI⁺ | Aplicação | Aplicação web estática, em português, que apresenta uma plataforma de arrecadação para instituições. O conjunto inclui uma página promocional, formulários de cadastro, um painel administrativo no navegador e uma interface pública de… | [README](./colaboraai/README.md) |
+| [`colinalavanderia/`](./colinalavanderia/) | Lavanderia Colinas | Apresentação | Página institucional em português da Lavanderia Colinas, com informações para clientes residenciais e empresas e formulário de solicitação de orçamento que prepara uma mensagem para envio pelo WhatsApp. | [README](./colinalavanderia/README.md) |
+| [`comunicamais/`](./comunicamais/) | Comunica⁺ | Aplicação | Conjunto de páginas HTML com uma apresentação comercial, formulário de cadastro, painel de conteúdo e área de gestão. O código inclui chamadas previstas a um endpoint do Google Apps Script, além de caminhos de demonstração executados… | [README](./comunicamais/README.md) |
+| [`dashclientes/`](./dashclientes/) | AILs Central de Clientes Venda+ · EU⁺ Negócio | Inconclusivo | Pasta com um arquivo HTML cujo título e metadados identificam uma página como “AILs Central de Clientes Venda+ · EU⁺ Negócio”. As evidências disponíveis não permitem determinar suas funcionalidades ou seu fluxo. | [README](./dashclientes/README.md) |
+| [`eumaisvarejo/`](./eumaisvarejo/) | EU Mais Varejo | Redirecionamento/legado | A pasta contém apenas uma página de redirecionamento que encaminha visitantes para o endereço indicado em /ferramentas/eumaisvarejo/. A implementação funcional da ferramenta não está nesta pasta. | [README](./eumaisvarejo/README.md) |
+| [`eunauniversidade/`](./eunauniversidade/) | Eu na Universidade | Aplicação | Aplicação web de preparação para o ENEM, com área de treino para estudantes e painel de gestão. O código implementa a interface e o envio de operações a uma API configurada externamente; a implementação dessa API não está entre os… | [README](./eunauniversidade/README.md) |
+| [`firebrazil/`](./firebrazil/) | FireBrazil | Aplicação | Aplicação web em português para monitoramento experimental de focos de incêndio no Brasil. A interface apresenta acesso por login ou cadastro e um painel com mapa, indicadores, cidades com registros e orientações de emergência. | [README](./firebrazil/README.md) |
+| [`fluentmais/`](./fluentmais/) | Fluent⁺ — EU⁺ Executivo | Aplicação | Conjunto de páginas HTML para apresentar o Fluent⁺, exibir um formulário de cadastro e oferecer interfaces de aluno e gestor. O código completo de páginas arquivadas implementa uma interface de missões e chat que se comunica com um… | [README](./fluentmais/README.md) |
+| [`gestao-e-futuro/`](./gestao-e-futuro/) | Gestão e Futuro⁺ | Aplicação | Portal web de revista digital sobre liderança, gestão e inteligência artificial, acompanhado de uma interface de gestão editorial. O código implementa carregamento de matérias e tópicos por requisições a um Google Apps Script; não há… | [README](./gestao-e-futuro/README.md) |
+| [`gestaomais/`](./gestaomais/) | Gestão+ — Gestão para lavanderias | Apresentação | Página de apresentação em português brasileiro de uma ferramenta web anunciada para organizar operações de lavanderias. Apresenta módulos e fluxos por meio de textos e imagens, mas o arquivo fornecido contém somente HTML e CSS de uma… | [README](./gestaomais/README.md) |
+| [`joguinho meme/`](./joguinho%20meme/) | CRASH | Aplicação | Jogo casual para navegador, em português, no qual a pessoa escolhe um personagem e coloca bonequinhos na área de jogo para acumular pontos e avançar de fase. | [README](./joguinho%20meme/README.md) |
+| [`lavanderias/`](./lavanderias/) | Lavanderia · Gestão | Aplicação | Aplicação web de gestão de lavanderia, com interface em português para acompanhar clientes, pedidos e etapas de produção e, para o perfil Dono, produtos/planos e movimentações financeiras. O código implementa uma interface que envia… | [README](./lavanderias/README.md) |
+| [`meolhandodoespaco/`](./meolhandodoespaco/) | Me olhando do Espaço | Aplicação | Aplicação web em português para cadastrar um usuário e uma propriedade e consultar uma interface de mapas, clima, eventos ambientais e análises. O código comprova a interface e chamadas a serviços externos, mas não comprova que esses… | [README](./meolhandodoespaco/README.md) |
+| [`mestredasredacoes/`](./mestredasredacoes/) | Mestre da Redação⁺ | Aplicação | Aplicação web em português para preparação de redação do ENEM. A interface apresenta cadastro e login de alunos, banco de temas, envio de foto de redação para avaliação, histórico de correções e exportação ou compartilhamento de… | [README](./mestredasredacoes/README.md) |
+| [`minhalojamais/`](./minhalojamais/) | Minha Loja + — Virtuosas Brechó + | Aplicação | Conjunto de páginas HTML para um catálogo de brechó, uma área administrativa demonstrativa e um formulário de cadastro de loja. O catálogo implementa busca, filtros e carrinho no navegador; a área administrativa exibe dados fixos e… | [README](./minhalojamais/README.md) |
+| [`minhalojamais2/`](./minhalojamais2/) | Minha Loja + (EU+ Negócio) | Aplicação | Conjunto de páginas HTML para exibir um catálogo de produtos com carrinho e formulário de cadastro de loja. O catálogo usa produtos fictícios gerados no próprio código; o cadastro tenta enviar os dados preenchidos para um endpoint… | [README](./minhalojamais2/README.md) |
+| [`missaocomaan/`](./missaocomaan/) | COMAAN — Casa de Oração Missão Apostólica Antioquia | Aplicação | Site institucional estático da COMAAN, com páginas para apresentar a igreja e seus ministérios. O código inclui navegação para três páginas de ministérios, formulários que montam mensagens para envio pelo WhatsApp e uma janela com chave… | [README](./missaocomaan/README.md) |
+| [`publicamais/`](./publicamais/) | EU⁺ Publica+ | Aplicação | Conjunto de páginas HTML para apresentação do Publica+, cadastro de clientes e gestão administrativa. A página principal divulga a organização de conteúdo de laboratório e roadmap; cadastro e gestor contêm código de interface que tenta… | [README](./publicamais/README.md) |
+| [`representamais/`](./representamais/) | RepresentaMais | Aplicação | Interface web em português para uma operação comercial de representantes. Apresenta áreas de visão geral, clientes, indústrias, catálogo, pedidos e comissões, com dados de demonstração definidos no próprio código. | [README](./representamais/README.md) |
+| [`sabermais/`](./sabermais/) | Saber+ — Ambiente de aprendizagem e gestão AILs | Aplicação | Conjunto de páginas HTML para o Saber+, apresentado como ambiente personalizado de aprendizagem, com uma página institucional, interfaces de cadastro e acesso de alunos e um console de gestão. O código implementa interações no navegador… | [README](./sabermais/README.md) |
+| [`sabermais2/`](./sabermais2/) | Saber⁺ — EU⁺ Executivo | Aplicação | Conjunto de páginas estáticas para apresentar a plataforma Saber⁺, exibir planos e curso, oferecer cadastro e interfaces de painel para alunos e gestores. O código implementa chamadas a um endpoint do Google Apps Script para operações… | [README](./sabermais2/README.md) |
+| [`speakai/`](./speakai/) | Speak AI⁺ | Aplicação | Site estático em português brasileiro com uma página de apresentação e telas de cadastro, acesso do aluno e gestão. O código dessas telas implementa chamadas a um endpoint do Google Apps Script, mas o endereço está redigido no material… | [README](./speakai/README.md) |
+| [`vendamais/`](./vendamais/) | Central de Clientes Venda+ | Apresentação | Página institucional em português que apresenta a Central de Clientes Venda+ como uma base comercial personalizável para organizar informações de clientes, carteiras, produtos e rotinas de venda. A página descreve possibilidades e… | [README](./vendamais/README.md) |
+| [`vendamais2/`](./vendamais2/) | VENDA⁺ | Aplicação | Aplicação web em português voltada à gestão de pré-pedidos para representantes comerciais. A pasta contém uma página de apresentação, uma tela de cadastro, um painel do representante e uma área de gestão. O código implementa fluxos de… | [README](./vendamais2/README.md) |
+| [`vidaecarreira/`](./vidaecarreira/) | Vida e Carreira | Redirecionamento/legado | Esta pasta contém somente páginas de redirecionamento para o novo endereço da ferramenta Vida e Carreira. A implementação funcional não está nesta pasta. | [README](./vidaecarreira/README.md) |
 
-1. A página começa mostrando um formulário de senha.
-2. Ao tentar entrar, o código consulta um endpoint externo. Se a resposta indicar sucesso, inicia a interface e tenta carregar filtros e empresas.
-3. Se a solicitação de login falhar por erro de rede, o código inicia a interface para qualquer senha não vazia; portanto, o fluxo não comprova autenticação efetiva.
-4. Os registros carregados — ou os dados fictícios gerados quando falha o carregamento principal — são filtrados no navegador e usados para atualizar mapa, indicadores e lista.
-5. A exportação monta uma planilha com os registros filtrados e solicita ao navegador que salve um arquivo XLSX.
+## Notas de inventário
 
-## Arquivos e componentes
+- O levantamento inicial encontrou **36 pastas** no repositório `eumaisempresa/ferramentas`, todas sem README por ferramenta.
+- Foi incluída a pasta **`gestao-e-futuro/`**, copiada dos três arquivos encontrados em `eumaisempresa/ails/gestao-e-futuro/`, pois o domínio AILs deve permanecer institucional e a ferramenta pertence ao catálogo de apps. O conteúdo original no repositório `ails` não foi removido nem alterado nesta atualização.
+- `agenda/`, `avaliacao/`, `eumaisvarejo/` e `vidaecarreira/` contêm apenas arquivos de transferência/redirecionamento no commit documentado. Os destinos configurados podem ser antigos; valide-os antes de divulgar como endereços atuais.
+- Existem nomes que parecem variantes ou produtos relacionados (por exemplo, `sabermais`/`sabermais2`, `minhalojamais`/`minhalojamais2` e `vendamais`/`vendamais2`); foram mantidos separados porque são pastas distintas.
+- `dashclientes/` contém um arquivo grande/bundle cuja interface e funcionamento não puderam ser verificados integralmente.
+- A página `index.html` na raiz apresenta o catálogo pesquisável das ferramentas e usa o domínio `apps.eumaisempresa.com.br` como endereço canônico.
 
-| Arquivo | Papel observado |
-|---|---|
-| `index.html` | Página autocontida com estrutura, estilos, interface e lógica JavaScript do mapa B2B. |
-
-## Tecnologias
-
-- HTML, CSS e JavaScript no navegador
-- Leaflet e Leaflet.markercluster, carregados por CDN
-- SheetJS/XLSX, carregada por CDN
-- Google Fonts, carregadas externamente
-
-## Integrações e dados
-
-- Endpoint externo identificado no código como Google Apps Script, com ações previstas para login, dados e filtros; o endereço foi redigido na evidência.
-- Tiles cartográficos CartoDB e atribuição a OpenStreetMap/CARTO.
-- Links de WhatsApp e e-mail e API de área de transferência do navegador.
-
-## Execução e publicação
-
-A evidência contém apenas index.html. A página tenta buscar dados e filtros de um endpoint externo e mantém lógica de processamento e apresentação no cliente. O código inclui uma função de geração de dados fictícios como alternativa à falha na busca de empresas.
-
-## Inventário de arquivos desta pasta
-
-| Caminho | Papel ou tipo |
-|---|---|
-| `index.html` | Página autocontida com estrutura, estilos, interface e lógica JavaScript do mapa B2B. (34,036 bytes) |
-
-## Limitações e cuidados
-
-- Há um caractere de sinal de menos Unicode na coordenada inicial do mapa, onde o código JavaScript aparenta exigir o sinal ASCII. Isso causa erro de sintaxe no bloco de script e impede sua execução como fornecido.
-- O fluxo de login não demonstra autenticação segura: em caso de falha de rede, qualquer senha não vazia permite iniciar a interface.
-- A URL do endpoint está redigida; não é possível verificar sua implementação, disponibilidade, conteúdo ou operação.
-- Os dados de demonstração são sintetizados aleatoriamente e não representam empresas verificadas.
-- Os valores de faturamento são estimativas derivadas dos limites de porte definidos no código, não valores financeiros observados.
-- A interface e o código não comprovam que serviços externos, dados reais, contas ou ambiente de produção estejam operacionais.
-- Leaflet, agrupamento de marcadores e exportação dependem de bibliotecas externas carregadas por CDN.
-- Não foram executados testes funcionais nem validadas contas, integrações ou serviços externos.
-- Não inclua credenciais privadas no HTML/JavaScript entregue ao navegador; valores sensíveis foram omitidos desta documentação.
-
-## Base desta documentação
-
-Documentação derivada da inspeção dos arquivos abaixo; funcionalidades e disponibilidade não foram testadas em produção:
-
-- `index.html`
