@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestão de Planogramas · Demonstração EU⁺</title>
+<style>
+:root{--fundo:#eef1f4;--papel:#fff;--tinta:#18232e;--suave:#5b6876;--linha:#d5dce3;--marca:#3c3a8f;--ap:#1b7a4b;--co:#b23a3a;--ag:#a86d00;--ne:#8b97a3}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:1000px;margin:auto;padding:16px}h1{margin:0;font-size:1.6rem}p{color:var(--suave);margin:.3rem 0}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid var(--linha);border-radius:8px;padding:8px 12px;background:var(--papel)}
+button{cursor:pointer}button[aria-pressed=true],.p{background:var(--marca);border-color:var(--marca);color:#fff}
+nav,.linha{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.kpis div,.card{background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:12px}.kpis b{display:block;font-size:1.6rem}
+details{margin:6px 0 6px 12px}summary{cursor:pointer;padding:4px}
+.item{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--linha);padding:6px 0 6px 20px}
+.s{font-size:.8rem;font-weight:600;white-space:nowrap}.ap{color:var(--ap)}.co{color:var(--co)}.ag{color:var(--ag)}.ne{color:var(--ne)}
+.card{margin:10px 0}.foto{height:110px;border-radius:6px;margin:8px 0;background:repeating-linear-gradient(transparent 0 30px,#667 30px 36px),repeating-linear-gradient(90deg,#c9b458 0 26px,#6a8fb5 26px 52px,#b7715f 52px 78px,#eef1f4 78px 81px)}
+textarea{width:100%}label{display:grid;gap:4px;flex:1;min-width:180px}
+</style></head><body>
+<header><h1>Gestão de Planogramas</h1><p><b>Protótipo EU⁺.</b> Um exemplo do que pode ser desenvolvido sob medida para a sua operação.</p><p>Demonstração com dados fictícios. Envie uma evidência, aprove ou peça correção e veja o painel mudar.</p></header>
+<main><nav id="nav"></nav><div id="aviso" role="status"></div><section id="tela"></section></main>
+<script>
+const CHAVE='eumais-demo-planograma';
+const LOJAS={'Atacado':['Loja Norte','Loja Porto'],'Supermercado':['Loja Centro','Loja Praia','Loja Serra'],'Vizinhança':['Loja Jardim']};
+const DEPTOS={'Mercearia':['Cafés','Massas','Biscoitos'],'Bebidas':['Sucos','Águas'],'Limpeza':['Lava-roupas','Desinfetantes']};
+const ST={ne:'Não enviado',ag:'Aguardando análise',ap:'Aprovado',co:'Correção solicitada'};
+const inicial=()=>[['Loja Norte','Cafés','ap'],['Loja Porto','Sucos','ag'],['Loja Centro','Massas','co'],['Loja Centro','Cafés','ap'],['Loja Praia','Águas','ag'],['Loja Jardim','Lava-roupas','ap']].map((x,i)=>({id:i+1,loja:x[0],cat:x[1],st:x[2],obs:x[2]=='co'?'Completar a segunda prateleira.':'',data:Date.now()-(6-i)*3600000}));
+let dados;try{dados=JSON.parse(localStorage.getItem(CHAVE))}catch(e){}
+if(!Array.isArray(dados))dados=inicial();
+let aba='Painel';
+const salvar=()=>{try{localStorage.setItem(CHAVE,JSON.stringify(dados))}catch(e){}};
+const cats=Object.values(DEPTOS).flat(), lojas=Object.values(LOJAS).flat();
+const ultimo=(l,c)=>dados.filter(d=>d.loja==l&&d.cat==c).sort((a,b)=>b.data-a.data||b.id-a.id)[0];
+const status=(l,c)=>(ultimo(l,c)||{st:'ne'}).st;
+const selo=s=>`<span class="s ${s}">● ${ST[s]}</span>`;
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const opts=a=>a.map(x=>`<option>${x}</option>`).join('');
+const abertos=new Set();
+function render(msg=''){
+ document.getElementById('aviso').textContent=msg;
+ document.getElementById('nav').innerHTML=['Painel','Enviar evidência','Aprovações'].map(a=>`<button aria-pressed="${a==aba}" onclick="aba='${a}';render()">${a}</button>`).join('')+'<button onclick="dados=inicial();salvar();render(\'Demonstração reiniciada.\')">Reiniciar demonstração</button>';
+ const el=document.getElementById('tela');
+ const atuais=lojas.flatMap(l=>cats.map(c=>status(l,c))),n=s=>atuais.filter(x=>x==s).length,total=atuais.length;
+ if(aba=='Painel'){
+  const no=(k,t,h)=>`<details data-k="${k}" ${abertos.has(k)?'open':''}><summary>${t}</summary>${h}</details>`;
+  el.innerHTML=`<div class="kpis"><div><b>${Math.round((total-n('ne'))/total*100)}%</b>Cobertura de envio</div><div><b>${Math.round(n('ap')/total*100)}%</b>Execução aprovada</div><div><b>${n('ag')}</b>Aguardando análise</div><div><b>${n('co')}</b>Em correção</div></div>`+
+  Object.entries(LOJAS).map(([f,ls])=>no(f,f,ls.map(l=>no(l,`${l} (${cats.filter(c=>status(l,c)=='ap').length}/${cats.length} aprovadas)`,Object.entries(DEPTOS).map(([d,cs])=>no(l+d,d,cs.map(c=>`<div class="item"><span>${c}</span>${selo(status(l,c))}</div>`).join(''))).join(''))).join(''))).join('');
+  el.querySelectorAll('details').forEach(d=>d.ontoggle=()=>d.open?abertos.add(d.dataset.k):abertos.delete(d.dataset.k));
+ }else if(aba=='Enviar evidência'){
+  el.innerHTML=`<div class="card"><div class="linha"><label>Loja<select id="l">${opts(lojas)}</select></label><label>Categoria<select id="c">${opts(cats)}</select></label></div><p>A foto é simulada. Nenhum arquivo sai do seu aparelho.</p><div class="foto" role="img" aria-label="Gôndola ilustrativa"></div><button class="p" onclick="enviar()">Enviar evidência</button></div>`;
+ }else{
+  const lista=dados.filter(d=>ultimo(d.loja,d.cat)===d).sort((a,b)=>(a.st!='ag')-(b.st!='ag'));
+  el.innerHTML=lista.map(d=>`<div class="card"><b>${d.loja}, ${d.cat}</b> ${selo(d.st)}<div class="foto" role="img" aria-label="Gôndola ilustrativa"></div><label>Comentário<textarea id="o${d.id}">${esc(d.obs)}</textarea></label><div class="linha"><button class="p" onclick="decidir(${d.id},'ap')">Aprovar</button><button onclick="decidir(${d.id},'co')">Solicitar correção</button></div></div>`).join('');
+ }
+}
+function enviar(){const loja=document.getElementById('l').value,cat=document.getElementById('c').value;dados.push({id:Math.max(0,...dados.map(d=>d.id))+1,loja,cat,st:'ag',obs:'',data:Date.now()});salvar();aba='Aprovações';render('Evidência enviada. Ela está aguardando análise.')}
+function decidir(id,st){const d=dados.find(x=>x.id==id),obs=document.getElementById('o'+id).value.trim();if(st=='co'&&!obs)return render('Escreva o motivo no comentário para solicitar correção.');d.st=st;d.obs=obs;salvar();render(`${d.loja}, ${d.cat}: ${ST[st].toLowerCase()}.`)}
+render();
+</script></body></html>
