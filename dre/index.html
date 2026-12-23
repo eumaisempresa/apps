@@ -1,0 +1,27 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DRE Gerencial · Demonstração EU⁺</title>
+<style>
+:root{--f:#f1f3f4;--p:#fff;--t:#17242b;--s:#566671;--l:#d5dde1;--m:#175c7a}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:16px}p,small{color:var(--s)}
+.c{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:14px;margin:12px 0}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}label{display:grid;gap:4px}select,input{font:inherit;color:inherit;background:var(--p);border:1px solid var(--l);border-radius:8px;padding:7px}.g b{display:block;font-size:1.35rem}
+.r{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}td,th{padding:6px;border-bottom:1px solid var(--l);text-align:right}td:first-child,th:first-child{text-align:left}tr.t{font-weight:700;background:var(--f)}
+</style></head><body><main>
+<p><b>Protótipo EU⁺.</b> Um exemplo do que pode ser desenvolvido sob medida.</p><h1>DRE Gerencial da Unidade</h1>
+<p>Veja o resultado por loja, compare anos e simule o efeito de uma decisão. Ramo de ferragens, dados fictícios.</p>
+<div class="c g"><label>Mês<select id="mes"><option value="">Acumulado (jan a jun)</option></select></label><label>Loja<select id="loja"><option value="">Todas</option><option value="0">Loja Norte</option><option value="1">Loja Sul</option></select></label><label>Simular margem (pontos)<input id="sim" type="range" min="-3" max="3" step="0.5" value="0"><span id="simv"></span></label></div>
+<div class="c g" id="kpis"></div><div class="c r"><table><thead><tr><th>Conta</th><th>2025</th><th>2026</th><th>Variação</th><th>% receita 2026</th></tr></thead><tbody id="dre"></tbody></table></div>
+<p id="leitura"></p></main><script>
+const $=i=>document.getElementById(i),R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}),P=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho'],BASE=[320000,210000],SZ=[.94,.9,1,.98,1.05,1.02];
+function calc(ano){const m=$('mes').value,l=$('loja').value;let v=0,n=0;BASE.forEach((b,i)=>SZ.forEach((s,j)=>{if((l===''||+l==i)&&(m===''||+m==j)){v+=b*s*(ano?[1.11,1.05][i]:1);n++}}));
+const mp=v*((ano?18.2:18.8)+(ano?+$('sim').value:0))/100,bo=v*.021,mc=mp+bo,fr=v*.006,rv=v*.019,fx=n*(ano?13800:12500),en=v*.006,ca=v*.011,lg=v*(ano?.027:.024),ge=n*(ano?5200:4900);
+return{v,mc,linhas:[['Receita bruta de vendas',v,1],['Ganho sobre mercadorias',mp],['Bonificações de fornecedores',bo],['Margem total',mc,1],['Fretes cobrados de clientes',fr],['Remuneração variável',-rv],['Folha fixa e encargos',-fx-en],['Meios de pagamento',-ca],['Entregas e frota',-lg],['Despesas de estrutura',-ge],['Resultado da unidade',mc+fr-rv-fx-en-ca-lg-ge,1]]}}
+function render(){const a=calc(0),b=calc(1),ra=a.linhas.at(-1)[1],rb=b.linhas.at(-1)[1],s=+$('sim').value;
+$('simv').textContent=(s>0?'+':'')+s.toLocaleString('pt-BR')+' p.p. sobre 2026';
+const delta=(x,y)=>x?P((y-x)/Math.abs(x)*100):'';
+$('kpis').innerHTML=[['Receita 2026',R(b.v)],['Margem total',P(b.mc/b.v*100)],['Resultado da unidade',R(rb)],['Contra 2025',delta(ra,rb)]].map(k=>`<div>${k[0]}<b>${k[1]}</b></div>`).join('');
+$('dre').innerHTML=b.linhas.map((x,i)=>`<tr class="${x[2]?'t':''}"><td>${x[0]}</td><td>${R(a.linhas[i][1])}</td><td>${R(x[1])}</td><td>${delta(a.linhas[i][1],x[1])}</td><td>${P(x[1]/b.v*100)}</td></tr>`).join('');
+$('leitura').textContent=`Cada 1 ponto de margem vale ${R(b.v/100)} no resultado deste recorte.`}
+$('mes').innerHTML+=MES.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+['mes','loja','sim'].forEach(i=>$(i).oninput=render);render();
+</script></body></html>
