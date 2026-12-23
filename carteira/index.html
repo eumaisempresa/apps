@@ -1,0 +1,33 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestão de Carteira · Demonstração EU⁺</title>
+<style>
+:root{--f:#f3f2ef;--p:#fff;--t:#222624;--s:#5c6460;--l:#dad8d0;--m:#a14a14}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:16px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:16px}p,small{color:var(--s)}
+button,select,input{font:inherit;color:inherit;border:1px solid var(--l);border-radius:8px;padding:7px 11px;background:var(--p);max-width:100%}button{cursor:pointer}button[aria-pressed=true],.b{background:var(--m);border-color:var(--m);color:#fff}
+.c{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:14px;margin:12px 0}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.g b{display:block;font-size:1.3rem}
+.l{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid var(--l);padding:7px 0}.Ativo{color:#1b7a4b}.Risco{color:#9a6500}.Urgente{color:#7a2d9c}.Inativo{color:#b23a3a}
+</style></head><body><main>
+<p><b>Protótipo EU⁺.</b> Um exemplo do que pode ser desenvolvido sob medida.</p><h1>Gestão de Carteira: Ferragens</h1>
+<p>Veja quem está parando de comprar, o que oferecer e monte a cotação. Clientes, produtos e valores são fictícios.</p>
+<div class="l"><label>Ver como <select id="perfil"><option value="">Gestor</option><option>Vendedor A</option><option>Vendedor B</option></select></label><small>Simulação de perfil. Em um sistema real, o acesso é controlado no servidor.</small></div>
+<div class="c g" id="kpis"></div><div class="c"><div class="l"><h2>Carteira</h2><select id="filtro" aria-label="Situação"><option value="">Todas as situações</option><option>Ativo</option><option>Risco</option><option>Urgente</option><option>Inativo</option></select></div><small>Ativo: até 15 dias sem comprar. Risco: 16 a 30. Urgente: 31 a 45. Inativo: acima de 45.</small><div id="lista"></div></div>
+<div id="ficha"></div></main><script>
+const PR={parafuso:['Parafuso sextavado (cento)',38],bucha:['Bucha nº 8 (cento)',14],broca:['Broca de aço rápido 8 mm',9.5],disco:['Disco de corte 4½"',4.2],eletrodo:['Eletrodo 2,5 mm (kg)',29],cadeado:['Cadeado 40 mm',24],dobradica:['Dobradiça 3" (par)',7.8],corredica:['Corrediça 40 cm (par)',18],fita:['Fita veda rosca',3.5],luva:['Luva de proteção (par)',8.9]};
+// nome, ramo, vendedor, dias sem comprar, compra habitual [produto, quantidade]
+const CL=[['Construtora Modelo','Construção','Vendedor A',8,[['parafuso',10],['bucha',8],['disco',40]]],['Obras Exemplo','Construção','Vendedor B',23,[['parafuso',6],['broca',20],['luva',30]]],['Serralheria Teste','Serralheria','Vendedor A',38,[['disco',100],['eletrodo',25]]],['Metalúrgica Amostra','Serralheria','Vendedor B',12,[['disco',60],['eletrodo',15],['luva',24]]],['Marcenaria Demo','Marcenaria','Vendedor A',27,[['dobradica',50],['corredica',20]]],['Móveis Fictícios','Marcenaria','Vendedor B',61,[['dobradica',30],['corredica',12],['broca',10]]],['Condomínio Ilustrativo','Manutenção','Vendedor A',52,[['cadeado',6],['fita',20]]],['Manutenção Padrão','Manutenção','Vendedor B',5,[['cadeado',4],['fita',30],['luva',12]]]];
+const $=i=>document.getElementById(i),R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const st=d=>d<=15?'Ativo':d<=30?'Risco':d<=45?'Urgente':'Inativo',valor=it=>it.reduce((s,x)=>s+PR[x[0]][1]*x[1],0);
+let sel=null,cot={};
+function render(){const meus=CL.map((c,i)=>i).filter(i=>!$('perfil').value||CL[i][2]==$('perfil').value);
+$('kpis').innerHTML=['Ativo','Risco','Urgente','Inativo'].map(s=>{const g=meus.filter(i=>st(CL[i][3])==s);return`<div class="${s}">${s}: ${g.length}<b>${R(g.reduce((t,i)=>t+valor(CL[i][4]),0))}</b><small>pedido habitual</small></div>`}).join('');
+const v=meus.filter(i=>!$('filtro').value||st(CL[i][3])==$('filtro').value).sort((a,b)=>valor(CL[b][4])*(CL[b][3]>15)-valor(CL[a][4])*(CL[a][3]>15));
+$('lista').innerHTML=v.map(i=>{const c=CL[i];return`<div class="l"><span><b>${c[0]}</b>, ${c[1]} (${c[2]})<br><span class="${st(c[3])}">${st(c[3])}, ${c[3]} dias</span></span><button onclick="abrir(${i})">Ver sugestão</button></div>`}).join('')||'<p>Nenhum cliente nessa situação.</p>';
+if(sel!==null&&!meus.includes(sel)){sel=null;$('ficha').innerHTML=''}}
+function abrir(i){sel=i;cot={};CL[i][4].forEach(x=>cot[x[0]]=x[1]);ficha();$('ficha').scrollIntoView()}
+function ficha(){const c=CL[sel],tem=c[4].map(x=>x[0]);const sim=[...new Set(CL.filter(o=>o!==c&&o[1]==c[1]).flatMap(o=>o[4].map(x=>x[0])))].filter(p=>!tem.includes(p));
+$('ficha').innerHTML=`<div class="c"><h2>Sugestão para ${c[0]}</h2><p>Começa pelo histórico do cliente. Ajuste as quantidades.</p>${Object.keys(cot).map(p=>`<div class="l"><span>${PR[p][0]} (${R(PR[p][1])})</span><input type="number" min="0" value="${cot[p]}" aria-label="Quantidade de ${PR[p][0].replace(/"/g,'')}" onchange="cot['${p}']=Math.max(0,+this.value);ficha()" style="width:90px"></div>`).join('')}
+<h3>Clientes similares também compram</h3>${sim.filter(p=>!(p in cot)).map(p=>`<button onclick="cot['${p}']=1;ficha()">Incluir ${PR[p][0]}</button> `).join('')||'<p>Nada novo a sugerir.</p>'}
+<h3>Total: ${R(Object.entries(cot).reduce((s,x)=>s+PR[x[0]][1]*x[1],0))}</h3><button class="b" onclick="copiar()">Copiar mensagem da cotação</button><p id="aviso" role="status"></p></div>`}
+async function copiar(){const t=`Olá, ${CL[sel][0]}! Segue a cotação:\n`+Object.entries(cot).filter(x=>x[1]).map(x=>`${x[1]} x ${PR[x[0]][0]}: ${R(x[1]*PR[x[0]][1])}`).join('\n');try{await navigator.clipboard.writeText(t);$('aviso').textContent='Mensagem copiada.'}catch(e){$('aviso').textContent=t}}
+$('perfil').onchange=$('filtro').onchange=render;render();
+</script></body></html>
