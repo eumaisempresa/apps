@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SalesPulse BI | Análise de Vendas e Comissionamento</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- SheetJS (XLSX) via CDN -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@0.383.0"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0a1628',
+              800: '#0f2342',
+              700: '#16325c',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Barra de Notificação Flutuante (Substitui alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Modal de Importação de Dados -->
+  <div id="import-modal" class="fixed inset-0 z-40 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full border border-slate-200 overflow-hidden my-8">
+      <!-- Header do Modal -->
+      <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="p-2 bg-emerald-500/20 rounded-xl text-emerald-400">
+            <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold">Importar Relatório Comercial</h2>
+            <p class="text-xs text-slate-300">Suporta Excel (.xlsx, .xls), CSV, TSV, TXT ou colagem direta do ERP</p>
+          </div>
+        </div>
+        <button id="close-import-modal" class="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Corpo do Modal -->
+      <div class="p-6 space-y-6">
+        <!-- Zona de Drag & Drop -->
+        <div id="drop-zone" class="border-2 border-dashed border-slate-300 hover:border-emerald-500 bg-slate-50 hover:bg-emerald-50/40 rounded-2xl p-8 text-center transition cursor-pointer group">
+          <input type="file" id="file-input" accept=".csv,.txt,.tsv,.xlsx,.xls" class="hidden" />
+          <div class="w-14 h-14 mx-auto bg-white shadow-sm border border-slate-200 rounded-2xl flex items-center justify-center text-navy-800 group-hover:text-emerald-600 group-hover:scale-105 transition mb-3">
+            <i data-lucide="upload-cloud" class="w-7 h-7"></i>
+          </div>
+          <p class="text-sm font-semibold text-slate-800">Arraste e solte o arquivo do relatório aqui ou <span class="text-emerald-600 underline">clique para selecionar</span></p>
+          <p class="text-xs text-slate-500 mt-1">Formatos aceitos: .XLSX, .XLS, .CSV, .TSV, .TXT (Layout ERP completo com 90+ colunas)</p>
+        </div>
+
+        <!-- Divisória -->
+        <div class="relative flex py-1 items-center">
+          <div class="flex-grow border-t border-slate-200"></div>
+          <span class="flex-shrink mx-4 text-xs font-semibold uppercase tracking-wider text-slate-400">Ou cole os dados copiados do Excel / ERP</span>
+          <div class="flex-grow border-t border-slate-200"></div>
+        </div>
+
+        <!-- Área de Colagem -->
+        <div>
+          <textarea id="paste-area" rows="5" placeholder="Cole aqui as linhas copiadas (incluindo o cabeçalho: %Acm. Venda	Código Data	Data	Nro Empr.	Empresa...)..." class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono text-slate-700 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"></textarea>
+        </div>
+
+        <!-- Ações do Modal -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <button id="btn-load-sample-modal" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            <i data-lucide="database" class="w-4 h-4 text-navy-800"></i>
+            Restaurar Dados de Exemplo (ERP)
+          </button>
+
+          <div class="flex items-center gap-3">
+            <button id="btn-cancel-import" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+              Cancelar
+            </button>
+            <button id="btn-process-paste" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              Processar Texto Colado
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Principal (Navbar) -->
+  <header class="bg-navy-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Marca -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-navy-900 font-extrabold shadow-inner">
+          <i data-lucide="bar-chart-3" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">SalesPulse <span class="text-emerald-400">Comissões</span></h1>
+            <span id="dataset-badge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              Base Exemplo Ativa
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Inteligência Comercial, Margem & Auditoria de Comissionamento</p>
+        </div>
+      </div>
+
+      <!-- Botões de Ação Globais -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btn-load-sample-top" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-navy-800 hover:bg-navy-700 text-slate-200 border border-slate-700 transition" title="Carregar dados de demonstração baseados no layout do relatório">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-400"></i>
+          Dados de Exemplo
+        </button>
+
+        <button id="btn-open-import" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition cursor-pointer">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+          <span>Importar Relatório</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Painel de Filtros Dinâmicos -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <i data-lucide="filter" class="w-4 h-4 text-navy-800"></i>
+          <h2 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Filtros Analíticos</h2>
+          <span id="records-counter" class="ml-2 text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+            0 registros filtrados
+          </span>
+        </div>
+        <button id="btn-reset-filters" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-emerald-600 transition">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          Limpar Filtros
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+        <!-- Data Inicial -->
+        <div>
+          <label for="filter-date-start" class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Data Inicial</label>
+          <input type="date" id="filter-date-start" class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2 text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" />
+        </div>
+
+        <!-- Data Final -->
+        <div>
+          <label for="filter-date-end" class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Data Final</label>
+          <input type="date" id="filter-date-end" class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2 text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" />
+        </div>
+
+        <!-- Empresa -->
+        <div>
+          <label for="filter-empresa" class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Empresa</label>
+          <select id="filter-empresa" class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2 text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+            <option value="">Todas as Empresas</option>
+          </select>
+        </div>
+
+        <!-- Representante -->
+        <div>
+          <label for="filter-representante" class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Representante (Vendedor)</label>
+          <select id="filter-representante" class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2 text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+            <option value="">Todos os Representantes</option>
+          </select>
+        </div>
+
+        <!-- Família de Produto -->
+        <div>
+          <label for="filter-familia" class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Família de Produto</label>
+          <select id="filter-familia" class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2 text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+            <option value="">Todas as Famílias</option>
+          </select>
+        </div>
+
+        <!-- Cliente -->
+        <div>
+          <label for="filter-cliente" class="block text-[11px] font-semibold text-slate-500 uppercase mb-1">Cliente</label>
+          <select id="filter-cliente" class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3 py-2 text-xs font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+            <option value="">Todos os Clientes</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPIs Executivos (4 Cards Principais) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <!-- KPI 1: Faturamento Líquido & Bruto -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 relative overflow-hidden">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Faturamento Líquido</p>
+            <h3 id="kpi-faturamento-liquido" class="text-2xl font-extrabold text-navy-900 mt-1">R$ 0,00</h3>
+          </div>
+          <div class="p-2.5 rounded-xl bg-navy-900/5 text-navy-800">
+            <i data-lucide="dollar-sign" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+          <span class="text-slate-500">Faturamento Bruto:</span>
+          <span id="kpi-faturamento-bruto" class="font-bold text-slate-700">R$ 0,00</span>
+        </div>
+      </div>
+
+      <!-- KPI 2: Comissão Total & % Médio -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 relative overflow-hidden">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Comissão Total (Vda + Tele)</p>
+            <h3 id="kpi-comissao-total" class="text-2xl font-extrabold text-emerald-600 mt-1">R$ 0,00</h3>
+          </div>
+          <div class="p-2.5 rounded-xl bg-emerald-50 text-emerald-600">
+            <i data-lucide="award" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+          <span class="text-slate-500">% Médio s/ Venda Líq.:</span>
+          <span id="kpi-comissao-pct" class="font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700">0,00%</span>
+        </div>
+      </div>
+
+      <!-- KPI 3: Lucratividade Total & Margem Média -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 relative overflow-hidden">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Lucratividade Total</p>
+            <h3 id="kpi-lucratividade-total" class="text-2xl font-extrabold text-navy-900 mt-1">R$ 0,00</h3>
+          </div>
+          <div class="p-2.5 rounded-xl bg-blue-50 text-blue-600">
+            <i data-lucide="trending-up" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+          <span class="text-slate-500">Margem Média Real:</span>
+          <span id="kpi-margem-media" class="font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700">0,00%</span>
+        </div>
+      </div>
+
+      <!-- KPI 4: Descontos/Promoções & Ticket Médio / Positivação -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 relative overflow-hidden">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Descontos + Promoções</p>
+            <h3 id="kpi-descontos-total" class="text-2xl font-extrabold text-amber-600 mt-1">R$ 0,00</h3>
+          </div>
+          <div class="p-2.5 rounded-xl bg-amber-50 text-amber-600">
+            <i data-lucide="percent" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+          <span class="text-slate-500">Positivação / Ticket Médio:</span>
+          <span id="kpi-positivacao-ticket" class="font-bold text-slate-700">0 clis • R$ 0,00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navegação por Abas -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-1">
+      <nav class="flex space-x-2" aria-label="Abas de Análise">
+        <button data-tab="tab-vendedores" class="tab-btn active-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-t-xl text-sm font-bold bg-navy-900 text-white shadow-sm transition">
+          <i data-lucide="users" class="w-4 h-4 text-emerald-400"></i>
+          Vendedores & Auditoria de Comissões
+        </button>
+        <button data-tab="tab-graficos" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-t-xl text-sm font-semibold bg-white text-slate-600 hover:text-navy-900 border border-b-0 border-slate-200 transition">
+          <i data-lucide="pie-chart" class="w-4 h-4"></i>
+          Gráficos & Performance
+        </button>
+        <button data-tab="tab-explorador" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-t-xl text-sm font-semibold bg-white text-slate-600 hover:text-navy-900 border border-b-0 border-slate-200 transition">
+          <i data-lucide="table" class="w-4 h-4"></i>
+          Explorador Detalhado (Itens)
+        </button>
+      </nav>
+
+      <!-- Botões de Exportação Rápida -->
+      <div class="flex items-center gap-2 pb-1">
+        <button id="btn-export-csv" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition shadow-sm">
+          <i data-lucide="file-text" class="w-3.5 h-3.5 text-slate-500"></i>
+          Exportar Resumo CSV
+        </button>
+        <button id="btn-export-xlsx" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-800 text-white hover:bg-navy-700 transition shadow-sm">
+          <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i>
+          Exportar Excel (.xlsx)
+        </button>
+      </div>
+    </div>
+
+    <!-- ABA 1: VENDEDORES & SIMULADOR/AUDITORIA DE COMISSIONAMENTO -->
+    <section id="tab-vendedores" class="tab-content space-y-6">
+      <!-- Painel de Simulação / Auditoria de Regras de Comissão -->
+      <div class="bg-gradient-to-r from-navy-900 to-navy-800 rounded-2xl p-5 text-white shadow-md border border-slate-700">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/10">
+          <div class="flex items-start gap-3">
+            <div class="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-400 mt-0.5">
+              <i data-lucide="calculator" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white">Simulador & Auditoria de Comissionamento</h3>
+              <p class="text-xs text-slate-300">Defina parâmetros de comissão base e gatilho de bônus por margem para auditar automaticamente os valores pagos no relatório.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 bg-white/5 px-4 py-2 rounded-xl border border-white/10">
+            <div class="text-right">
+              <span class="block text-[10px] uppercase tracking-wider text-slate-400">Diferença Total (Auditada - Relatório)</span>
+              <span id="audit-total-diff" class="text-sm font-extrabold text-emerald-400">R$ 0,00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
+          <div>
+            <label for="sim-base-pct" class="block text-xs font-medium text-slate-300 mb-1">Comissão Base (% s/ Venda Líq.)</label>
+            <div class="relative">
+              <input type="number" id="sim-base-pct" value="1.50" step="0.10" min="0" max="100" class="w-full rounded-xl bg-navy-900/80 border border-slate-600 px-3 py-2 text-sm font-bold text-white focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 outline-none" />
+              <span class="absolute right-3 top-2 text-sm text-slate-400">%</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="sim-margin-target" class="block text-xs font-medium text-slate-300 mb-1">Gatilho Margem Mínima (%)</label>
+            <div class="relative">
+              <input type="number" id="sim-margin-target" value="12.00" step="0.50" min="0" max="100" class="w-full rounded-xl bg-navy-900/80 border border-slate-600 px-3 py-2 text-sm font-bold text-white focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 outline-none" />
+              <span class="absolute right-3 top-2 text-sm text-slate-400">%</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="sim-bonus-pct" class="block text-xs font-medium text-slate-300 mb-1">Bônus Acima da Margem (%)</label>
+            <div class="relative">
+              <input type="number" id="sim-bonus-pct" value="0.50" step="0.10" min="0" max="100" class="w-full rounded-xl bg-navy-900/80 border border-slate-600 px-3 py-2 text-sm font-bold text-emerald-400 focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 outline-none" />
+              <span class="absolute right-3 top-2 text-sm text-slate-400">%</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="sim-tolerance" class="block text-xs font-medium text-slate-300 mb-1">Tolerância Divergência (R$)</label>
+            <div class="relative">
+              <input type="number" id="sim-tolerance" value="5.00" step="1.00" min="0" class="w-full rounded-xl bg-navy-900/80 border border-slate-600 px-3 py-2 text-sm font-bold text-white focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 outline-none" />
+              <span class="absolute right-3 top-2 text-xs text-slate-400">R$</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabela Consolidada por Representante -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-navy-900">Consolidado por Representante & Auditoria</h3>
+            <p class="text-xs text-slate-500">Clique nos cabeçalhos para ordenar. Divergências acima da tolerância são destacadas automaticamente.</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs">
+            <span class="inline-flex items-center gap-1.5 text-slate-600">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Bônus Atingido
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-slate-600">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Divergência Comissão
+            </span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100/80 text-slate-600 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3.5 px-4 cursor-pointer hover:text-navy-900" data-sort="representante">Representante ↕</th>
+                <th class="py-3.5 px-3 text-right cursor-pointer hover:text-navy-900" data-sort="valorBruto">Fat. Bruto ↕</th>
+                <th class="py-3.5 px-3 text-right cursor-pointer hover:text-navy-900" data-sort="descontos">Descontos ↕</th>
+                <th class="py-3.5 px-3 text-right cursor-pointer hover:text-navy-900" data-sort="valorLiquido">Fat. Líquido ↕</th>
+                <th class="py-3.5 px-3 text-right cursor-pointer hover:text-navy-900" data-sort="particVenda">% Part. ↕</th>
+                <th class="py-3.5 px-3 text-right cursor-pointer hover:text-navy-900" data-sort="lucratividade">Lucratividade ↕</th>
+                <th class="py-3.5 px-3 text-right cursor-pointer hover:text-navy-900" data-sort="margemPct">Margem % ↕</th>
+                <th class="py-3.5 px-3 text-right cursor-pointer hover:text-navy-900" data-sort="comissaoDireta">Comis. Vda ↕</th>
+                <th class="py-3.5 px-3 text-right cursor-pointer hover:text-navy-900" data-sort="comissaoTele">Comis. Tele ↕</th>
+                <th class="py-3.5 px-3 text-right cursor-pointer hover:text-navy-900 bg-emerald-50/60 text-emerald-900" data-sort="comissaoTotal">Comis. Relat. ↕</th>
+                <th class="py-3.5 px-3 text-right cursor-pointer hover:text-navy-900" data-sort="comissaoPct">% Comis. ↕</th>
+                <th class="py-3.5 px-3 text-right cursor-pointer hover:text-navy-900 bg-blue-50/60 text-blue-900" data-sort="comissaoSimulada">Comis. Audit. ↕</th>
+                <th class="py-3.5 px-3 text-right cursor-pointer hover:text-navy-900" data-sort="diferencaComissao">Diferença ↕</th>
+                <th class="py-3.5 px-3 text-center cursor-pointer hover:text-navy-900" data-sort="clientesUnicos">Clis ↕</th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-navy-900" data-sort="ticketMedio">Ticket Méd. ↕</th>
+              </tr>
+            </thead>
+            <tbody id="vendedores-tbody" class="divide-y divide-slate-100 text-xs font-medium text-slate-700">
+              <!-- Preenchido via JS -->
+            </tbody>
+            <tfoot id="vendedores-tfoot" class="bg-slate-900 text-white text-xs font-bold">
+              <!-- Totais Gerais via JS -->
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: GRÁFICOS INTERATIVOS -->
+    <section id="tab-graficos" class="tab-content hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Gráfico 1: Ranking Vendas Líquidas vs Comissão por Vendedor -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+          <div class="mb-4">
+            <h3 class="text-base font-bold text-navy-900">Faturamento Líquido vs. Comissão Total por Vendedor</h3>
+            <p class="text-xs text-slate-500">Comparativo de geração de receita líquida e custo de comissionamento</p>
+          </div>
+          <div class="relative h-80 w-full">
+            <canvas id="chart-vendedores"></canvas>
+          </div>
+        </div>
+
+        <!-- Gráfico 2: Evolução Diária de Vendas e Comissões -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+          <div class="mb-4">
+            <h3 class="text-base font-bold text-navy-900">Evolução Diária: Vendas Líquidas e Comissões</h3>
+            <p class="text-xs text-slate-500">Acompanhamento temporal do faturamento e comissionamento apurado</p>
+          </div>
+          <div class="relative h-80 w-full">
+            <canvas id="chart-evolucao"></canvas>
+          </div>
+        </div>
+
+        <!-- Gráfico 3: Top Famílias / Produtos por Lucratividade -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 lg:col-span-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-navy-900">Top 10 Produtos & Famílias por Lucratividade Total</h3>
+              <p class="text-xs text-slate-500">Itens que mais contribuem para o resultado líquido e margem da operação</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="toggle-chart-group-prod" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white transition">Por Produto</button>
+              <button id="toggle-chart-group-fam" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Por Família</button>
+            </div>
+          </div>
+          <div class="relative h-80 w-full">
+            <canvas id="chart-produtos"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: EXPLORADOR DETALHADO DE REGISTROS -->
+    <section id="tab-explorador" class="tab-content hidden space-y-4">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base font-bold text-navy-900">Explorador Analítico de Lançamentos</h3>
+            <p class="text-xs text-slate-500">Pesquise por cliente, produto, código, nota ou representante nos registros filtrados</p>
+          </div>
+
+          <div class="relative w-full sm:w-80">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5"></i>
+            <input type="text" id="explorer-search" placeholder="Buscar produto, cliente, vendedor..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 text-[11px] font-bold uppercase tracking-wider border-b border-slate-200">
+                <th class="py-3 px-3">Data</th>
+                <th class="py-3 px-3">Empresa</th>
+                <th class="py-3 px-3">Representante</th>
+                <th class="py-3 px-3">Cliente</th>
+                <th class="py-3 px-3">Família</th>
+                <th class="py-3 px-3">Produto</th>
+                <th class="py-3 px-3 text-right">Qtd</th>
+                <th class="py-3 px-3 text-right">Vlr Bruto</th>
+                <th class="py-3 px-3 text-right">Desconto</th>
+                <th class="py-3 px-3 text-right">Vlr Líquido</th>
+                <th class="py-3 px-3 text-right">Lucro Tot.</th>
+                <th class="py-3 px-3 text-right">Margem %</th>
+                <th class="py-3 px-3 text-right">Comissão</th>
+                <th class="py-3 px-3 text-right">Comis. Tele</th>
+              </tr>
+            </thead>
+            <tbody id="explorer-tbody" class="divide-y divide-slate-100 text-xs text-slate-700">
+              <!-- Preenchido via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Paginação -->
+        <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+          <div id="pagination-info">Mostrando 0 de 0 registros</div>
+          <div class="flex items-center gap-2">
+            <button id="btn-prev-page" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 font-semibold hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition">
+              Anterior
+            </button>
+            <span id="page-indicator" class="font-bold text-navy-900 px-2">Página 1 de 1</span>
+            <button id="btn-next-page" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 font-semibold hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition">
+              Próxima
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * ============================================================================
+     * SALESPULSE BI - SISTEMA DE ANÁLISE DE VENDAS E COMISSIONAMENTO
+     * Arquitetura em arquivo único com parsing inteligente de layout ERP brasileiro
+     * ============================================================================
+     */
+
+    // Lista oficial das colunas exatas do relatório ERP
+    const EXPECTED_HEADERS = [
+      "%Acm. Venda", "Código Data", "Data", "Nro Empr.", "Empresa", "Nro Repres.", "Representante",
+      "Cod. Cliente", "Cliente", "Código Família", "Família", "Código Produto", "Produto",
+      "Embalagem Unitária", "Quantidade", "Cont. Docs", "Média Qtd por Docto", "Média Valor por Docto",
+      "Cont. Clis", "Média Qtd por Cliente", "Média Valor por Cliente", "Cont. Reps", "Cont. Prods",
+      "Unitário Médio", "Valor Bruto", "Valor Desconto", "% Desc", "Valor Liquido",
+      "Valor Total Sem Impostos", "%Partic. Total", "Valor em Promoções", "% Promoc. / Total",
+      "% Partic. Promoc.", "Lucratividade Unit.", "Lucratividade Total", "Lucrat. %Partic.",
+      "Lucrat.% Margem", "% Mark Up", "% Mark Down", "Lucratividade Verba PDV",
+      "Lucrat.% Margem Verba PDV", "Custo Bruto", "Custo Liquido", "Custo Fiscal", "Despesa",
+      "Comissão", "Impostos", "Contribuição Total", "Contrib. %Partic.", "Contrib. Margem%",
+      "Peso Bruto", "Peso Brt %Partic.", "Peso Líquido", "Volume M ³", "Valor médio por M ³",
+      "Valor ICMS", "Valor IPI", "Valor IPI no Preço", "Valor PIS", "Valor COFINS",
+      "Valor Verba Bonif. Vda", "Verba Bonif. Sell In", "Valor Verba PDV", "Vlr Descto Fora de NF",
+      "Comissão Televenda", "Custo ICMS", "Custo PIS", "Custo Cofins", "Valor FCP ICMS",
+      "Valor ICMS Efetivo", "Valor IBS Municipal", "Vlr Regular IBS Municipal",
+      "Vlr Diferido IBS Municipal", "Vlr Crédito Presumido IBS Municipal", "Valor IBS Estadual",
+      "Vlr Regular IBS Estadual", "Vlr Monofásico Retido IBS Estadual", "Vlr Diferido IBS Estadual",
+      "Valor CBS", "Vlr Regular CBS", "Vlr Monofásico Retido CBS", "Vlr Diferido CBS", "Valor IS",
+      "Vlr Frete Terceiro", "Custo Comercial", "Custo Bruto Sem Impostos", "Despesa Fixa",
+      "Desconto Fixo", "Compror Qtd", "Descto Promoc PDV", "Frete % Partic.", "Prazo Médio"
+    ];
+
+    // Estado Global da Aplicação
+    const state = {
+      rawRecords: [],
+      filteredRecords: [],
+      aggregatedReps: [],
+      sortConfig: { key: 'valorLiquido', direction: 'desc' },
+      explorerPage: 1,
+      explorerPageSize: 15,
+      explorerSearch: '',
+      productChartGroup: 'produto', // 'produto' ou 'familia'
+      charts: {
+        vendedores: null,
+        evolucao: null,
+        produtos: null
+      }
+    };
+
+    /**
+     * ============================================================================
+     * DADOS DE EXEMPLO (Inclui a linha real do usuário + registros realistas)
+     * ============================================================================
+     */
+    function generateSampleTSV() {
+      const headerLine = EXPECTED_HEADERS.join('\t');
+
+      // Linha de exemplo (fictícia)
+      const exampleRow = [
+        "0", "20251226", "26/12/2025", "23", "1 - LOJA NORTE", "101", "VENDEDOR A",
+        "8977", "CONSTRUTORA MODELO", "32949", "PARAFUSO SEXTAVADO CENTO",
+        "39156", "PARAFUSO SEXTAVADO CENTO", "UNIDADE", "5,48", "2,74", "2,74", "16,30", "1,37", "5,48", "32,61",
+        "1,37", "1,37", "8,15", "32,61", "0", "0", "32,61", "32,61", "0", "16,30", "68,50", "0", "0,97",
+        "3,89", "0", "16,34", "19,02", "16,69", "3,89", "16,34", "28,63", "28,63", "28,63", "0",
+        "0,08", "0", "3,89", "0", "16,34", "10,99", "0", "10,96", "0,01", "3260,60", "0", "0", "0",
+        "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0",
+        "0", "0", "0", "0", "0", "0", "0", "0", "0", "28,63", "28,63", "0", "0", "0", "0", "0"
+      ].join('\t');
+
+      // Registros complementares realistas no mesmo padrão ERP para enriquecer a visualização imediata
+      const mockDataRows = [
+        {
+          codData: "20251226", data: "26/12/2025", nroEmp: "23", emp: "1 - LOJA NORTE",
+          nroRep: "101", rep: "VENDEDOR A", codCli: "8977", cli: "CONSTRUTORA MODELO",
+          codFam: "32950", fam: "FERRAMENTAS DE CORTE", codProd: "40112", prod: "DISCO DE CORTE 4 POL",
+          qtd: "120", unit: "16,50", bruto: "1.980,00", desc: "80,00", liq: "1.900,00", promo: "150,00",
+          lucroTot: "285,00", margem: "15,00", comissao: "38,00", comisTele: "0,00"
+        },
+        {
+          codData: "20251227", data: "27/12/2025", nroEmp: "23", emp: "1 - LOJA NORTE",
+          nroRep: "101", rep: "VENDEDOR A", codCli: "9102", cli: "SERRALHERIA TESTE",
+          codFam: "32949", fam: "PARAFUSO SEXTAVADO CENTO", codProd: "39156", prod: "PARAFUSO SEXTAVADO CENTO",
+          qtd: "450", unit: "5,85", bruto: "2.632,50", desc: "132,50", liq: "2.500,00", promo: "0,00",
+          lucroTot: "312,50", margem: "12,50", comissao: "50,00", comisTele: "12,50"
+        },
+        {
+          codData: "20251226", data: "26/12/2025", nroEmp: "23", emp: "1 - LOJA NORTE",
+          nroRep: "102", rep: "VENDEDOR B", codCli: "4421", cli: "METALURGICA AMOSTRA",
+          codFam: "33100", fam: "SOLDAGEM", codProd: "51020", prod: "ELETRODO 2,5MM KG",
+          qtd: "800", unit: "6,40", bruto: "5.120,00", desc: "220,00", liq: "4.900,00", promo: "300,00",
+          lucroTot: "441,00", margem: "9,00", comissao: "49,00", comisTele: "24,50"
+        },
+        {
+          codData: "20251228", data: "28/12/2025", nroEmp: "23", emp: "1 - LOJA NORTE",
+          nroRep: "102", rep: "VENDEDOR B", codCli: "4490", cli: "MARCENARIA DEMO",
+          codFam: "32950", fam: "FERRAMENTAS DE CORTE", codProd: "40115", prod: "BROCA ACO RAPIDO 8MM",
+          qtd: "300", unit: "17,20", bruto: "5.160,00", desc: "160,00", liq: "5.000,00", promo: "0,00",
+          lucroTot: "825,00", margem: "16,50", comissao: "110,00", comisTele: "0,00"
+        },
+        {
+          codData: "20251227", data: "27/12/2025", nroEmp: "15", emp: "2 - CD CENTRAL",
+          nroRep: "103", rep: "VENDEDOR C", codCli: "7710", cli: "CONDOMINIO ILUSTRATIVO",
+          codFam: "34010", fam: "SEGURANCA", codProd: "60211", prod: "CADEADO 40MM",
+          qtd: "360", unit: "14,00", bruto: "5.040,00", desc: "240,00", liq: "4.800,00", promo: "480,00",
+          lucroTot: "912,00", margem: "19,00", comissao: "96,00", comisTele: "19,20"
+        },
+        {
+          codData: "20251229", data: "29/12/2025", nroEmp: "15", emp: "2 - CD CENTRAL",
+          nroRep: "103", rep: "VENDEDOR C", codCli: "7822", cli: "OFICINA EXEMPLO",
+          codFam: "33100", fam: "SOLDAGEM", codProd: "51088", prod: "ARAME DE SOLDA 1KG",
+          qtd: "150", unit: "34,00", bruto: "5.100,00", desc: "100,00", liq: "5.000,00", promo: "0,00",
+          lucroTot: "1.050,00", margem: "21,00", comissao: "100,00", comisTele: "0,00"
+        },
+        {
+          codData: "20251228", data: "28/12/2025", nroEmp: "15", emp: "2 - CD CENTRAL",
+          nroRep: "104", rep: "VENDEDOR D", codCli: "5120", cli: "OBRAS EXEMPLO",
+          codFam: "35020", fam: "MARCENARIA", codProd: "70104", prod: "DOBRADICA 3 POL",
+          qtd: "600", unit: "4,80", bruto: "2.880,00", desc: "80,00", liq: "2.800,00", promo: "140,00",
+          lucroTot: "308,00", margem: "11,00", comissao: "28,00", comisTele: "14,00"
+        },
+        {
+          codData: "20251230", data: "30/12/2025", nroEmp: "23", emp: "1 - LOJA NORTE",
+          nroRep: "104", rep: "VENDEDOR D", codCli: "5311", cli: "MOVEIS FICTICIOS",
+          codFam: "35020", fam: "MARCENARIA", codProd: "70209", prod: "CORREDICA 40CM",
+          qtd: "220", unit: "26,50", bruto: "5.830,00", desc: "330,00", liq: "5.500,00", promo: "250,00",
+          lucroTot: "715,00", margem: "13,00", comissao: "82,50", comisTele: "0,00"
+        },
+        {
+          codData: "20251230", data: "30/12/2025", nroEmp: "23", emp: "1 - LOJA NORTE",
+          nroRep: "101", rep: "VENDEDOR A", codCli: "9250", cli: "MANUTENCAO PADRAO",
+          codFam: "34010", fam: "SEGURANCA", codProd: "60211", prod: "CADEADO 40MM",
+          qtd: "180", unit: "14,20", bruto: "2.556,00", desc: "56,00", liq: "2.500,00", promo: "0,00",
+          lucroTot: "450,00", margem: "18,00", comissao: "50,00", comisTele: "10,00"
+        }
+      ];
+
+      const formattedMocks = mockDataRows.map(m => {
+        const row = new Array(EXPECTED_HEADERS.length).fill("0");
+        row[1] = m.codData;
+        row[2] = m.data;
+        row[3] = m.nroEmp;
+        row[4] = m.emp;
+        row[5] = m.nroRep;
+        row[6] = m.rep;
+        row[7] = m.codCli;
+        row[8] = m.cli;
+        row[9] = m.codFam;
+        row[10] = m.fam;
+        row[11] = m.codProd;
+        row[12] = m.prod;
+        row[13] = "UNIDADE";
+        row[14] = m.qtd;
+        row[15] = "1";
+        row[18] = "1";
+        row[23] = m.unit;
+        row[24] = m.bruto;
+        row[25] = m.desc;
+        row[27] = m.liq;
+        row[28] = m.liq;
+        row[30] = m.promo;
+        row[34] = m.lucroTot;
+        row[36] = m.margem;
+        row[45] = m.comissao;
+        row[64] = m.comisTele;
+        return row.join('\t');
+      });
+
+      return [headerLine, exampleRow, ...formattedMocks].join('\n');
+    }
+
+    /**
+     * ============================================================================
+     * FUNÇÕES UTILITÁRIAS DE FORMATAÇÃO E PARSING BRASILEIRO
+     * ============================================================================
+     */
+    function parseBrazilianNumber(val) {
+      if (val === null || val === undefined || val === '') return 0;
+      if (typeof val === 'number') return isNaN(val) ? 0 : val;
+
+      let str = String(val).trim();
+      // Remove símbolos monetários ou de porcentagem e espaços
+      str = str.replace(/[R$\s%]/g, '');
+      if (!str || str === '-') return 0;
+
+      // Verifica se possui vírgula e ponto (ex: 2.380,00)
+      if (str.includes(',') && str.includes('.')) {
+        // Caso padrão brasileiro: ponto é milhar, vírgula é decimal
+        if (str.lastIndexOf(',') > str.lastIndexOf('.')) {
+          str = str.replace(/\./g, '').replace(',', '.');
+        } else {
+          // Caso americano: vírgula é milhar, ponto é decimal
+          str = str.replace(/,/g, '');
+        }
+      } else if (str.includes(',')) {
+        // Apenas vírgula (ex: 11,9 ou 23,8)
+        str = str.replace(',', '.');
+      }
+
+      const parsed = parseFloat(str);
+      return isNaN(parsed) ? 0 : parsed;
+    }
+
+    function parseBrazilianDate(dateStr, codeDateStr) {
+      if (dateStr) {
+        const clean = String(dateStr).trim();
+        // Formato DD/MM/YYYY
+        const brMatch = clean.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+        if (brMatch) {
+          return {
+            iso: `${brMatch[3]}-${brMatch[2]}-${brMatch[1]}`,
+            display: `${brMatch[1]}/${brMatch[2]}/${brMatch[3]}`
+          };
+        }
+        // Formato YYYY-MM-DD
+        const isoMatch = clean.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (isoMatch) {
+          return {
+            iso: `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`,
+            display: `${isoMatch[3]}/${isoMatch[2]}/${isoMatch[1]}`
+          };
+        }
+      }
+      // Fallback pelo campo "Código Data" (ex: 20251226)
+      if (codeDateStr) {
+        const c = String(codeDateStr).trim();
+        if (/^\d{8}$/.test(c)) {
+          const y = c.slice(0, 4);
+          const m = c.slice(4, 6);
+          const d = c.slice(6, 8);
+          return { iso: `${y}-${m}-${d}`, display: `${d}/${m}/${y}` };
+        }
+      }
+      return { iso: '', display: dateStr || '-' };
+    }
+
+    function formatCurrency(val) {
+      return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val || 0);
+    }
+
+    function formatNumber(val, decimals = 2) {
+      return new Intl.NumberFormat('pt-BR', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(val || 0);
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error' ? 'bg-rose-600' : (type === 'info' ? 'bg-navy-800' : 'bg-emerald-600');
+      toast.className = `${bgClass} text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto`;
+      toast.innerHTML = `
+        <i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle'}" class="w-4 h-4 shrink-0"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    /**
+     * ============================================================================
+     * MOTOR DE IMPORTAÇÃO INTELIGENTE (CSV / TSV / TXT / XLSX / XLS)
+     * ============================================================================
+     */
+    function detectDelimiter(firstLine) {
+      const counts = {
+        '\t': (firstLine.match(/\t/g) || []).length,
+        ';': (firstLine.match(/;/g) || []).length,
+        ',': (firstLine.match(/,/g) || []).length
+      };
+      if (counts['\t'] >= counts[';'] && counts['\t'] >= counts[','] && counts['\t'] > 0) return '\t';
+      if (counts[';'] >= counts[','] && counts[';'] > 0) return ';';
+      return ',';
+    }
+
+    function parseDelimitedLine(line, delimiter) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < line.length; i++) {
+        const char = line[i];
+        if (char === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === delimiter && !inQuotes) {
+          result.push(current.trim());
+          current = '';
+        } else {
+          current += char;
+        }
+      }
+      result.push(current.trim());
+      return result;
+    }
+
+    function normalizeHeaderKey(h) {
+      return String(h || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/g, '');
+    }
+
+    function processRowsMatrix(matrix, sourceLabel = 'Arquivo Importado') {
+      if (!matrix || matrix.length === 0) {
+        showToast('Nenhum dado válido encontrado para importar.', 'error');
+        return;
+      }
+
+      // Localiza a linha de cabeçalho (procura por "Representante" ou "Valor Liquido" ou "Data")
+      let headerRowIndex = -1;
+      for (let i = 0; i < Math.min(matrix.length, 10); i++) {
+        const rowStr = matrix[i].map(c => normalizeHeaderKey(c)).join('|');
+        if (rowStr.includes('representante') || rowStr.includes('valorliquido') || rowStr.includes('codigoproduto')) {
+          headerRowIndex = i;
+          break;
+        }
+      }
+
+      let headers = [];
+      let dataStartIndex = 0;
+
+      if (headerRowIndex !== -1) {
+        headers = matrix[headerRowIndex].map(h => String(h || '').trim());
+        dataStartIndex = headerRowIndex + 1;
+      } else {
+        // Caso o usuário cole apenas as linhas de dados sem cabeçalho
+        headers = [...EXPECTED_HEADERS];
+        dataStartIndex = 0;
+      }
+
+      // Mapeia índices das colunas pelo nome normalizado
+      const colMap = {};
+      headers.forEach((h, idx) => {
+        const norm = normalizeHeaderKey(h);
+        if (norm && colMap[norm] === undefined) {
+          colMap[norm] = idx;
+        }
+      });
+
+      const getVal = (row, exactName, fallbackIdx) => {
+        const norm = normalizeHeaderKey(exactName);
+        const idx = colMap[norm] !== undefined ? colMap[norm] : fallbackIdx;
+        return idx !== undefined && row[idx] !== undefined ? row[idx] : '';
+      };
+
+      const parsedRecords = [];
+
+      for (let r = dataStartIndex; r < matrix.length; r++) {
+        const row = matrix[r];
+        if (!row || row.length < 5) continue;
+
+        // Ignora linhas de totalização do ERP ou vazias
+        const repName = String(getVal(row, 'Representante', 6) || '').trim();
+        const prodName = String(getVal(row, 'Produto', 12) || '').trim();
+        if (!repName && !prodName) continue;
+        if (repName.toLowerCase() === 'total' || repName.toLowerCase() === 'total geral') continue;
+
+        const dateObj = parseBrazilianDate(
+          getVal(row, 'Data', 2),
+          getVal(row, 'Código Data', 1)
+        );
+
+        const nroRep = String(getVal(row, 'Nro Repres.', 5) || '').trim();
+        const codCli = String(getVal(row, 'Cod. Cliente', 7) || '').trim();
+        const cliente = String(getVal(row, 'Cliente', 8) || '').trim();
+        const familia = String(getVal(row, 'Família', 10) || '').trim();
+        const codProd = String(getVal(row, 'Código Produto', 11) || '').trim();
+        const empresa = String(getVal(row, 'Empresa', 4) || '').trim();
+
+        const quantidade = parseBrazilianNumber(getVal(row, 'Quantidade', 14));
+        const valorBruto = parseBrazilianNumber(getVal(row, 'Valor Bruto', 24));
+        const valorDesconto = parseBrazilianNumber(getVal(row, 'Valor Desconto', 25));
+        const valorLiquido = parseBrazilianNumber(getVal(row, 'Valor Liquido', 27));
+        const valorPromocoes = parseBrazilianNumber(getVal(row, 'Valor em Promoções', 30));
+        const lucratividadeTotal = parseBrazilianNumber(getVal(row, 'Lucratividade Total', 34));
+        const lucratividadeMargem = parseBrazilianNumber(getVal(row, 'Lucrat.% Margem', 36));
+        const comissao = parseBrazilianNumber(getVal(row, 'Comissão', 45));
+        const comissaoTelevenda = parseBrazilianNumber(getVal(row, 'Comissão Televenda', 64));
+        const contDocs = parseBrazilianNumber(getVal(row, 'Cont. Docs', 15)) || 1;
+        const contClis = parseBrazilianNumber(getVal(row, 'Cont. Clis', 18)) || (codCli ? 1 : 0);
+
+        parsedRecords.push({
+          id: r,
+          dataIso: dateObj.iso,
+          dataDisplay: dateObj.display,
+          nroEmpresa: String(getVal(row, 'Nro Empr.', 3) || '').trim(),
+          empresa: empresa || 'Não Informada',
+          nroRepres: nroRep,
+          representante: repName || 'Sem Representante',
+          representanteFull: nroRep ? `${nroRep} - ${repName}` : (repName || 'Sem Representante'),
+          codCliente: codCli,
+          cliente: cliente || 'Cliente Não Identificado',
+          clienteFull: codCli ? `${codCli} - ${cliente}` : cliente,
+          familia: familia || 'Sem Família',
+          codProduto: codProd,
+          produto: prodName || 'Produto Não Identificado',
+          embalagem: String(getVal(row, 'Embalagem Unitária', 13) || 'UN').trim(),
+          quantidade,
+          contDocs,
+          contClis,
+          valorBruto,
+          valorDesconto,
+          valorLiquido,
+          valorPromocoes,
+          lucratividadeTotal,
+          lucratividadeMargem,
+          comissao,
+          comissaoTelevenda,
+          comissaoTotal: comissao + comissaoTelevenda
+        });
+      }
+
+      if (parsedRecords.length === 0) {
+        showToast('Não foi possível extrair registros válidos. Verifique o formato das colunas.', 'error');
+        return;
+      }
+
+      state.rawRecords = parsedRecords;
+      document.getElementById('dataset-badge').textContent = `${sourceLabel} (${parsedRecords.length} linhas)`;
+      document.getElementById('dataset-badge').classList.remove('hidden');
+
+      populateFilterOptions();
+      applyFilters();
+      closeImportModal();
+      showToast(`${parsedRecords.length} registros carregados com sucesso!`);
+    }
+
+    function parseRawText(text, sourceLabel = 'Texto Colado') {
+      const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (lines.length === 0) {
+        showToast('O conteúdo está vazio.', 'error');
+        return;
+      }
+      const delimiter = detectDelimiter(lines[0]);
+      const matrix = lines.map(line => parseDelimitedLine(line, delimiter));
+      processRowsMatrix(matrix, sourceLabel);
+    }
+
+    function handleFileUpload(file) {
+      if (!file) return;
+      const ext = file.name.split('.').pop().toLowerCase();
+
+      if (ext === 'xlsx' || ext === 'xls') {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: 'array', raw: false });
+            const firstSheetName = workbook.SheetNames[0];
+            const worksheet = workbook.Sheets[firstSheetName];
+            const matrix = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
+            processRowsMatrix(matrix, file.name);
+          } catch (err) {
+            console.error(err);
+            showToast('Erro ao ler planilha Excel. Verifique se o arquivo não está corrompido.', 'error');
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      } else {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          parseRawText(e.target.result, file.name);
+        };
+        // Tenta UTF-8 primeiro; se caracteres quebrados forem comuns, o usuário pode colar ou usar ISO-8859-1
+        reader.readAsText(file, 'UTF-8');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * FILTROS DINÂMICOS E AGREGAÇÃO DE DADOS
+     * ============================================================================
+     */
+    function populateFilterOptions() {
+      const empresas = new Set();
+      const reps = new Set();
+      const familias = new Set();
+      const clientes = new Set();
+      let minDate = '';
+      let maxDate = '';
+
+      state.rawRecords.forEach(r => {
+        if (r.empresa) empresas.add(r.empresa);
+        if (r.representanteFull) reps.add(r.representanteFull);
+        if (r.familia) familias.add(r.familia);
+        if (r.clienteFull) clientes.add(r.clienteFull);
+        if (r.dataIso) {
+          if (!minDate || r.dataIso < minDate) minDate = r.dataIso;
+          if (!maxDate || r.dataIso > maxDate) maxDate = r.dataIso;
+        }
+      });
+
+      const fillSelect = (id, set, defaultLabel) => {
+        const select = document.getElementById(id);
+        select.innerHTML = `<option value="">${defaultLabel}</option>`;
+        Array.from(set).sort((a, b) => a.localeCompare(b, 'pt-BR')).forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item;
+          opt.textContent = item;
+          select.appendChild(opt);
+        });
+      };
+
+      fillSelect('filter-empresa', empresas, 'Todas as Empresas');
+      fillSelect('filter-representante', reps, 'Todos os Representantes');
+      fillSelect('filter-familia', familias, 'Todas as Famílias');
+      fillSelect('filter-cliente', clientes, 'Todos os Clientes');
+
+      document.getElementById('filter-date-start').value = minDate;
+      document.getElementById('filter-date-end').value = maxDate;
+    }
+
+    function applyFilters() {
+      const startDate = document.getElementById('filter-date-start').value;
+      const endDate = document.getElementById('filter-date-end').value;
+      const empresa = document.getElementById('filter-empresa').value;
+      const rep = document.getElementById('filter-representante').value;
+      const familia = document.getElementById('filter-familia').value;
+      const cliente = document.getElementById('filter-cliente').value;
+
+      state.filteredRecords = state.rawRecords.filter(r => {
+        if (startDate && r.dataIso && r.dataIso < startDate) return false;
+        if (endDate && r.dataIso && r.dataIso > endDate) return false;
+        if (empresa && r.empresa !== empresa) return false;
+        if (rep && r.representanteFull !== rep) return false;
+        if (familia && r.familia !== familia) return false;
+        if (cliente && r.clienteFull !== cliente) return false;
+        return true;
+      });
+
+      document.getElementById('records-counter').textContent = `${state.filteredRecords.length} registros filtrados`;
+      state.explorerPage = 1;
+
+      updateDashboard();
+    }
+
+    function updateDashboard() {
+      const records = state.filteredRecords;
+
+      // 1. Cálculo dos KPIs Globais
+      let totalBruto = 0;
+      let totalLiquido = 0;
+      let totalDescontos = 0;
+      let totalPromocoes = 0;
+      let totalLucro = 0;
+      let totalComissaoDireta = 0;
+      let totalComissaoTele = 0;
+      let totalDocs = 0;
+      const uniqueClientsGlobal = new Set();
+
+      records.forEach(r => {
+        totalBruto += r.valorBruto;
+        totalLiquido += r.valorLiquido;
+        totalDescontos += r.valorDesconto;
+        totalPromocoes += r.valorPromocoes;
+        totalLucro += r.lucratividadeTotal;
+        totalComissaoDireta += r.comissao;
+        totalComissaoTele += r.comissaoTelevenda;
+        totalDocs += r.contDocs;
+        if (r.codCliente || r.cliente) {
+          uniqueClientsGlobal.add(r.codCliente || r.cliente);
+        }
+      });
+
+      const totalComissaoGeral = totalComissaoDireta + totalComissaoTele;
+      const pctComissaoMedio = totalLiquido > 0 ? (totalComissaoGeral / totalLiquido) * 100 : 0;
+      const margemMediaReal = totalLiquido > 0 ? (totalLucro / totalLiquido) * 100 : 0;
+      const totalDescontosEPromo = totalDescontos + totalPromocoes;
+      const qtdClientesUnicos = uniqueClientsGlobal.size;
+      const ticketMedio = qtdClientesUnicos > 0 ? (totalLiquido / qtdClientesUnicos) : 0;
+
+      document.getElementById('kpi-faturamento-liquido').textContent = formatCurrency(totalLiquido);
+      document.getElementById('kpi-faturamento-bruto').textContent = formatCurrency(totalBruto);
+      document.getElementById('kpi-comissao-total').textContent = formatCurrency(totalComissaoGeral);
+      document.getElementById('kpi-comissao-pct').textContent = `${formatNumber(pctComissaoMedio)}%`;
+      document.getElementById('kpi-lucratividade-total').textContent = formatCurrency(totalLucro);
+      document.getElementById('kpi-margem-media').textContent = `${formatNumber(margemMediaReal)}%`;
+      document.getElementById('kpi-descontos-total').textContent = formatCurrency(totalDescontosEPromo);
+      document.getElementById('kpi-positivacao-ticket').textContent = `${qtdClientesUnicos} clis • ${formatCurrency(ticketMedio)}`;
+
+      // 2. Consolidação por Representante + Simulação de Auditoria
+      const simBasePct = parseFloat(document.getElementById('sim-base-pct').value) || 0;
+      const simMarginTarget = parseFloat(document.getElementById('sim-margin-target').value) || 0;
+      const simBonusPct = parseFloat(document.getElementById('sim-bonus-pct').value) || 0;
+
+      const repMap = new Map();
+
+      records.forEach(r => {
+        const key = r.representanteFull;
+        if (!repMap.has(key)) {
+          repMap.set(key, {
+            representante: key,
+            valorBruto: 0,
+            descontos: 0,
+            valorLiquido: 0,
+            lucratividade: 0,
+            comissaoDireta: 0,
+            comissaoTele: 0,
+            comissaoTotal: 0,
+            clientesSet: new Set()
+          });
+        }
+        const agg = repMap.get(key);
+        agg.valorBruto += r.valorBruto;
+        agg.descontos += (r.valorDesconto + r.valorPromocoes);
+        agg.valorLiquido += r.valorLiquido;
+        agg.lucratividade += r.lucratividadeTotal;
+        agg.comissaoDireta += r.comissao;
+        agg.comissaoTele += r.comissaoTelevenda;
+        agg.comissaoTotal += r.comissaoTotal;
+        if (r.codCliente || r.cliente) {
+          agg.clientesSet.add(r.codCliente || r.cliente);
+        }
+      });
+
+      const aggregated = Array.from(repMap.values()).map(item => {
+        const particVenda = totalLiquido > 0 ? (item.valorLiquido / totalLiquido) * 100 : 0;
+        const margemPct = item.valorLiquido > 0 ? (item.lucratividade / item.valorLiquido) * 100 : 0;
+        const comissaoPct = item.valorLiquido > 0 ? (item.comissaoTotal / item.valorLiquido) * 100 : 0;
+        const clientesUnicos = item.clientesSet.size;
+        const ticketMedio = clientesUnicos > 0 ? (item.valorLiquido / clientesUnicos) : 0;
+
+        // Cálculo da Comissão Auditada / Simulada
+        const atingiuMetaMargem = margemPct >= simMarginTarget;
+        const taxaAplicada = simBasePct + (atingiuMetaMargem ? simBonusPct : 0);
+        const comissaoSimulada = item.valorLiquido * (taxaAplicada / 100);
+        const diferencaComissao = comissaoSimulada - item.comissaoTotal;
+
+        return {
+          ...item,
+          particVenda,
+          margemPct,
+          comissaoPct,
+          clientesUnicos,
+          ticketMedio,
+          atingiuMetaMargem,
+          taxaAplicada,
+          comissaoSimulada,
+          diferencaComissao
+        };
+      });
+
+      state.aggregatedReps = aggregated;
+      renderVendedoresTable();
+      renderCharts();
+      renderExplorerTable();
+    }
+
+    /**
+     * ============================================================================
+     * RENDERIZAÇÃO DA TABELA DE VENDEDORES & AUDITORIA
+     * ============================================================================
+     */
+    function renderVendedoresTable() {
+      const tbody = document.getElementById('vendedores-tbody');
+      const tfoot = document.getElementById('vendedores-tfoot');
+      const tolerance = parseFloat(document.getElementById('sim-tolerance').value) || 0;
+
+      const { key, direction } = state.sortConfig;
+      const sorted = [...state.aggregatedReps].sort((a, b) => {
+        const valA = a[key];
+        const valB = b[key];
+        if (typeof valA === 'string') {
+          return direction === 'asc' ? valA.localeCompare(valB, 'pt-BR') : valB.localeCompare(valA, 'pt-BR');
+        }
+        return direction === 'asc' ? valA - valB : valB - valA;
+      });
+
+      if (sorted.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="15" class="py-10 text-center text-slate-400 font-medium">
+              Nenhum dado encontrado para os filtros selecionados.
+            </td>
+          </tr>
+        `;
+        tfoot.innerHTML = '';
+        document.getElementById('audit-total-diff').textContent = 'R$ 0,00';
+        return;
+      }
+
+      let sumBruto = 0, sumDesc = 0, sumLiq = 0, sumLucro = 0;
+      let sumComDir = 0, sumComTele = 0, sumComTot = 0, sumComSim = 0;
+
+      tbody.innerHTML = sorted.map(rep => {
+        sumBruto += rep.valorBruto;
+        sumDesc += rep.descontos;
+        sumLiq += rep.valorLiquido;
+        sumLucro += rep.lucratividade;
+        sumComDir += rep.comissaoDireta;
+        sumComTele += rep.comissaoTele;
+        sumComTot += rep.comissaoTotal;
+        sumComSim += rep.comissaoSimulada;
+
+        const hasDivergence = Math.abs(rep.diferencaComissao) > tolerance;
+        const rowBg = hasDivergence ? 'bg-rose-50/40 hover:bg-rose-50/80' : 'hover:bg-slate-50';
+        const diffColor = rep.diferencaComissao > tolerance
+          ? 'text-emerald-600 font-bold'
+          : (rep.diferencaComissao < -tolerance ? 'text-rose-600 font-bold' : 'text-slate-500');
+
+        return `
+          <tr class="${rowBg} transition">
+            <td class="py-3 px-4 font-bold text-navy-900 whitespace-nowrap">
+              <div class="flex items-center gap-2">
+                <span>${rep.representante}</span>
+                ${rep.atingiuMetaMargem ? '<span class="w-2 h-2 rounded-full bg-emerald-500" title="Bônus de Margem Atingido"></span>' : ''}
+              </div>
+            </td>
+            <td class="py-3 px-3 text-right whitespace-nowrap">${formatCurrency(rep.valorBruto)}</td>
+            <td class="py-3 px-3 text-right text-amber-700 whitespace-nowrap">${formatCurrency(rep.descontos)}</td>
+            <td class="py-3 px-3 text-right font-bold text-navy-900 whitespace-nowrap">${formatCurrency(rep.valorLiquido)}</td>
+            <td class="py-3 px-3 text-right whitespace-nowrap">${formatNumber(rep.particVenda)}%</td>
+            <td class="py-3 px-3 text-right text-blue-700 font-semibold whitespace-nowrap">${formatCurrency(rep.lucratividade)}</td>
+            <td class="py-3 px-3 text-right whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${rep.atingiuMetaMargem ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}">
+                ${formatNumber(rep.margemPct)}%
+              </span>
+            </td>
+            <td class="py-3 px-3 text-right whitespace-nowrap">${formatCurrency(rep.comissaoDireta)}</td>
+            <td class="py-3 px-3 text-right whitespace-nowrap">${formatCurrency(rep.comissaoTele)}</td>
+            <td class="py-3 px-3 text-right font-bold text-emerald-700 bg-emerald-50/40 whitespace-nowrap">${formatCurrency(rep.comissaoTotal)}</td>
+            <td class="py-3 px-3 text-right whitespace-nowrap">${formatNumber(rep.comissaoPct)}%</td>
+            <td class="py-3 px-3 text-right font-bold text-blue-800 bg-blue-50/40 whitespace-nowrap" title="Taxa aplicada: ${formatNumber(rep.taxaAplicada)}%">
+              ${formatCurrency(rep.comissaoSimulada)}
+            </td>
+            <td class="py-3 px-3 text-right whitespace-nowrap ${diffColor}">
+              ${rep.diferencaComissao >= 0 ? '+' : ''}${formatCurrency(rep.diferencaComissao)}
+            </td>
+            <td class="py-3 px-3 text-center font-semibold whitespace-nowrap">${rep.clientesUnicos}</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">${formatCurrency(rep.ticketMedio)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const totalDiff = sumComSim - sumComTot;
+      const totalMargem = sumLiq > 0 ? (sumLucro / sumLiq) * 100 : 0;
+      const totalComPct = sumLiq > 0 ? (sumComTot / sumLiq) * 100 : 0;
+
+      const auditBadge = document.getElementById('audit-total-diff');
+      auditBadge.textContent = `${totalDiff >= 0 ? '+' : ''}${formatCurrency(totalDiff)}`;
+      auditBadge.className = `text-sm font-extrabold ${totalDiff >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+
+      tfoot.innerHTML = `
+        <tr>
+          <td class="py-3.5 px-4 uppercase tracking-wider">Total Geral (${sorted.length} Reps)</td>
+          <td class="py-3.5 px-3 text-right whitespace-nowrap">${formatCurrency(sumBruto)}</td>
+          <td class="py-3.5 px-3 text-right text-amber-300 whitespace-nowrap">${formatCurrency(sumDesc)}</td>
+          <td class="py-3.5 px-3 text-right whitespace-nowrap">${formatCurrency(sumLiq)}</td>
+          <td class="py-3.5 px-3 text-right whitespace-nowrap">100,00%</td>
+          <td class="py-3.5 px-3 text-right text-blue-300 whitespace-nowrap">${formatCurrency(sumLucro)}</td>
+          <td class="py-3.5 px-3 text-right whitespace-nowrap">${formatNumber(totalMargem)}%</td>
+          <td class="py-3.5 px-3 text-right whitespace-nowrap">${formatCurrency(sumComDir)}</td>
+          <td class="py-3.5 px-3 text-right whitespace-nowrap">${formatCurrency(sumComTele)}</td>
+          <td class="py-3.5 px-3 text-right text-emerald-300 whitespace-nowrap">${formatCurrency(sumComTot)}</td>
+          <td class="py-3.5 px-3 text-right whitespace-nowrap">${formatNumber(totalComPct)}%</td>
+          <td class="py-3.5 px-3 text-right text-blue-300 whitespace-nowrap">${formatCurrency(sumComSim)}</td>
+          <td class="py-3.5 px-3 text-right ${totalDiff >= 0 ? 'text-emerald-300' : 'text-rose-300'} whitespace-nowrap">
+            ${totalDiff >= 0 ? '+' : ''}${formatCurrency(totalDiff)}
+          </td>
+          <td class="py-3.5 px-3 text-center">-</td>
+          <td class="py-3.5 px-4 text-right">-</td>
+        </tr>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * RENDERIZAÇÃO DOS GRÁFICOS INTERATIVOS (CHART.JS)
+     * ============================================================================
+     */
+    function renderCharts() {
+      // Destrói instâncias anteriores para evitar sobreposição
+      Object.keys(state.charts).forEach(k => {
+        if (state.charts[k]) {
+          state.charts[k].destroy();
+          state.charts[k] = null;
+        }
+      });
+
+      // 1. Gráfico de Vendedores (Top 10 por Faturamento Líquido)
+      const topReps = [...state.aggregatedReps]
+        .sort((a, b) => b.valorLiquido - a.valorLiquido)
+        .slice(0, 10);
+
+      const ctxVend = document.getElementById('chart-vendedores').getContext('2d');
+      state.charts.vendedores = new Chart(ctxVend, {
+        type: 'bar',
+        data: {
+          labels: topReps.map(r => r.representante.length > 20 ? r.representante.slice(0, 20) + '...' : r.representante),
+          datasets: [
+            {
+              label: 'Faturamento Líquido (R$)',
+              data: topReps.map(r => r.valorLiquido),
+              backgroundColor: '#0f2342',
+              borderRadius: 6,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Comissão Total (R$)',
+              data: topReps.map(r => r.comissaoTotal),
+              backgroundColor: '#10b981',
+              borderRadius: 6,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { font: { family: 'Inter', size: 11, weight: '600' } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.dataset.label}: ${formatCurrency(ctx.parsed.y)}`
+              }
+            }
+          },
+          scales: {
+            y: {
+              type: 'linear',
+              position: 'left',
+              title: { display: true, text: 'Faturamento (R$)', font: { size: 10 } },
+              ticks: { callback: v => 'R$ ' + v.toLocaleString('pt-BR') }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              grid: { drawOnChartArea: false },
+              title: { display: true, text: 'Comissão (R$)', font: { size: 10 } },
+              ticks: { callback: v => 'R$ ' + v.toLocaleString('pt-BR') }
+            }
+          }
+        }
+      });
+
+      // 2. Evolução Diária de Vendas e Comissões
+      const dailyMap = new Map();
+      state.filteredRecords.forEach(r => {
+        const key = r.dataIso || 'Sem Data';
+        if (!dailyMap.has(key)) {
+          dailyMap.set(key, { label: r.dataDisplay, liquido: 0, comissao: 0 });
+        }
+        const d = dailyMap.get(key);
+        d.liquido += r.valorLiquido;
+        d.comissao += r.comissaoTotal;
+      });
+
+      const dailySorted = Array.from(dailyMap.entries())
+        .sort((a, b) => a[0].localeCompare(b[0]))
+        .map(entry => entry[1]);
+
+      const ctxEvol = document.getElementById('chart-evolucao').getContext('2d');
+      state.charts.evolucao = new Chart(ctxEvol, {
+        type: 'line',
+        data: {
+          labels: dailySorted.map(d => d.label),
+          datasets: [
+            {
+              label: 'Venda Líquida Diária (R$)',
+              data: dailySorted.map(d => d.liquido),
+              borderColor: '#0f2342',
+              backgroundColor: 'rgba(15, 35, 66, 0.1)',
+              fill: true,
+              tension: 0.35,
+              pointRadius: 4,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Comissão Diária (R$)',
+              data: dailySorted.map(d => d.comissao),
+              borderColor: '#10b981',
+              backgroundColor: '#10b981',
+              borderDash: [5, 5],
+              tension: 0.35,
+              pointRadius: 4,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { font: { family: 'Inter', size: 11, weight: '600' } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.dataset.label}: ${formatCurrency(ctx.parsed.y)}`
+              }
+            }
+          },
+          scales: {
+            y: {
+              type: 'linear',
+              position: 'left',
+              ticks: { callback: v => 'R$ ' + v.toLocaleString('pt-BR') }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              grid: { drawOnChartArea: false },
+              ticks: { callback: v => 'R$ ' + v.toLocaleString('pt-BR') }
+            }
+          }
+        }
+      });
+
+      // 3. Top Produtos ou Famílias por Lucratividade Total
+      const groupMap = new Map();
+      state.filteredRecords.forEach(r => {
+        const key = state.productChartGroup === 'familia' ? r.familia : r.produto;
+        if (!groupMap.has(key)) {
+          groupMap.set(key, { name: key, lucro: 0, liquido: 0 });
+        }
+        const g = groupMap.get(key);
+        g.lucro += r.lucratividadeTotal;
+        g.liquido += r.valorLiquido;
+      });
+
+      const topItems = Array.from(groupMap.values())
+        .sort((a, b) => b.lucro - a.lucro)
+        .slice(0, 10);
+
+      const ctxProd = document.getElementById('chart-produtos').getContext('2d');
+      state.charts.produtos = new Chart(ctxProd, {
+        type: 'bar',
+        data: {
+          labels: topItems.map(i => i.name.length > 32 ? i.name.slice(0, 32) + '...' : i.name),
+          datasets: [
+            {
+              label: 'Lucratividade Total (R$)',
+              data: topItems.map(i => i.lucro),
+              backgroundColor: '#10b981',
+              borderRadius: 6
+            },
+            {
+              label: 'Faturamento Líquido (R$)',
+              data: topItems.map(i => i.liquido),
+              backgroundColor: '#cbd5e1',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { font: { family: 'Inter', size: 11, weight: '600' } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.dataset.label}: ${formatCurrency(ctx.parsed.x)}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: { callback: v => 'R$ ' + v.toLocaleString('pt-BR') }
+            }
+          }
+        }
+      });
+    }
+
+    /**
+     * ============================================================================
+     * EXPLORADOR DE DADOS PAGINADO E PESQUISÁVEL
+     * ============================================================================
+     */
+    function renderExplorerTable() {
+      const tbody = document.getElementById('explorer-tbody');
+      const query = state.explorerSearch.toLowerCase().trim();
+
+      const searched = query
+        ? state.filteredRecords.filter(r =>
+            r.clienteFull.toLowerCase().includes(query) ||
+            r.produto.toLowerCase().includes(query) ||
+            r.familia.toLowerCase().includes(query) ||
+            r.representanteFull.toLowerCase().includes(query) ||
+            r.empresa.toLowerCase().includes(query)
+          )
+        : state.filteredRecords;
+
+      const totalItems = searched.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / state.explorerPageSize));
+      if (state.explorerPage > totalPages) state.explorerPage = totalPages;
+
+      const startIdx = (state.explorerPage - 1) * state.explorerPageSize;
+      const pageItems = searched.slice(startIdx, startIdx + state.explorerPageSize);
+
+      document.getElementById('pagination-info').textContent =
+        `Mostrando ${totalItems === 0 ? 0 : startIdx + 1} a ${Math.min(startIdx + state.explorerPageSize, totalItems)} de ${totalItems} registros`;
+      document.getElementById('page-indicator').textContent = `Página ${state.explorerPage} de ${totalPages}`;
+      document.getElementById('btn-prev-page').disabled = state.explorerPage <= 1;
+      document.getElementById('btn-next-page').disabled = state.explorerPage >= totalPages;
+
+      if (pageItems.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="14" class="py-10 text-center text-slate-400 font-medium">
+              Nenhum registro detalhado encontrado.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = pageItems.map(r => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-2.5 px-3 whitespace-nowrap font-medium">${r.dataDisplay}</td>
+          <td class="py-2.5 px-3 whitespace-nowrap text-slate-500">${r.empresa}</td>
+          <td class="py-2.5 px-3 whitespace-nowrap font-semibold text-navy-900">${r.representanteFull}</td>
+          <td class="py-2.5 px-3 max-w-[200px] truncate" title="${r.clienteFull}">${r.clienteFull}</td>
+          <td class="py-2.5 px-3 max-w-[150px] truncate text-slate-500" title="${r.familia}">${r.familia}</td>
+          <td class="py-2.5 px-3 max-w-[200px] truncate font-medium" title="${r.produto}">${r.produto}</td>
+          <td class="py-2.5 px-3 text-right whitespace-nowrap">${formatNumber(r.quantidade, 0)}</td>
+          <td class="py-2.5 px-3 text-right whitespace-nowrap">${formatCurrency(r.valorBruto)}</td>
+          <td class="py-2.5 px-3 text-right text-amber-700 whitespace-nowrap">${formatCurrency(r.valorDesconto + r.valorPromocoes)}</td>
+          <td class="py-2.5 px-3 text-right font-bold text-navy-900 whitespace-nowrap">${formatCurrency(r.valorLiquido)}</td>
+          <td class="py-2.5 px-3 text-right text-blue-700 whitespace-nowrap">${formatCurrency(r.lucratividadeTotal)}</td>
+          <td class="py-2.5 px-3 text-right whitespace-nowrap">${formatNumber(r.lucratividadeMargem)}%</td>
+          <td class="py-2.5 px-3 text-right font-bold text-emerald-700 whitespace-nowrap">${formatCurrency(r.comissao)}</td>
+          <td class="py-2.5 px-3 text-right text-emerald-600 whitespace-nowrap">${formatCurrency(r.comissaoTelevenda)}</td>
+        </tr>
+      `).join('');
+    }
+
+    /**
+     * ============================================================================
+     * EXPORTAÇÃO DO RESUMO DE COMISSIONAMENTO (CSV E EXCEL)
+     * ============================================================================
+     */
+    function buildExportRows() {
+      return state.aggregatedReps.map(rep => ({
+        "Representante": rep.representante,
+        "Faturamento Bruto (R$)": Number(rep.valorBruto.toFixed(2)),
+        "Descontos + Promoções (R$)": Number(rep.descontos.toFixed(2)),
+        "Faturamento Líquido (R$)": Number(rep.valorLiquido.toFixed(2)),
+        "% Participação Vendas": Number(rep.particVenda.toFixed(2)),
+        "Lucratividade Total (R$)": Number(rep.lucratividade.toFixed(2)),
+        "Margem Média (%)": Number(rep.margemPct.toFixed(2)),
+        "Comissão Venda (R$)": Number(rep.comissaoDireta.toFixed(2)),
+        "Comissão Televenda (R$)": Number(rep.comissaoTele.toFixed(2)),
+        "Comissão Total Relatório (R$)": Number(rep.comissaoTotal.toFixed(2)),
+        "% Comissão Efetiva": Number(rep.comissaoPct.toFixed(2)),
+        "Taxa Auditada Aplicada (%)": Number(rep.taxaAplicada.toFixed(2)),
+        "Comissão Auditada (R$)": Number(rep.comissaoSimulada.toFixed(2)),
+        "Diferença Auditoria (R$)": Number(rep.diferencaComissao.toFixed(2)),
+        "Clientes Positivados": rep.clientesUnicos,
+        "Ticket Médio (R$)": Number(rep.ticketMedio.toFixed(2))
+      }));
+    }
+
+    function exportToCSV() {
+      const rows = buildExportRows();
+      if (rows.length === 0) {
+        showToast('Não há dados consolidados para exportar.', 'error');
+        return;
+      }
+      const headers = Object.keys(rows[0]);
+      const csvLines = [
+        headers.join(';'),
+        ...rows.map(row => headers.map(h => {
+          const val = row[h];
+          return typeof val === 'number' ? String(val).replace('.', ',') : `"${val}"`;
+        }).join(';'))
+      ];
+
+      const blob = new Blob(["\uFEFF" + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Resumo_Comissionamento_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Resumo exportado em CSV com sucesso!');
+    }
+
+    function exportToExcel() {
+      const rows = buildExportRows();
+      if (rows.length === 0) {
+        showToast('Não há dados consolidados para exportar.', 'error');
+        return;
+      }
+      const worksheet = XLSX.utils.json_to_sheet(rows);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, 'Comissionamento');
+      XLSX.writeFile(workbook, `Auditoria_Comissoes_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      showToast('Planilha Excel (.xlsx) exportada com sucesso!');
+    }
+
+    /**
+     * ============================================================================
+     * CONTROLE DE MODAL E EVENTOS DA INTERFACE
+     * ============================================================================
+     */
+    function openImportModal() {
+      document.getElementById('import-modal').classList.remove('hidden');
+    }
+
+    function closeImportModal() {
+      document.getElementById('import-modal').classList.add('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      // Carrega automaticamente os dados de exemplo ao iniciar (contendo a linha exata do usuário)
+      parseRawText(generateSampleTSV(), 'Base Exemplo ERP');
+
+      // Eventos do Modal de Importação
+      document.getElementById('btn-open-import').addEventListener('click', openImportModal);
+      document.getElementById('close-import-modal').addEventListener('click', closeImportModal);
+      document.getElementById('btn-cancel-import').addEventListener('click', closeImportModal);
+
+      // Drag & Drop e Input File
+      const dropZone = document.getElementById('drop-zone');
+      const fileInput = document.getElementById('file-input');
+
+      dropZone.addEventListener('click', () => fileInput.click());
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('border-emerald-500', 'bg-emerald-50');
+      });
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-emerald-500', 'bg-emerald-50');
+      });
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-emerald-500', 'bg-emerald-50');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFileUpload(e.dataTransfer.files[0]);
+        }
+      });
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleFileUpload(e.target.files[0]);
+          fileInput.value = '';
+        }
+      });
+
+      // Processar Texto Colado
+      document.getElementById('btn-process-paste').addEventListener('click', () => {
+        const pasted = document.getElementById('paste-area').value;
+        if (!pasted.trim()) {
+          showToast('Cole os dados do relatório na caixa de texto antes de processar.', 'error');
+          return;
+        }
+        parseRawText(pasted, 'Dados Colados');
+      });
+
+      // Botões "Carregar Dados de Exemplo"
+      const reloadSample = () => {
+        parseRawText(generateSampleTSV(), 'Base Exemplo ERP');
+      };
+      document.getElementById('btn-load-sample-top').addEventListener('click', reloadSample);
+      document.getElementById('btn-load-sample-modal').addEventListener('click', reloadSample);
+
+      // Eventos dos Filtros
+      ['filter-date-start', 'filter-date-end', 'filter-empresa', 'filter-representante', 'filter-familia', 'filter-cliente']
+        .forEach(id => document.getElementById(id).addEventListener('change', applyFilters));
+
+      document.getElementById('btn-reset-filters').addEventListener('click', () => {
+        populateFilterOptions();
+        applyFilters();
+        showToast('Filtros redefinidos.', 'info');
+      });
+
+      // Eventos do Simulador / Auditoria de Comissões
+      ['sim-base-pct', 'sim-margin-target', 'sim-bonus-pct', 'sim-tolerance'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateDashboard);
+      });
+
+      // Ordenação da Tabela de Vendedores
+      document.querySelectorAll('th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const sortKey = th.getAttribute('data-sort');
+          if (state.sortConfig.key === sortKey) {
+            state.sortConfig.direction = state.sortConfig.direction === 'asc' ? 'desc' : 'asc';
+          } else {
+            state.sortConfig.key = sortKey;
+            state.sortConfig.direction = 'desc';
+          }
+          renderVendedoresTable();
+        });
+      });
+
+      // Navegação entre Abas
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-tab');
+
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            b.classList.remove('bg-navy-900', 'text-white', 'shadow-sm');
+            b.classList.add('bg-white', 'text-slate-600', 'border', 'border-b-0', 'border-slate-200');
+          });
+          btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-b-0', 'border-slate-200');
+          btn.classList.add('bg-navy-900', 'text-white', 'shadow-sm');
+
+          document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+          document.getElementById(targetId).classList.remove('hidden');
+
+          if (targetId === 'tab-graficos') {
+            renderCharts();
+          }
+        });
+      });
+
+      // Toggle Produto vs Família no gráfico de lucratividade
+      document.getElementById('toggle-chart-group-prod').addEventListener('click', (e) => {
+        state.productChartGroup = 'produto';
+        e.target.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white transition';
+        document.getElementById('toggle-chart-group-fam').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+        renderCharts();
+      });
+      document.getElementById('toggle-chart-group-fam').addEventListener('click', (e) => {
+        state.productChartGroup = 'familia';
+        e.target.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white transition';
+        document.getElementById('toggle-chart-group-prod').className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+        renderCharts();
+      });
+
+      // Busca e Paginação do Explorador
+      document.getElementById('explorer-search').addEventListener('input', (e) => {
+        state.explorerSearch = e.target.value;
+        state.explorerPage = 1;
+        renderExplorerTable();
+      });
+      document.getElementById('btn-prev-page').addEventListener('click', () => {
+        if (state.explorerPage > 1) {
+          state.explorerPage--;
+          renderExplorerTable();
+        }
+      });
+      document.getElementById('btn-next-page').addEventListener('click', () => {
+        state.explorerPage++;
+        renderExplorerTable();
+      });
+
+      // Exportação
+      document.getElementById('btn-export-csv').addEventListener('click', exportToCSV);
+      document.getElementById('btn-export-xlsx').addEventListener('click', exportToExcel);
+    });
+  </script>
+</body>
+</html>
