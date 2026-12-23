@@ -1,0 +1,36 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cotação Rápida · Demonstração EU⁺</title>
+<style>
+:root{--f:#f2f4f3;--p:#fff;--t:#1c2622;--s:#58665f;--l:#d4ddd8;--m:#1f6f54}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:16px}
+.c{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:14px;margin:12px 0}
+textarea,select,input,button{font:inherit;color:inherit;border:1px solid var(--l);border-radius:8px;padding:8px 10px;background:var(--p);max-width:100%}
+textarea{width:100%;min-height:120px}button{cursor:pointer}.b{background:var(--m);border-color:var(--m);color:#fff}
+.r{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:6px;border-bottom:1px solid var(--l)}td input{width:70px}p,small{color:var(--s)}
+</style></head><body><main>
+<p><b>Protótipo EU⁺.</b> Um exemplo do que pode ser desenvolvido sob medida.</p>
+<h1>Cotação Rápida</h1><p>Cole o pedido do cliente, um item por linha, e receba a proposta. Produtos, preços e clientes são fictícios.</p>
+<div class="c"><textarea id="pedido" aria-label="Pedido do cliente">10 café 500g
+6 arroz 5kg
+4 detergente
+2 guardanapo</textarea>
+<p><button class="b" id="gerar">Gerar cotação</button></p><small>Possibilidade sob medida: leitura de foto do pedido por IA (não incluída nesta demonstração).</small></div>
+<div class="c" id="res" hidden><div class="r"><table><thead><tr><th>Qtd.</th><th>Pedido</th><th>Produto sugerido</th><th>Preço</th><th>Subtotal</th></tr></thead><tbody id="linhas"></tbody></table></div>
+<h2 id="total"></h2><p><label>Cliente (fictício) <input id="cli" value="Cliente Exemplo"></label> <button id="salvar" class="b">Salvar na agenda</button> <button id="copiar">Copiar cotação</button></p><p id="aviso" role="status"></p></div>
+<div class="c"><h2>Agenda de cotações</h2><div id="agenda"></div></div>
+</main><script>
+const CAT=[['Café torrado Aurora 500g',18.9],['Café torrado Serrano 500g',21.5],['Arroz tipo 1 Campo Claro 5kg',27.9],['Feijão carioca Campo Claro 1kg',7.4],['Açúcar cristal Doce Vale 5kg',19.8],['Detergente neutro Brilho 500ml',2.49],['Detergente limão Brilho 500ml',2.59],['Desinfetante lavanda Lumi 2L',8.9],['Guardanapo Folha Leve 50un',1.99],['Papel toalha Folha Leve 2 rolos',5.6],['Óleo de soja Girassol 900ml',7.9],['Macarrão espaguete Nona 500g',3.8]];
+const $=i=>document.getElementById(i),R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const n=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let itens=[],agenda=[];try{agenda=JSON.parse(localStorage.getItem('eumais-demo-cotacao'))||[]}catch(e){}
+function opcoes(txt){const p=n(txt).split(/\s+/).filter(x=>x.length>2);return CAT.map((c,i)=>[i,p.filter(x=>n(c[0]).includes(x)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+$('gerar').onclick=()=>{itens=$('pedido').value.split('\n').map(x=>x.trim()).filter(Boolean).map(l=>{const m=l.match(/^(\d+)\s+(.+)$/),t=m?m[2]:l,o=opcoes(t);return{q:m?+m[1]:1,t,o,i:o.length?o[0]:-1}});$('res').hidden=false;$('aviso').textContent='';tabela()};
+const total=()=>itens.reduce((s,x)=>s+(x.i<0?0:x.q*CAT[x.i][1]),0);
+function tabela(){$('linhas').innerHTML=itens.map((x,k)=>`<tr><td><input type="number" min="0" value="${x.q}" aria-label="Quantidade" onchange="itens[${k}].q=Math.max(0,+this.value);tabela()"></td><td>${esc(x.t)}</td><td>${x.i<0?'Não encontrado':`<select aria-label="Produto" onchange="itens[${k}].i=+this.value;tabela()">${x.o.map(i=>`<option value="${i}" ${i==x.i?'selected':''}>${CAT[i][0]}</option>`).join('')}</select>`}</td><td>${x.i<0?'':R(CAT[x.i][1])}</td><td>${x.i<0?'':R(x.q*CAT[x.i][1])}</td></tr>`).join('');$('total').textContent='Total: '+R(total())}
+function guardar(){try{localStorage.setItem('eumais-demo-cotacao',JSON.stringify(agenda))}catch(e){}lista()}
+function lista(){$('agenda').innerHTML=agenda.length?agenda.map((a,k)=>`<p>${esc(a.c)}: ${R(a.v)} <select aria-label="Situação" onchange="agenda[${k}].s=this.value;guardar()">${['Enviada','Venda feita','Venda perdida'].map(s=>`<option ${s==a.s?'selected':''}>${s}</option>`).join('')}</select></p>`).join('')+'<button onclick="agenda=[];guardar()">Limpar agenda</button>':'<p>Nenhuma cotação salva.</p>'}
+$('salvar').onclick=()=>{agenda.push({c:$('cli').value||'Sem nome',v:total(),s:'Enviada'});guardar();$('aviso').textContent='Cotação salva.'};
+$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(itens.filter(x=>x.i>=0).map(x=>`${x.q} x ${CAT[x.i][0]}: ${R(x.q*CAT[x.i][1])}`).join('\n')+'\nTotal: '+R(total()));$('aviso').textContent='Cotação copiada.'}catch(e){$('aviso').textContent='Não foi possível copiar neste navegador.'}};
+lista();
+</script></body></html>
