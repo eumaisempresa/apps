@@ -42,7 +42,7 @@ Tocar o pequeno negócio.
 
 Decidir com dados e executar.
 
-- [Planejamento Estratégico](./planejamento/)
+- [Planejamento Estratégico](./planejamento/demo/)
 - [Gestão por Indicadores](./indicadores/)
 - [DRE Gerencial](./dre/)
 - [Auditoria de Comissões](./comissoes/)
