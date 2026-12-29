@@ -18,7 +18,7 @@ Vender mais e cuidar da carteira.
 - [Persona e Mix Ideal](./persona/)
 - [Mapa B2B ES](./mapab2b/)
 - [RepresentaMais](./representamais/)
-- [EU Mais Varejo](./eumaisvarejo/)
+- [EU Mais Varejo](./eumaisvarejo/demo/) (ilustração)
 - [VENDA⁺](./vendamais2/)
 - [Central de Clientes Venda+](./vendamais/)
 - [AILs Central de Clientes Venda+](./centraldeclientesvendamais/)
@@ -48,15 +48,16 @@ Decidir com dados e executar.
 - [Auditoria de Comissões](./comissoes/)
 - [Gestão de Planogramas](./planograma/)
 - [EU⁺ Central do Gestor](./central/demo/) (ilustração)
-- [Ferramenta de avaliação](./avaliacao/)
+- [Ferramenta de avaliação](./avaliacao/demo/) (ilustração)
 - [Gestão e Futuro⁺](./gestao-e-futuro/)
 
 ## EU⁺ Vida
 
 Organizar a vida e a carreira.
 
+- [Planejamento de Carreira](./planejamentocarreira/demo/) (ilustração)
 - [Orçamento Pessoal](./orcamento/)
-- [Vida e Carreira](./vidaecarreira/)
+- [Vida e Carreira](./vidaecarreira/demo/) (ilustração)
 - [Mapa Vivo da Carreira](./mapavivodacarreira/)
 - [FireBrazil](./firebrazil/)
 - [Me olhando do Espaço](./meolhandodoespaco/Index.html)
@@ -77,6 +78,7 @@ Servir igrejas e projetos sociais.
 
 Aprender e evoluir.
 
+- [Sou⁺](./soumais/demo/) (ilustração)
 - [Diário de Decisões](./decisoes/)
 - [Fluent⁺ — EU⁺ Executivo](./fluentmais/)
 - [Speak AI⁺](./speakai/)
@@ -86,3 +88,4 @@ Aprender e evoluir.
 - [Eu na Universidade](./eunauniversidade/demo/) (ilustração)
 - [Central do Conhecimento EU⁺](./centraldoconhecimento/)
 - [Central do Conhecimento EU+ — Painel do Drive](./centraldoconhecimentoeumais/demo/) (ilustração)
+
