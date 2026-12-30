@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10243b">
   <meta name="description" content="Uma demonstração guiada de planejamento estratégico para organizar prioridades, iniciativas e próximos passos. Dados fictícios, sem cadastro.">
+  <link rel="icon" href="data:,">
   <title>Planejamento Estratégico · EU+ Empresa</title>
   <style>
     :root {
@@ -27,7 +28,7 @@
       --red-soft: #f7ecea;
       --shadow: 0 14px 36px rgba(16, 36, 59, .07);
       --radius: 16px;
-      --content: 1060px;
+      --content: 1200px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -53,8 +54,9 @@
     .brand-copy span { margin-top: 4px; color: #d9e1e7; font-size: 12px; }
     .header-tag { color: #e7edf1; font-size: 13px; }
     main { max-width: calc(var(--content) + 40px); min-height: 70vh; margin: 0 auto; padding: 28px 20px 56px; }
-    .privacy-note { display: flex; align-items: flex-start; gap: 11px; margin: 0 0 20px; padding: 13px 15px; border: 1px solid #d9e2e9; border-left: 4px solid var(--gold); border-radius: 10px; background: #fff; color: #43515e; font-size: 13px; }
+    .privacy-note { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 15px; padding: 9px 12px; border: 1px solid #d9e2e9; border-left: 4px solid var(--gold); border-radius: 10px; background: #fff; color: #43515e; font-size: 12px; }
     .privacy-note strong { color: var(--navy); }
+    .privacy-note a { margin-left: 4px; font-weight: 700; }
     .privacy-dot { flex: 0 0 9px; width: 9px; height: 9px; margin-top: 6px; border-radius: 50%; background: var(--gold); }
     .eyebrow { margin: 0 0 8px; color: #71571f; font-size: 12px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
     h1, h2, h3, p { margin-top: 0; }
@@ -92,6 +94,7 @@
     .field.full { grid-column: 1 / -1; }
     label, .label { display: block; margin-bottom: 6px; color: var(--navy); font-size: 13px; font-weight: 700; }
     input[type="text"], select, textarea { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #bac5ce; border-radius: 9px; background: #fff; color: var(--ink); }
+    select { padding: 8px 10px; font-size: 14px; }
     textarea { min-height: 115px; resize: vertical; line-height: 1.5; }
     input[type="text"]:hover, select:hover, textarea:hover { border-color: #8193a3; }
     .hint { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
@@ -101,8 +104,10 @@
     .swot-example { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
     .initiative-list { display: grid; gap: 13px; }
     .initiative-card { padding: 18px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
-    .initiative-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
-    .initiative-name { margin: 0; color: var(--navy); font-size: 16px; font-weight: 700; }
+    .initiative-head { display: flex; min-width: 0; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .initiative-name { display: flex; min-width: 0; flex: 1 1 auto; align-items: flex-start; gap: 7px; margin: 0; color: var(--navy); font-size: 16px; font-weight: 700; }
+    .initiative-name .initiative-number { flex: 0 0 27px; margin: 7px 0 0; }
+    .initiative-name textarea { width: 100%; min-width: 0; min-height: 60px; max-height: none; flex: 1 1 auto; padding: 8px 10px; font-size: 15px; font-weight: 650; line-height: 1.35; resize: vertical; }
     .initiative-number { display: inline-grid; place-items: center; width: 27px; height: 27px; flex: 0 0 27px; margin-right: 7px; border-radius: 50%; background: var(--blue-soft); color: var(--navy); font-size: 12px; }
     .remove-button { border: 0; background: transparent; color: var(--red); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
     .initiative-fields { display: grid; grid-template-columns: repeat(4, minmax(100px, 1fr)); gap: 12px; }
@@ -113,17 +118,18 @@
     .matrix-y { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; font-weight: 700; writing-mode: vertical-rl; transform: rotate(180deg); }
     .matrix-area { min-width: 0; }
     .matrix-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: repeat(2, minmax(142px, auto)); gap: 9px; }
-    .quadrant { min-width: 0; padding: 13px; border: 1px solid var(--line); border-radius: 11px; background: #fbfcfd; }
+    .quadrant { min-width: 0; min-height: 156px; padding: 14px; border: 1px solid var(--line); border-radius: 11px; background: #fbfcfd; }
     .quadrant.q-now { background: var(--green-soft); border-color: #bfd8cb; }
     .quadrant.q-next { background: var(--blue-soft); border-color: #c8d7e2; }
     .quadrant.q-monitor { background: var(--amber-soft); border-color: #e3d8ba; }
     .quadrant.q-pause { background: #f0f1f2; border-color: #d7dce0; }
     .quadrant-title { margin: 0 0 9px; color: var(--navy); font-size: 13px; font-weight: 750; }
     .chips { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; }
-    .chip { display: inline-block; max-width: 100%; padding: 5px 8px; border: 1px solid rgba(16,36,59,.12); border-radius: 7px; background: rgba(255,255,255,.86); color: var(--navy); font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
+    .chip { display: inline-block; max-width: 100%; padding: 6px 9px; border: 1px solid rgba(16,36,59,.12); border-radius: 7px; background: rgba(255,255,255,.9); color: var(--navy); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
     .empty-chip { color: #71808d; font-size: 12px; }
     .matrix-x { display: flex; justify-content: space-between; padding: 8px 2px 0; color: var(--muted); font-size: 12px; }
     .matrix-x strong { color: var(--navy); }
+    .matrix-legend { margin: 15px 0 0; padding: 11px 13px; border-left: 3px solid var(--gold); border-radius: 7px; background: #f8f9fa; color: var(--muted); font-size: 12px; }
     .priority-list { display: grid; gap: 10px; }
     .priority-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, .46fr); align-items: center; gap: 15px; padding: 14px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
     .priority-item p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
@@ -181,6 +187,7 @@
       .step-labels { gap: 4px; }
       .step-labels li { padding: 4px 7px; font-size: 10px; }
       .initiative-fields { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .initiative-name textarea { min-height: 66px; }
       .priority-item { grid-template-columns: 1fr; gap: 9px; }
       .inline-cta { align-items: flex-start; flex-direction: column; }
       .summary-meta { grid-template-columns: 1fr; }
@@ -189,10 +196,10 @@
     }
     @media (max-width: 390px) {
       .matrix-wrap { grid-template-columns: 22px minmax(0,1fr); gap: 6px; }
-      .matrix-grid { gap: 6px; grid-template-rows: repeat(2, minmax(132px,auto)); }
-      .quadrant { padding: 9px; }
+      .matrix-grid { gap: 7px; grid-template-rows: repeat(2, minmax(150px,auto)); }
+      .quadrant { min-height: 150px; padding: 10px; }
       .quadrant-title { font-size: 11px; }
-      .chip { padding: 4px 6px; font-size: 10px; }
+      .chip { padding: 5px 7px; font-size: 11px; }
       .step-actions { align-items: stretch; flex-direction: column-reverse; }
       .step-actions > *, .action-right > * { width: 100%; }
       .action-right { width: 100%; }
@@ -224,7 +231,7 @@
   <main id="main" tabindex="-1">
     <div class="privacy-note" id="privacy-note" role="note">
       <span class="privacy-dot" aria-hidden="true"></span>
-      <div><strong>Ambiente demonstrativo com dados fictícios.</strong> Não informe dados pessoais, confidenciais ou reais da sua organização. O que você digitar permanece apenas nesta aba, não é enviado a um servidor e será apagado ao atualizar ou fechar a página.</div>
+      <div><strong>Demo com exemplos fictícios.</strong> Não informe dados pessoais, confidenciais ou reais. As respostas ficam apenas nesta aba, não são enviadas a servidor e somem ao atualizar ou fechar. <a href="privacidade.html">Detalhes de privacidade</a>.</div>
     </div>
     <div id="app" aria-live="polite"></div>
   </main>
@@ -234,7 +241,7 @@
       <nav class="footer-links" aria-label="Links institucionais">
         <a href="https://institucional.eumaisempresa.com.br/faleconosco/" target="_blank" rel="noopener noreferrer">Fale Conosco</a>
         <a href="https://institucional.eumaisempresa.com.br/nucleos/" target="_blank" rel="noopener noreferrer">Conhecer frentes EU⁺</a>
-        <a href="#privacy-note">Privacidade da demonstração</a>
+        <a href="privacidade.html">Privacidade da demonstração</a>
       </nav>
     </div>
   </footer>
@@ -245,93 +252,93 @@
       executivo: {
         title: 'Executivo', audience: 'Para direção, governança e escolhas de portfólio.',
         hook: 'Conecte direção estratégica a decisões e prioridades que cabem no ciclo.',
-        objective: 'Alinhar as prioridades estratégicas do ciclo', bottleneck: 'Decisões importantes ainda dependem demais do fundador',
-        objectives: ['Alinhar as prioridades estratégicas do ciclo','Reforçar governança e clareza decisória','Preparar a sucessão e a continuidade','Revisar prioridades do portfólio'],
-        bottlenecks: ['Decisões importantes ainda dependem demais do fundador','Indicadores chegam tarde para apoiar as decisões','Prioridades competem por recursos e atenção','A sucessão de posições críticas ainda não está estruturada'],
+        objective: 'Alinhar prioridades do ciclo', bottleneck: 'Decisões concentradas no fundador',
+        objectives: ['Alinhar prioridades do ciclo','Clarear governança e decisões','Preparar sucessão e continuidade','Rever prioridades do portfólio'],
+        bottlenecks: ['Decisões concentradas no fundador','Indicadores chegam tarde','Prioridades disputam recursos','Sucessão crítica indefinida'],
         swot: { 'Forças': 'Conhecimento profundo dos clientes\nBoa reputação no segmento', 'Fraquezas': 'Decisões concentradas na liderança\nIndicadores consolidados com atraso', 'Oportunidades': 'Desenvolver novas lideranças internas\nRevisar o portfólio de serviços', 'Ameaças': 'Perda de conhecimento em posições-chave\nMudanças rápidas nas exigências do mercado' },
-        roles: ['Diretoria','Liderança executiva','Comitê de governança','Responsável pela iniciativa'],
+        roles: ['Diretoria','Liderança','Comitê','Responsável'],
         initiatives: [
           { name: 'Definir agenda trimestral de decisões de portfólio', impact: 5, effort: 3, urgency: 5, owner: 'Diretoria', indicator: 'Decisões do ciclo registradas e revisadas', first: 'Reunir as decisões pendentes e indicar um responsável por cada uma.' },
-          { name: 'Mapear posições críticas e plano de continuidade', impact: 5, effort: 4, urgency: 4, owner: 'Liderança executiva', indicator: 'Posições críticas com sucessor ou contingência definidos', first: 'Listar as posições críticas e os riscos de continuidade associados.' },
-          { name: 'Estabelecer painel executivo com indicadores-chave', impact: 4, effort: 3, urgency: 3, owner: 'Comitê de governança', indicator: 'Indicadores-chave revistos na cadência acordada', first: 'Escolher poucos indicadores que apoiem as decisões do ciclo.' }
+          { name: 'Mapear posições críticas e plano de continuidade', impact: 5, effort: 4, urgency: 4, owner: 'Liderança', indicator: 'Posições críticas com sucessor ou contingência definidos', first: 'Listar as posições críticas e os riscos de continuidade associados.' },
+          { name: 'Estabelecer painel executivo com indicadores-chave', impact: 4, effort: 3, urgency: 3, owner: 'Comitê', indicator: 'Indicadores-chave revistos na cadência acordada', first: 'Escolher poucos indicadores que apoiem as decisões do ciclo.' }
         ]
       },
       negocio: {
         title: 'Negócio', audience: 'Para crescimento, margem, caixa e operação.',
         hook: 'Encontre o gargalo que merece atenção e transforme a leitura do negócio em ação.',
-        objective: 'Melhorar a previsibilidade da operação nos próximos 90 dias', bottleneck: 'Vendas concentradas em poucos clientes',
-        objectives: ['Melhorar a previsibilidade da operação nos próximos 90 dias','Recuperar margem sem perder qualidade de atendimento','Reduzir gargalos de estoque e entrega','Organizar a rotina comercial e a carteira'],
-        bottlenecks: ['Vendas concentradas em poucos clientes','Rupturas e reposição irregular de itens importantes','Caixa apertado e pouca previsibilidade de recebimentos','Equipe sem cadência consistente de acompanhamento'],
+        objective: 'Prever melhor a operação em 90 dias', bottleneck: 'Vendas concentradas em poucos clientes',
+        objectives: ['Prever melhor a operação em 90 dias','Recuperar margem e preservar atendimento','Reduzir rupturas e atrasos','Organizar a rotina comercial'],
+        bottlenecks: ['Vendas concentradas em poucos clientes','Rupturas e reposição irregular','Caixa apertado e recebimentos incertos','Acompanhamento irregular da equipe'],
         swot: { 'Forças': 'Conhecimento próximo da clientela\nEquipe com experiência na operação', 'Fraquezas': 'Vendas concentradas em poucos clientes\nReposição baseada em urgências', 'Oportunidades': 'Reativar clientes inativos da região\nOrganizar ofertas por necessidade do cliente', 'Ameaças': 'Concorrência com forte pressão por preço\nOscilação no prazo de recebimento' },
-        roles: ['Responsável pelo negócio','Liderança comercial','Responsável pela operação','Responsável financeiro'],
+        roles: ['Negócio','Comercial','Operação','Financeiro'],
         initiatives: [
-          { name: 'Criar rotina de contato com clientes inativos', impact: 4, effort: 2, urgency: 5, owner: 'Liderança comercial', indicator: 'Clientes reativados por ciclo', first: 'Definir um critério simples para selecionar clientes a contatar.' },
-          { name: 'Revisar itens com maior risco de ruptura', impact: 5, effort: 3, urgency: 4, owner: 'Responsável pela operação', indicator: 'Itens críticos com reposição e responsável definidos', first: 'Listar itens recorrentes e conferir disponibilidade atual.' },
-          { name: 'Organizar previsão semanal de caixa', impact: 5, effort: 3, urgency: 5, owner: 'Responsável financeiro', indicator: 'Previsão atualizada e revisada semanalmente', first: 'Reunir recebimentos e compromissos previstos para as próximas semanas.' }
+          { name: 'Criar rotina de contato com clientes inativos', impact: 4, effort: 2, urgency: 5, owner: 'Comercial', indicator: 'Clientes reativados por ciclo', first: 'Definir um critério simples para selecionar clientes a contatar.' },
+          { name: 'Revisar itens com maior risco de ruptura', impact: 5, effort: 3, urgency: 4, owner: 'Operação', indicator: 'Itens críticos com reposição e responsável definidos', first: 'Listar itens recorrentes e conferir disponibilidade atual.' },
+          { name: 'Organizar previsão semanal de caixa', impact: 5, effort: 3, urgency: 5, owner: 'Financeiro', indicator: 'Previsão atualizada e revisada semanalmente', first: 'Reunir recebimentos e compromissos previstos para as próximas semanas.' }
         ]
       },
       gestor: {
         title: 'Gestor', audience: 'Para metas da equipe, cadência e execução.',
         hook: 'Dê clareza às prioridades da equipe e crie uma rotina leve de acompanhamento.',
-        objective: 'Aumentar a consistência de execução da equipe', bottleneck: 'Acompanhamento irregular das metas e acordos',
-        objectives: ['Aumentar a consistência de execução da equipe','Reduzir retrabalho e conflitos de prioridade','Tornar o acompanhamento das metas mais útil','Clarificar papéis e responsabilidades do ciclo'],
-        bottlenecks: ['Acompanhamento irregular das metas e acordos','Retrabalho entre etapas da rotina comercial','Muitas prioridades concorrentes na semana','Indicadores existem, mas não orientam a conversa da equipe'],
+        objective: 'Executar metas com mais consistência', bottleneck: 'Metas e acordos sem revisão regular',
+        objectives: ['Executar metas com mais consistência','Reduzir retrabalho e conflitos','Tornar o acompanhamento mais útil','Clarificar papéis no ciclo'],
+        bottlenecks: ['Metas e acordos sem revisão regular','Retrabalho na rotina comercial','Prioridades demais na semana','Indicadores não orientam conversas'],
         swot: { 'Forças': 'Equipe conhece bem os clientes\nMetas principais já estão definidas', 'Fraquezas': 'Revisões de progresso acontecem sem cadência\nAcordos ficam dispersos', 'Oportunidades': 'Adotar reuniões curtas com pauta fixa\nCompartilhar práticas que funcionam', 'Ameaças': 'Mudanças de prioridade interrompem o trabalho\nRetrabalho reduz tempo para atender clientes' },
-        roles: ['Gestor da equipe','Líder comercial','Responsável pela operação','Pessoa responsável pela rotina'],
+        roles: ['Gestor','Comercial','Operação','Rotina'],
         initiatives: [
-          { name: 'Instituir conversa semanal de metas e obstáculos', impact: 5, effort: 2, urgency: 5, owner: 'Gestor da equipe', indicator: 'Acordos semanais revisados na cadência combinada', first: 'Reservar um horário curto e definir três perguntas de acompanhamento.' },
-          { name: 'Mapear uma etapa com retrabalho recorrente', impact: 4, effort: 3, urgency: 4, owner: 'Responsável pela operação', indicator: 'Causas de retrabalho priorizadas e ação definida', first: 'Escolher uma etapa e reunir exemplos recentes para entender a causa.' },
-          { name: 'Clarificar responsáveis por cada meta do ciclo', impact: 4, effort: 2, urgency: 3, owner: 'Gestor da equipe', indicator: 'Metas com responsável e próximo passo visíveis', first: 'Revisar as metas em andamento e confirmar um responsável por meta.' }
+          { name: 'Instituir conversa semanal de metas e obstáculos', impact: 5, effort: 2, urgency: 5, owner: 'Gestor', indicator: 'Acordos semanais revisados na cadência combinada', first: 'Reservar um horário curto e definir três perguntas de acompanhamento.' },
+          { name: 'Mapear uma etapa com retrabalho recorrente', impact: 4, effort: 3, urgency: 4, owner: 'Operação', indicator: 'Causas de retrabalho priorizadas e ação definida', first: 'Escolher uma etapa e reunir exemplos recentes para entender a causa.' },
+          { name: 'Clarificar responsáveis por cada meta do ciclo', impact: 4, effort: 2, urgency: 3, owner: 'Gestor', indicator: 'Metas com responsável e próximo passo visíveis', first: 'Revisar as metas em andamento e confirmar um responsável por meta.' }
         ]
       },
       empreender: {
         title: 'Empreender', audience: 'Para validar proposta, cliente e próximos experimentos.',
         hook: 'Saia de uma hipótese ampla para conversas, testes e aprendizados concretos.',
-        objective: 'Validar uma proposta de valor com clientes potenciais', bottleneck: 'A proposta ainda atende perfis de cliente muito diferentes',
-        objectives: ['Validar uma proposta de valor com clientes potenciais','Encontrar um canal inicial de aquisição','Organizar os primeiros experimentos de venda','Entender melhor o problema do cliente'],
-        bottlenecks: ['A proposta ainda atende perfis de cliente muito diferentes','Poucas conversas com clientes potenciais','Canal de aquisição inicial ainda incerto','Primeiras vendas não seguem um processo repetível'],
+        objective: 'Validar proposta com clientes', bottleneck: 'Proposta ampla para perfis distintos',
+        objectives: ['Validar proposta com clientes','Encontrar canal inicial de aquisição','Organizar primeiros testes de venda','Entender melhor a dor do cliente'],
+        bottlenecks: ['Proposta ampla para perfis distintos','Poucas conversas com potenciais clientes','Canal inicial ainda incerto','Vendas sem processo repetível'],
         swot: { 'Forças': 'Conhecimento direto do problema que motivou a ideia\nFlexibilidade para testar alternativas', 'Fraquezas': 'Proposta ainda ampla para diferentes perfis\nPoucos registros de conversas com clientes', 'Oportunidades': 'Entrevistar pessoas com o problema observado\nTestar uma oferta piloto de escopo pequeno', 'Ameaças': 'Investir tempo antes de validar disposição de compra\nDificuldade de alcançar o público inicial' },
-        roles: ['Pessoa fundadora','Responsável por entrevistas','Responsável por vendas','Pessoa responsável pelo experimento'],
+        roles: ['Fundação','Entrevistas','Vendas','Experimento'],
         initiatives: [
-          { name: 'Conversar com pessoas do perfil de cliente escolhido', impact: 5, effort: 2, urgency: 5, owner: 'Responsável por entrevistas', indicator: 'Conversas concluídas e aprendizados registrados', first: 'Definir um perfil prioritário e preparar perguntas abertas sobre o problema.' },
-          { name: 'Testar uma oferta piloto com escopo definido', impact: 5, effort: 3, urgency: 4, owner: 'Pessoa fundadora', indicator: 'Respostas e sinais de interesse na oferta piloto', first: 'Descrever a oferta em uma frase e definir a menor entrega testável.' },
-          { name: 'Comparar dois canais de acesso ao público inicial', impact: 4, effort: 3, urgency: 3, owner: 'Responsável por vendas', indicator: 'Conversas iniciadas por canal testado', first: 'Selecionar dois canais acessíveis e combinar um teste pequeno em cada um.' }
+          { name: 'Conversar com pessoas do perfil de cliente escolhido', impact: 5, effort: 2, urgency: 5, owner: 'Entrevistas', indicator: 'Conversas concluídas e aprendizados registrados', first: 'Definir um perfil prioritário e preparar perguntas abertas sobre o problema.' },
+          { name: 'Testar uma oferta piloto com escopo definido', impact: 5, effort: 3, urgency: 4, owner: 'Fundação', indicator: 'Respostas e sinais de interesse na oferta piloto', first: 'Descrever a oferta em uma frase e definir a menor entrega testável.' },
+          { name: 'Comparar dois canais de acesso ao público inicial', impact: 4, effort: 3, urgency: 3, owner: 'Vendas', indicator: 'Conversas iniciadas por canal testado', first: 'Selecionar dois canais acessíveis e combinar um teste pequeno em cada um.' }
         ]
       },
       vida: {
         title: 'Vida', audience: 'Para desenvolvimento pessoal e escolhas importantes, no seu tempo.',
         hook: 'Transforme aspirações pessoais em um PDI de vida para os próximos cinco anos.',
-        objective: 'Construir um plano de desenvolvimento pessoal para os próximos cinco anos',
+        objective: 'Definir um PDI de vida para cinco anos',
         bottleneck: 'Tenho objetivos importantes, mas ainda sem etapas e ritmo definidos',
         horizon: '5 anos', horizonHint: 'Horizonte fixo de cinco anos, organizado em marcos anuais. Escolha apenas o que fizer sentido para você.',
         objectiveLabel: 'Objetivo de vida para os próximos cinco anos', bottleneckLabel: 'Principal desafio percebido',
-        objectives: ['Construir um plano de desenvolvimento pessoal para os próximos cinco anos','Avançar em formação ou crescimento profissional','Organizar metas de bem-estar, rotina e desenvolvimento','Planejar objetivos pessoais por etapas anuais'],
-        bottlenecks: ['Tenho objetivos importantes, mas ainda sem etapas e ritmo definidos','É difícil conciliar desenvolvimento pessoal e rotina atual','Ainda estou explorando quais prioridades fazem sentido','Preciso transformar um objetivo amplo em passos menores'],
+        objectives: ['Definir um PDI de vida para cinco anos','Avançar em formação e carreira','Cuidar de bem-estar e desenvolvimento','Organizar objetivos por ano'],
+        bottlenecks: ['Objetivos sem etapas ou ritmo definidos','Difícil conciliar metas e rotina atual','Ainda estou explorando prioridades','Preciso dividir um objetivo em passos'],
         swot: { 'Forças': 'Curiosidade e disposição para aprender\nRede de apoio disponível', 'Fraquezas': 'Objetivos ainda amplos, sem etapas anuais\nPouco tempo reservado para desenvolvimento', 'Oportunidades': 'Cursos, formação aberta e novas experiências\nRevisar prioridades a cada ano', 'Ameaças': 'Mudanças de rotina ou recursos disponíveis\nAcumular metas sem considerar energia e contexto' },
-        roles: ['Eu, como responsável pelo meu plano','Pessoa de apoio escolhida por mim','Mentor ou orientador (opcional)'],
+        roles: ['Eu','Pessoa de apoio','Mentor/a (opcional)'],
         initiatives: [
-          { name: 'Escolher uma formação ou curso alinhado ao próximo passo', impact: 5, effort: 3, urgency: 3, owner: 'Eu, como responsável pelo meu plano', indicator: 'Etapa de formação concluída ou avanço registrado', first: 'Pesquisar opções de formação aberta e definir um primeiro passo viável.', domain: 'Aprendizagem e carreira', targetYear: 'Ano 1' },
-          { name: 'Desenvolver uma competência para crescer profissionalmente', impact: 5, effort: 3, urgency: 4, owner: 'Eu, como responsável pelo meu plano', indicator: 'Competência praticada e evolução revista a cada semestre', first: 'Escolher uma competência e identificar uma situação para praticá-la.', domain: 'Aprendizagem e carreira', targetYear: 'Ano 2' },
-          { name: 'Planejar uma meta de mobilidade ou moradia, se fizer sentido', impact: 4, effort: 4, urgency: 2, owner: 'Eu, como responsável pelo meu plano', indicator: 'Próxima etapa definida e revista anualmente', first: 'Listar possibilidades e condições necessárias, sem compromisso antecipado.', domain: 'Autonomia e projetos pessoais', targetYear: 'Ano 3' },
-          { name: 'Revisar objetivos de relações e família, se forem importantes para mim', impact: 4, effort: 3, urgency: 2, owner: 'Eu, como responsável pelo meu plano', indicator: 'Prioridades pessoais revistas com autonomia', first: 'Refletir sobre o que desejo para minhas relações, sem assumir um roteiro único.', domain: 'Relações e família (opcional)', targetYear: 'Ano 4' }
+          { name: 'Escolher uma formação ou curso alinhado ao próximo passo', impact: 5, effort: 3, urgency: 3, owner: 'Eu', indicator: 'Etapa de formação concluída ou avanço registrado', first: 'Pesquisar opções de formação aberta e definir um primeiro passo viável.', domain: 'Formação/carreira', targetYear: 'Ano 1' },
+          { name: 'Desenvolver uma competência para crescer profissionalmente', impact: 5, effort: 3, urgency: 4, owner: 'Eu', indicator: 'Competência praticada e evolução revista a cada semestre', first: 'Escolher uma competência e identificar uma situação para praticá-la.', domain: 'Formação/carreira', targetYear: 'Ano 2' },
+          { name: 'Planejar uma meta de habilitação, mobilidade ou moradia', impact: 4, effort: 4, urgency: 2, owner: 'Eu', indicator: 'Próxima etapa definida e revista anualmente', first: 'Listar possibilidades e condições necessárias, sem compromisso antecipado.', domain: 'Mobilidade', targetYear: 'Ano 3' },
+          { name: 'Revisar objetivos de relações e família, se forem importantes para mim', impact: 4, effort: 3, urgency: 2, owner: 'Eu', indicator: 'Prioridades pessoais revistas com autonomia', first: 'Refletir sobre o que desejo para minhas relações, sem assumir um roteiro único.', domain: 'Família (opcional)', targetYear: 'Ano 4' }
         ]
       },
       missao: {
         title: 'Missão', audience: 'Para planejar iniciativas de alcance, projetos e presença em novos territórios.',
         hook: 'Planeje como ampliar o alcance de projetos e chegar a mais pessoas e cidades.',
-        objective: 'Ampliar o alcance de projetos ao longo dos próximos 12 meses',
+        objective: 'Ampliar projetos e alcance em 12 meses',
         bottleneck: 'As iniciativas ainda não têm metas de alcance e revisões regulares',
         horizon: '12 meses', horizonHint: 'Horizonte fixo de 12 meses, com revisões a cada 90 dias para aprender e ajustar as ações.',
         objectiveLabel: 'Objetivo de alcance para os próximos 12 meses', bottleneckLabel: 'Principal desafio percebido',
-        objectives: ['Ampliar o alcance de projetos ao longo dos próximos 12 meses','Levar uma iniciativa a novas cidades de forma sustentável','Fortalecer projetos sociais, educacionais ou de evangelismo','Organizar uma cadência de revisão e aprendizagem de alcance'],
-        bottlenecks: ['As iniciativas ainda não têm metas de alcance e revisões regulares','A atuação está concentrada em poucos territórios','É difícil manter continuidade entre as ações','Faltam indicadores agregados para orientar decisões'],
+        objectives: ['Ampliar projetos e alcance em 12 meses','Levar uma iniciativa a novas cidades','Fortalecer projetos sociais e evangelismo','Revisar e aprender a cada 90 dias'],
+        bottlenecks: ['Metas de alcance sem revisão regular','Atuação concentrada em poucos locais','Ações sem continuidade definida','Faltam totais para orientar decisões'],
         swot: { 'Forças': 'Experiência em ações comunitárias e educativas\nParcerias locais interessadas em colaborar', 'Fraquezas': 'Acompanhamento de alcance ainda irregular\nContinuidade depende de poucas iniciativas', 'Oportunidades': 'Desenvolver projetos sociais e educacionais em novos territórios\nCriar ciclos de aprendizagem a cada 90 dias', 'Ameaças': 'Recursos e disponibilidade podem variar\nExpandir sem estrutura pode comprometer continuidade' },
-        roles: ['Coordenação do projeto','Equipe de mobilização','Responsável por parcerias','Equipe de acompanhamento'],
+        roles: ['Coordenação','Mobilização','Parcerias','Acompanhamento'],
         initiatives: [
-          { name: 'Realizar ciclo de assistência social em território prioritário', impact: 5, effort: 3, urgency: 5, owner: 'Coordenação do projeto', indicator: 'Atendimentos agregados realizados e ciclos concluídos', first: 'Definir escopo, capacidade e critérios agregados de acompanhamento.', projectType: 'Assistência social', targetPeople: 120, targetCities: 1 },
-          { name: 'Levar atividade educacional a uma nova cidade', impact: 5, effort: 4, urgency: 4, owner: 'Responsável por parcerias', indicator: 'Participações agregadas e atividades concluídas por localidade', first: 'Mapear parceiros potenciais e validar condições para uma atividade piloto.', projectType: 'Educação', targetPeople: 80, targetCities: 1 },
-          { name: 'Organizar ações de evangelismo com continuidade trimestral', impact: 4, effort: 3, urgency: 4, owner: 'Equipe de mobilização', indicator: 'Ações realizadas e alcance agregado por ciclo de 90 dias', first: 'Escolher uma cadência inicial e combinar como registrar totais sem identificar pessoas.', projectType: 'Evangelismo', targetPeople: 100, targetCities: 2 },
-          { name: 'Preparar voluntários para ampliar a capacidade dos projetos', impact: 4, effort: 3, urgency: 3, owner: 'Equipe de acompanhamento', indicator: 'Voluntários preparados e ações apoiadas por ciclo', first: 'Identificar competências necessárias e desenhar uma formação introdutória.', projectType: 'Formação de voluntários', targetPeople: 20, targetCities: 1 }
+          { name: 'Realizar ciclo de assistência social em território prioritário', impact: 5, effort: 3, urgency: 5, owner: 'Coordenação', indicator: 'Atendimentos agregados realizados e ciclos concluídos', first: 'Definir escopo, capacidade e critérios agregados de acompanhamento.', projectType: 'Assistência social', targetPeople: 120, targetCities: 1 },
+          { name: 'Levar atividade educacional a uma nova cidade', impact: 5, effort: 4, urgency: 4, owner: 'Parcerias', indicator: 'Participações agregadas e atividades concluídas por localidade', first: 'Mapear parceiros potenciais e validar condições para uma atividade piloto.', projectType: 'Educação', targetPeople: 80, targetCities: 1 },
+          { name: 'Organizar ações de evangelismo com continuidade trimestral', impact: 4, effort: 3, urgency: 4, owner: 'Mobilização', indicator: 'Ações realizadas e alcance agregado por ciclo de 90 dias', first: 'Escolher uma cadência inicial e combinar como registrar totais sem identificar pessoas.', projectType: 'Evangelismo', targetPeople: 100, targetCities: 2 },
+          { name: 'Preparar voluntários para ampliar a capacidade dos projetos', impact: 4, effort: 3, urgency: 3, owner: 'Acompanhamento', indicator: 'Voluntários preparados e ações apoiadas por ciclo', first: 'Identificar competências necessárias e desenhar uma formação introdutória.', projectType: 'Voluntariado', targetPeople: 20, targetCities: 1 }
         ]
       }
     };
@@ -485,18 +492,18 @@
         <div class="swot-grid">${SWOT_KEYS.map(key=>`<div class="swot-card"><label for="swot-${slug(key)}">${esc(key)}</label><p class="swot-example">${esc(guidance[key])}</p><textarea id="swot-${slug(key)}" aria-describedby="hint-${slug(key)}">${esc(state.swot[key])}</textarea><p class="hint" id="hint-${slug(key)}">Um item por linha. Você pode editar ou remover exemplos.</p></div>`).join('')}</div></section>
         <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><button class="button" type="button" data-action="next">Definir iniciativas</button></div>`;
     }
-    function scoreSelect(name, value) {
-      return `<select data-field="${name}" aria-label="${name === 'impact' ? 'Impacto' : name === 'effort' ? 'Esforço' : 'Urgência'}">${[1,2,3,4,5].map(n=>`<option value="${n}"${Number(value) === n ? ' selected' : ''}>${n} · ${['muito baixo','baixo','médio','alto','muito alto'][n-1]}</option>`).join('')}</select>`;
+    function scoreSelect(name, value, id) {
+      return `<select id="${esc(id)}" data-field="${name}" aria-label="${name === 'impact' ? 'Impacto' : name === 'effort' ? 'Esforço' : 'Urgência'}">${[1,2,3,4,5].map(n=>`<option value="${n}"${Number(value) === n ? ' selected' : ''}>${n} · ${['muito baixo','baixo','médio','alto','muito alto'][n-1]}</option>`).join('')}</select>`;
     }
     function initiativeCard(item, index) {
       const mode = MODES[state.mode];
       const modeFields = state.mode === 'vida'
-        ? `<div><label for="domain-${esc(item.id)}">Área de desenvolvimento</label><select id="domain-${esc(item.id)}" data-field="domain">${['Aprendizagem e carreira','Bem-estar e hábitos','Mobilidade e habilitação','Moradia e autonomia','Relações e família (opcional)','Outra prioridade pessoal'].map(value=>`<option${value === item.domain ? ' selected' : ''}>${esc(value)}</option>`).join('')}</select></div><div><label for="target-year-${esc(item.id)}">Marco desejado</label><select id="target-year-${esc(item.id)}" data-field="targetYear">${['Ano 1','Ano 2','Ano 3','Ano 4','Ano 5'].map(value=>`<option${value === item.targetYear ? ' selected' : ''}>${value}</option>`).join('')}</select></div>`
+        ? `<div><label for="domain-${esc(item.id)}">Área de desenvolvimento</label><select id="domain-${esc(item.id)}" data-field="domain">${['Formação/carreira','Bem-estar/hábitos','Habilitação','Mobilidade','Moradia/autonomia','Família (opcional)','Outra prioridade'].map(value=>`<option${value === item.domain ? ' selected' : ''}>${esc(value)}</option>`).join('')}</select></div><div><label for="target-year-${esc(item.id)}">Marco desejado</label><select id="target-year-${esc(item.id)}" data-field="targetYear">${['Ano 1','Ano 2','Ano 3','Ano 4','Ano 5'].map(value=>`<option${value === item.targetYear ? ' selected' : ''}>${value}</option>`).join('')}</select></div>`
         : state.mode === 'missao'
-          ? `<div><label for="project-type-${esc(item.id)}">Tipo de projeto</label><select id="project-type-${esc(item.id)}" data-field="projectType">${['Assistência social','Educação','Evangelismo','Formação de voluntários','Outro projeto'].map(value=>`<option${value === item.projectType ? ' selected' : ''}>${esc(value)}</option>`).join('')}</select></div><div><label for="people-${esc(item.id)}">Pessoas (meta agregada)</label><input id="people-${esc(item.id)}" type="number" min="0" max="1000000" step="1" data-field="targetPeople" value="${esc(item.targetPeople ?? 0)}"></div><div><label for="cities-${esc(item.id)}">Cidades (meta)</label><input id="cities-${esc(item.id)}" type="number" min="0" max="10000" step="1" data-field="targetCities" value="${esc(item.targetCities ?? 0)}"></div>`
+          ? `<div><label for="project-type-${esc(item.id)}">Tipo de projeto</label><select id="project-type-${esc(item.id)}" data-field="projectType">${['Assistência social','Educação','Evangelismo','Voluntariado','Outro projeto'].map(value=>`<option${value === item.projectType ? ' selected' : ''}>${esc(value)}</option>`).join('')}</select></div><div><label for="people-${esc(item.id)}">Pessoas (meta agregada)</label><input id="people-${esc(item.id)}" type="number" min="0" max="1000000" step="1" data-field="targetPeople" value="${esc(item.targetPeople ?? 0)}"></div><div><label for="cities-${esc(item.id)}">Cidades (meta)</label><input id="cities-${esc(item.id)}" type="number" min="0" max="10000" step="1" data-field="targetCities" value="${esc(item.targetCities ?? 0)}"></div>`
           : '';
-      return `<article class="initiative-card" data-id="${esc(item.id)}"><div class="initiative-head"><h3 class="initiative-name"><span class="initiative-number">${index + 1}</span><input type="text" data-field="name" aria-label="Nome da iniciativa ${index + 1}" value="${esc(item.name)}" maxlength="120"></h3><button type="button" class="remove-button" data-remove="${esc(item.id)}" aria-label="Remover ${esc(item.name)}">Remover</button></div>
-        <div class="initiative-fields"><div><label>Impacto (1 a 5)</label>${scoreSelect('impact',item.impact)}</div><div><label>Esforço (1 a 5)</label>${scoreSelect('effort',item.effort)}</div><div><label>Urgência (1 a 5)</label>${scoreSelect('urgency',item.urgency)}</div><div><label for="owner-${esc(item.id)}">${state.mode === 'vida' ? 'Apoio sugerido' : 'Responsável sugerido'}</label><select id="owner-${esc(item.id)}" data-field="owner">${mode.roles.map(role=>`<option${role === item.owner ? ' selected' : ''}>${esc(role)}</option>`).join('')}</select></div>${modeFields}
+      return `<article class="initiative-card" data-id="${esc(item.id)}"><div class="initiative-head"><div class="initiative-name"><span class="initiative-number" aria-hidden="true">${index + 1}</span><label class="sr-only" for="name-${esc(item.id)}">Nome da iniciativa ${index + 1}</label><textarea id="name-${esc(item.id)}" data-field="name" rows="2" aria-label="Nome da iniciativa ${index + 1}" maxlength="120">${esc(item.name)}</textarea></div><button type="button" class="remove-button" data-remove="${esc(item.id)}" aria-label="Remover ${esc(item.name)}">Remover</button></div>
+        <div class="initiative-fields"><div><label for="impact-${esc(item.id)}">Impacto (1 a 5)</label>${scoreSelect('impact',item.impact,`impact-${item.id}`)}</div><div><label for="effort-${esc(item.id)}">Esforço (1 a 5)</label>${scoreSelect('effort',item.effort,`effort-${item.id}`)}</div><div><label for="urgency-${esc(item.id)}">Urgência (1 a 5)</label>${scoreSelect('urgency',item.urgency,`urgency-${item.id}`)}</div><div><label for="owner-${esc(item.id)}">${state.mode === 'vida' ? 'Apoio sugerido' : 'Responsável sugerido'}</label><select id="owner-${esc(item.id)}" data-field="owner">${mode.roles.map(role=>`<option${role === item.owner ? ' selected' : ''}>${esc(role)}</option>`).join('')}</select></div>${modeFields}
         <div class="field full"><label for="indicator-${esc(item.id)}">Indicador de sucesso</label><input id="indicator-${esc(item.id)}" type="text" data-field="indicator" value="${esc(item.indicator)}" maxlength="140"></div></div></article>`;
     }
     function initiativesStep() {
@@ -522,12 +529,13 @@
         { key:'bottomLeft', class:'q-monitor', title:'Menor impacto · menor esforço', sub:'Monitorar ou validar' },
         { key:'bottomRight', class:'q-pause', title:'Menor impacto · maior esforço', sub:'Pausar e reavaliar' }
       ];
-      return quadrants.map(item=>`<div class="quadrant ${item.class}" aria-label="${item.title}"><p class="quadrant-title">${item.title}<br><span class="muted" style="font-weight:500">${item.sub}</span></p><div class="chips">${(q[item.key] ?? []).length ? (q[item.key] ?? []).map(initiative=>`<span class="chip" title="${esc(initiative.name)}">${esc(initiative.name)}</span>`).join('') : '<span class="empty-chip">Sem iniciativas neste quadrante</span>'}</div></div>`).join('');
+      return quadrants.map(item=>`<div class="quadrant ${item.class}" role="group" aria-labelledby="quadrant-title-${item.key}"><p class="quadrant-title" id="quadrant-title-${item.key}">${item.title}<br><span class="muted" style="font-weight:500">${item.sub}</span></p><div class="chips">${(q[item.key] ?? []).length ? (q[item.key] ?? []).map(initiative=>`<span class="chip" title="${esc(initiative.name)}">${esc(initiative.name)}</span>`).join('') : '<span class="empty-chip">Sem iniciativas neste quadrante</span>'}</div></div>`).join('');
     }
     function matrixStep() {
       const rows = state.initiatives.map(item=>`<tr><td>${esc(item.name)}</td><td>${item.impact}/5</td><td>${item.effort}/5</td><td>${item.urgency}/5</td><td>${esc(priorityLabel(priorityFor(item)))}</td></tr>`).join('');
       return `<section class="panel" aria-labelledby="matrix-title"><div class="panel-head"><p class="eyebrow">Leitura visual</p><h2 id="matrix-title">Onde cada iniciativa se posiciona?</h2><p>O eixo vertical mostra impacto crescente. O eixo horizontal mostra esforço crescente. A posição é uma leitura inicial, não uma decisão automática.</p></div>
-        <div class="matrix-wrap"><div class="matrix-y" aria-hidden="true">Impacto · menor para maior</div><div class="matrix-area"><div class="matrix-grid" role="img" aria-label="Matriz de impacto e esforço com iniciativas distribuídas por quadrantes">${quadrantCards()}</div><div class="matrix-x"><span>Menor esforço</span><strong>Esforço</strong><span>Maior esforço</span></div></div></div>
+        <div class="matrix-wrap"><div class="matrix-y" aria-hidden="true">Impacto · menor para maior</div><div class="matrix-area"><div class="matrix-grid" role="group" aria-label="Matriz de impacto e esforço">${quadrantCards()}</div><div class="matrix-x"><span>Menor esforço</span><strong>Esforço</strong><span>Maior esforço</span></div></div></div>
+        <p class="matrix-legend" id="matrix-legend"><strong>Como ler:</strong> o impacto cresce de baixo para cima; o esforço cresce da esquerda para a direita. No alto à esquerda estão iniciativas de alto impacto e menor esforço; no alto à direita, alto impacto e maior esforço. A matriz apoia a conversa, não decide por você.</p>
         <div class="summary-table-wrap" style="margin-top:22px"><table class="summary-table"><thead><tr><th>Iniciativa</th><th>Impacto</th><th>Esforço</th><th>Urgência</th><th>Leitura inicial</th></tr></thead><tbody>${rows}</tbody></table></div>
         <div class="inline-cta"><p>Quer transformar prioridades em um plano acompanhado no seu contexto?</p><a class="button small-button" href="${CONTACT_URL}" target="_blank" rel="noopener noreferrer">Saiba mais</a></div></section>
         <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><button class="button" type="button" data-action="next">Revisar prioridades</button></div>`;
@@ -627,7 +635,7 @@
         syncCurrentInputs(); const input = $('#new-initiative'); const name = input?.value.trim();
         if (!name) { input?.focus(); return; }
         const mode = MODES[state.mode];
-        state.initiatives.push({ id:makeId(), name, impact:3, effort:3, urgency:3, owner:mode.roles[0], indicator:'', first:'Definir a primeira ação observável e quem fará o acompanhamento.', priority:'', deadline:state.mode === 'vida' ? 'Ano 1' : state.mode === 'missao' ? '90 dias' : '30 dias', ...(state.mode === 'vida' ? { domain:'Outra prioridade pessoal', targetYear:'Ano 1' } : {}), ...(state.mode === 'missao' ? { projectType:'Outro projeto', targetPeople:0, targetCities:0 } : {}) });
+        state.initiatives.push({ id:makeId(), name, impact:3, effort:3, urgency:3, owner:mode.roles[0], indicator:'', first:'Definir a primeira ação observável e quem fará o acompanhamento.', priority:'', deadline:state.mode === 'vida' ? 'Ano 1' : state.mode === 'missao' ? '90 dias' : '30 dias', ...(state.mode === 'vida' ? { domain:'Outra prioridade', targetYear:'Ano 1' } : {}), ...(state.mode === 'missao' ? { projectType:'Outro projeto', targetPeople:0, targetCities:0 } : {}) });
         render(); const last = $('.initiative-card:last-of-type [data-field="name"]'); last?.focus();
       });
       $('#share-button')?.addEventListener('click',shareSummary);
@@ -639,6 +647,10 @@
           const item = state.initiatives.find(entry=>entry.id === card.dataset.id); if (!item) return;
           item[field] = ['impact','effort','urgency','targetPeople','targetCities'].includes(field) ? Number(event.target.value) : event.target.value;
         };
+        $$('.initiative-name textarea').forEach(field=>{
+          const fit = () => { field.style.height = 'auto'; field.style.height = `${field.scrollHeight}px`; };
+          fit(); field.addEventListener('input',fit);
+        });
         $$('.initiative-card').forEach(card=>card.addEventListener('input',updateItem));
         $$('.initiative-card').forEach(card=>card.addEventListener('change',updateItem));
       }
