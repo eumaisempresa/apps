@@ -297,6 +297,42 @@
           { name: 'Testar uma oferta piloto com escopo definido', impact: 5, effort: 3, urgency: 4, owner: 'Pessoa fundadora', indicator: 'Respostas e sinais de interesse na oferta piloto', first: 'Descrever a oferta em uma frase e definir a menor entrega testável.' },
           { name: 'Comparar dois canais de acesso ao público inicial', impact: 4, effort: 3, urgency: 3, owner: 'Responsável por vendas', indicator: 'Conversas iniciadas por canal testado', first: 'Selecionar dois canais acessíveis e combinar um teste pequeno em cada um.' }
         ]
+      },
+      vida: {
+        title: 'Vida', audience: 'Para desenvolvimento pessoal e escolhas importantes, no seu tempo.',
+        hook: 'Transforme aspirações pessoais em um PDI de vida para os próximos cinco anos.',
+        objective: 'Construir um plano de desenvolvimento pessoal para os próximos cinco anos',
+        bottleneck: 'Tenho objetivos importantes, mas ainda sem etapas e ritmo definidos',
+        horizon: '5 anos', horizonHint: 'Horizonte fixo de cinco anos, organizado em marcos anuais. Escolha apenas o que fizer sentido para você.',
+        objectiveLabel: 'Objetivo de vida para os próximos cinco anos', bottleneckLabel: 'Principal desafio percebido',
+        objectives: ['Construir um plano de desenvolvimento pessoal para os próximos cinco anos','Avançar em formação ou crescimento profissional','Organizar metas de bem-estar, rotina e desenvolvimento','Planejar objetivos pessoais por etapas anuais'],
+        bottlenecks: ['Tenho objetivos importantes, mas ainda sem etapas e ritmo definidos','É difícil conciliar desenvolvimento pessoal e rotina atual','Ainda estou explorando quais prioridades fazem sentido','Preciso transformar um objetivo amplo em passos menores'],
+        swot: { 'Forças': 'Curiosidade e disposição para aprender\nRede de apoio disponível', 'Fraquezas': 'Objetivos ainda amplos, sem etapas anuais\nPouco tempo reservado para desenvolvimento', 'Oportunidades': 'Cursos, formação aberta e novas experiências\nRevisar prioridades a cada ano', 'Ameaças': 'Mudanças de rotina ou recursos disponíveis\nAcumular metas sem considerar energia e contexto' },
+        roles: ['Eu, como responsável pelo meu plano','Pessoa de apoio escolhida por mim','Mentor ou orientador (opcional)'],
+        initiatives: [
+          { name: 'Escolher uma formação ou curso alinhado ao próximo passo', impact: 5, effort: 3, urgency: 3, owner: 'Eu, como responsável pelo meu plano', indicator: 'Etapa de formação concluída ou avanço registrado', first: 'Pesquisar opções de formação aberta e definir um primeiro passo viável.', domain: 'Aprendizagem e carreira', targetYear: 'Ano 1' },
+          { name: 'Desenvolver uma competência para crescer profissionalmente', impact: 5, effort: 3, urgency: 4, owner: 'Eu, como responsável pelo meu plano', indicator: 'Competência praticada e evolução revista a cada semestre', first: 'Escolher uma competência e identificar uma situação para praticá-la.', domain: 'Aprendizagem e carreira', targetYear: 'Ano 2' },
+          { name: 'Planejar uma meta de mobilidade ou moradia, se fizer sentido', impact: 4, effort: 4, urgency: 2, owner: 'Eu, como responsável pelo meu plano', indicator: 'Próxima etapa definida e revista anualmente', first: 'Listar possibilidades e condições necessárias, sem compromisso antecipado.', domain: 'Autonomia e projetos pessoais', targetYear: 'Ano 3' },
+          { name: 'Revisar objetivos de relações e família, se forem importantes para mim', impact: 4, effort: 3, urgency: 2, owner: 'Eu, como responsável pelo meu plano', indicator: 'Prioridades pessoais revistas com autonomia', first: 'Refletir sobre o que desejo para minhas relações, sem assumir um roteiro único.', domain: 'Relações e família (opcional)', targetYear: 'Ano 4' }
+        ]
+      },
+      missao: {
+        title: 'Missão', audience: 'Para planejar iniciativas de alcance, projetos e presença em novos territórios.',
+        hook: 'Planeje como ampliar o alcance de projetos e chegar a mais pessoas e cidades.',
+        objective: 'Ampliar o alcance de projetos ao longo dos próximos 12 meses',
+        bottleneck: 'As iniciativas ainda não têm metas de alcance e revisões regulares',
+        horizon: '12 meses', horizonHint: 'Horizonte fixo de 12 meses, com revisões a cada 90 dias para aprender e ajustar as ações.',
+        objectiveLabel: 'Objetivo de alcance para os próximos 12 meses', bottleneckLabel: 'Principal desafio percebido',
+        objectives: ['Ampliar o alcance de projetos ao longo dos próximos 12 meses','Levar uma iniciativa a novas cidades de forma sustentável','Fortalecer projetos sociais, educacionais ou de evangelismo','Organizar uma cadência de revisão e aprendizagem de alcance'],
+        bottlenecks: ['As iniciativas ainda não têm metas de alcance e revisões regulares','A atuação está concentrada em poucos territórios','É difícil manter continuidade entre as ações','Faltam indicadores agregados para orientar decisões'],
+        swot: { 'Forças': 'Experiência em ações comunitárias e educativas\nParcerias locais interessadas em colaborar', 'Fraquezas': 'Acompanhamento de alcance ainda irregular\nContinuidade depende de poucas iniciativas', 'Oportunidades': 'Desenvolver projetos sociais e educacionais em novos territórios\nCriar ciclos de aprendizagem a cada 90 dias', 'Ameaças': 'Recursos e disponibilidade podem variar\nExpandir sem estrutura pode comprometer continuidade' },
+        roles: ['Coordenação do projeto','Equipe de mobilização','Responsável por parcerias','Equipe de acompanhamento'],
+        initiatives: [
+          { name: 'Realizar ciclo de assistência social em território prioritário', impact: 5, effort: 3, urgency: 5, owner: 'Coordenação do projeto', indicator: 'Atendimentos agregados realizados e ciclos concluídos', first: 'Definir escopo, capacidade e critérios agregados de acompanhamento.', projectType: 'Assistência social', targetPeople: 120, targetCities: 1 },
+          { name: 'Levar atividade educacional a uma nova cidade', impact: 5, effort: 4, urgency: 4, owner: 'Responsável por parcerias', indicator: 'Participações agregadas e atividades concluídas por localidade', first: 'Mapear parceiros potenciais e validar condições para uma atividade piloto.', projectType: 'Educação', targetPeople: 80, targetCities: 1 },
+          { name: 'Organizar ações de evangelismo com continuidade trimestral', impact: 4, effort: 3, urgency: 4, owner: 'Equipe de mobilização', indicator: 'Ações realizadas e alcance agregado por ciclo de 90 dias', first: 'Escolher uma cadência inicial e combinar como registrar totais sem identificar pessoas.', projectType: 'Evangelismo', targetPeople: 100, targetCities: 2 },
+          { name: 'Preparar voluntários para ampliar a capacidade dos projetos', impact: 4, effort: 3, urgency: 3, owner: 'Equipe de acompanhamento', indicator: 'Voluntários preparados e ações apoiadas por ciclo', first: 'Identificar competências necessárias e desenhar uma formação introdutória.', projectType: 'Formação de voluntários', targetPeople: 20, targetCities: 1 }
+        ]
       }
     };
     const FLOW = ['Contexto','SWOT','Iniciativas','Matriz','Prioridades','Plano','Resumo'];
@@ -322,8 +358,8 @@
 
     function newState(modeKey) {
       const mode = MODES[modeKey];
-      const initiatives = mode.initiatives.map(item => ({ id: makeId(), ...item, priority: '', deadline: '30 dias' }));
-      return { mode: modeKey, objective: mode.objective, bottleneck: mode.bottleneck, horizon: '90 dias', swot: { ...mode.swot }, initiatives, shareStatus: '' };
+      const initiatives = mode.initiatives.map(item => ({ id: makeId(), ...item, priority: '', deadline: item.targetYear || (modeKey === 'missao' ? '90 dias' : '30 dias') }));
+      return { mode: modeKey, objective: mode.objective, bottleneck: mode.bottleneck, horizon: mode.horizon || '90 dias', swot: { ...mode.swot }, initiatives, shareStatus: '' };
     }
     function startFlow(modeKey) {
       if (!validMode(modeKey)) return;
@@ -371,12 +407,10 @@
         for (const item of state.initiatives) {
           const card = $(`[data-id="${item.id}"]`);
           if (!card) continue;
-          item.name = $('[data-field="name"]', card)?.value ?? item.name;
-          item.impact = Number($('[data-field="impact"]', card)?.value ?? item.impact);
-          item.effort = Number($('[data-field="effort"]', card)?.value ?? item.effort);
-          item.urgency = Number($('[data-field="urgency"]', card)?.value ?? item.urgency);
-          item.owner = $('[data-field="owner"]', card)?.value ?? item.owner;
-          item.indicator = $('[data-field="indicator"]', card)?.value ?? item.indicator;
+          for (const field of ['name','impact','effort','urgency','owner','indicator','domain','targetYear','projectType','targetPeople','targetCities']) {
+            const el = $(`[data-field="${field}"]`, card);
+            if (el) item[field] = ['impact','effort','urgency','targetPeople','targetCities'].includes(field) ? Number(el.value) : el.value;
+          }
         }
       }
       if (currentStep === 5) {
@@ -391,6 +425,7 @@
           if (!card) continue;
           item.owner = $('[data-plan-field="owner"]', card)?.value ?? item.owner;
           item.deadline = $('[data-plan-field="deadline"]', card)?.value ?? item.deadline;
+          item.targetYear = $('[data-plan-field="targetYear"]', card)?.value ?? item.targetYear;
           item.indicator = $('[data-plan-field="indicator"]', card)?.value ?? item.indicator;
           item.first = $('[data-plan-field="first"]', card)?.value ?? item.first;
         }
@@ -418,9 +453,9 @@
     function cover() {
       const cards = modeKeys.map(key => `<button class="mode-card" type="button" data-mode="${key}" aria-pressed="${selectedMode === key}"><strong>${esc(MODES[key].title)}</strong><span>${esc(MODES[key].audience)}</span></button>`).join('');
       return `<section class="hero" aria-labelledby="page-title">
-        <div class="hero-copy"><p class="eyebrow">Uma experiência guiada para organizar escolhas</p><h1 id="page-title" tabindex="-1">Planejamento Estratégico</h1><p class="lede">Da leitura do contexto a um próximo passo claro. Explore uma frente, priorize iniciativas e monte um plano simples para o ciclo.</p>
-          <p class="small muted">Para lideranças, negócios em operação, gestores e pessoas empreendedoras. Leva cerca de 5 a 10 minutos. Sem cadastro.</p></div>
-        <aside class="hero-aside"><span class="metric">90 dias</span><h2>Um horizonte para agir</h2><p class="small muted">Você pode ajustar o período ao seu contexto. A demonstração trabalha com exemplos fictícios e não salva respostas.</p></aside>
+        <div class="hero-copy"><p class="eyebrow">Uma experiência guiada para organizar escolhas</p><h1 id="page-title" tabindex="-1">Planejamento Estratégico</h1><p class="lede">Da leitura do contexto a um próximo passo claro. Escolha uma das seis frentes, organize prioridades e monte um plano adequado ao seu horizonte.</p>
+          <p class="small muted">Para lideranças, negócios, equipes, pessoas empreendedoras e quem deseja organizar objetivos pessoais ou projetos de alcance. Leva cerca de 5 a 10 minutos. Sem cadastro.</p></div>
+        <aside class="hero-aside"><span class="metric">6 modos</span><h2>Um núcleo, diferentes contextos</h2><p class="small muted">Ciclos curtos, planejamento de vida em cinco anos ou alcance anual com revisões trimestrais. Exemplos fictícios, respostas não salvas.</p></aside>
       </section>
       <section class="panel" aria-labelledby="choose-title"><div class="panel-head"><p class="eyebrow">Escolha um contexto</p><h2 id="choose-title">Por onde você quer começar?</h2><p>Os exemplos e perguntas mudam conforme a frente. A lógica de priorização permanece a mesma.</p></div>
         <div class="mode-grid" role="group" aria-label="Frentes de planejamento">${cards}</div>
@@ -430,11 +465,14 @@
     function contextStep() {
       const mode = MODES[state.mode];
       const options = (items, value) => items.map(item => `<option${item === value ? ' selected' : ''}>${esc(item)}</option>`).join('');
+      const horizonField = ['vida','missao'].includes(state.mode)
+        ? `<div class="field"><span class="label" id="horizon-label">Horizonte de planejamento</span><p class="meta-card" role="note" aria-labelledby="horizon-label"><strong>${esc(state.horizon)}</strong><br><span class="small muted">${esc(mode.horizonHint)}</span></p></div>`
+        : `<div class="field"><label for="horizon">Horizonte de planejamento</label><select id="horizon">${options(['90 dias','12 meses','Próximo ciclo'], state.horizon)}</select><p class="hint">Um ciclo mais curto ajuda a tornar o primeiro passo concreto.</p></div>`;
       return `<section class="panel" aria-labelledby="context-title"><div class="panel-head"><p class="eyebrow">${esc(mode.title)} · ponto de partida</p><h2 id="context-title">${esc(mode.hook)}</h2><p>Use o exemplo como referência e ajuste a direção do exercício. Não inclua informações reais ou confidenciais.</p></div>
         <div class="field-grid">
-          <div class="field full"><label for="objective">Objetivo deste ciclo</label><select id="objective">${options(mode.objectives, state.objective)}</select></div>
-          <div class="field"><label for="bottleneck">Principal gargalo percebido</label><select id="bottleneck">${options(mode.bottlenecks, state.bottleneck)}</select></div>
-          <div class="field"><label for="horizon">Horizonte de planejamento</label><select id="horizon">${options(['90 dias','12 meses','Próximo ciclo'], state.horizon)}</select><p class="hint">Um ciclo mais curto ajuda a tornar o primeiro passo concreto.</p></div>
+          <div class="field full"><label for="objective">${esc(mode.objectiveLabel || 'Objetivo deste ciclo')}</label><select id="objective">${options(mode.objectives, state.objective)}</select></div>
+          <div class="field"><label for="bottleneck">${esc(mode.bottleneckLabel || 'Principal gargalo percebido')}</label><select id="bottleneck">${options(mode.bottlenecks, state.bottleneck)}</select></div>
+          ${horizonField}
         </div></section>
         <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><button class="button" type="button" data-action="next">Continuar para a SWOT</button></div>`;
     }
@@ -452,13 +490,20 @@
     }
     function initiativeCard(item, index) {
       const mode = MODES[state.mode];
+      const modeFields = state.mode === 'vida'
+        ? `<div><label for="domain-${esc(item.id)}">Área de desenvolvimento</label><select id="domain-${esc(item.id)}" data-field="domain">${['Aprendizagem e carreira','Bem-estar e hábitos','Mobilidade e habilitação','Moradia e autonomia','Relações e família (opcional)','Outra prioridade pessoal'].map(value=>`<option${value === item.domain ? ' selected' : ''}>${esc(value)}</option>`).join('')}</select></div><div><label for="target-year-${esc(item.id)}">Marco desejado</label><select id="target-year-${esc(item.id)}" data-field="targetYear">${['Ano 1','Ano 2','Ano 3','Ano 4','Ano 5'].map(value=>`<option${value === item.targetYear ? ' selected' : ''}>${value}</option>`).join('')}</select></div>`
+        : state.mode === 'missao'
+          ? `<div><label for="project-type-${esc(item.id)}">Tipo de projeto</label><select id="project-type-${esc(item.id)}" data-field="projectType">${['Assistência social','Educação','Evangelismo','Formação de voluntários','Outro projeto'].map(value=>`<option${value === item.projectType ? ' selected' : ''}>${esc(value)}</option>`).join('')}</select></div><div><label for="people-${esc(item.id)}">Pessoas (meta agregada)</label><input id="people-${esc(item.id)}" type="number" min="0" max="1000000" step="1" data-field="targetPeople" value="${esc(item.targetPeople ?? 0)}"></div><div><label for="cities-${esc(item.id)}">Cidades (meta)</label><input id="cities-${esc(item.id)}" type="number" min="0" max="10000" step="1" data-field="targetCities" value="${esc(item.targetCities ?? 0)}"></div>`
+          : '';
       return `<article class="initiative-card" data-id="${esc(item.id)}"><div class="initiative-head"><h3 class="initiative-name"><span class="initiative-number">${index + 1}</span><input type="text" data-field="name" aria-label="Nome da iniciativa ${index + 1}" value="${esc(item.name)}" maxlength="120"></h3><button type="button" class="remove-button" data-remove="${esc(item.id)}" aria-label="Remover ${esc(item.name)}">Remover</button></div>
-        <div class="initiative-fields"><div><label>Impacto (1 a 5)</label>${scoreSelect('impact',item.impact)}</div><div><label>Esforço (1 a 5)</label>${scoreSelect('effort',item.effort)}</div><div><label>Urgência (1 a 5)</label>${scoreSelect('urgency',item.urgency)}</div><div><label for="owner-${esc(item.id)}">Responsável sugerido</label><select id="owner-${esc(item.id)}" data-field="owner">${mode.roles.map(role=>`<option${role === item.owner ? ' selected' : ''}>${esc(role)}</option>`).join('')}</select></div>
+        <div class="initiative-fields"><div><label>Impacto (1 a 5)</label>${scoreSelect('impact',item.impact)}</div><div><label>Esforço (1 a 5)</label>${scoreSelect('effort',item.effort)}</div><div><label>Urgência (1 a 5)</label>${scoreSelect('urgency',item.urgency)}</div><div><label for="owner-${esc(item.id)}">${state.mode === 'vida' ? 'Apoio sugerido' : 'Responsável sugerido'}</label><select id="owner-${esc(item.id)}" data-field="owner">${mode.roles.map(role=>`<option${role === item.owner ? ' selected' : ''}>${esc(role)}</option>`).join('')}</select></div>${modeFields}
         <div class="field full"><label for="indicator-${esc(item.id)}">Indicador de sucesso</label><input id="indicator-${esc(item.id)}" type="text" data-field="indicator" value="${esc(item.indicator)}" maxlength="140"></div></div></article>`;
     }
     function initiativesStep() {
       const cards = state.initiatives.length ? state.initiatives.map(initiativeCard).join('') : `<div class="empty-state">Nenhuma iniciativa por enquanto. Adicione uma iniciativa para continuar.</div>`;
-      return `<section class="panel" aria-labelledby="initiatives-title"><div class="panel-head"><p class="eyebrow">Do diagnóstico à escolha</p><h2 id="initiatives-title">Quais iniciativas podem mover o objetivo?</h2><p>Revise os exemplos, ajuste impacto, esforço e urgência e sugira um tipo de responsável. Escala de 1 a 5.</p></div>
+      const guidance = state.mode === 'vida' ? 'Inclua metas como habilitação, moradia, curso, faculdade, crescimento profissional, casamento ou filhos somente se fizerem sentido para você. São possibilidades, não expectativas; distribua-as pelos cinco anos no seu próprio ritmo.' : state.mode === 'missao' ? 'Defina tipo de projeto e metas agregadas de pessoas e cidades. Não registre nomes, contatos ou informações individuais de pessoas atendidas.' : 'Revise os exemplos, ajuste impacto, esforço e urgência e sugira um tipo de responsável. Escala de 1 a 5.';
+      const initiativeTitle = state.mode === 'vida' ? 'Quais objetivos podem mover seu plano de vida?' : state.mode === 'missao' ? 'Quais projetos podem ampliar o alcance?' : 'Quais iniciativas podem mover o objetivo?';
+      return `<section class="panel" aria-labelledby="initiatives-title"><div class="panel-head"><p class="eyebrow">Do diagnóstico à escolha</p><h2 id="initiatives-title">${initiativeTitle}</h2><p>${guidance}</p></div>
         <div class="initiative-list">${cards}</div>
         <div class="add-row"><div><label class="sr-only" for="new-initiative">Nome de uma nova iniciativa</label><input id="new-initiative" type="text" maxlength="120" placeholder="Escreva outra iniciativa para incluir"></div><button class="button secondary" type="button" id="add-initiative">Adicionar iniciativa</button></div></section>
         <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><button class="button" type="button" data-action="next" ${state.initiatives.length ? '' : 'disabled'}>Ver matriz impacto × esforço</button></div>`;
@@ -488,21 +533,34 @@
         <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><button class="button" type="button" data-action="next">Revisar prioridades</button></div>`;
     }
     function prioritiesStep() {
-      const list = state.initiatives.map(item=>`<div class="priority-item"><div><strong>${esc(item.name)}</strong><p>Impacto ${item.impact}/5 · esforço ${item.effort}/5 · urgência ${item.urgency}/5 · sugestão: <span class="badge ${priorityFor(item)}">${esc(priorityLabel(priorityFor(item)))}</span></p></div><div><label for="priority-${esc(item.id)}">Decisão para este ciclo</label><select id="priority-${esc(item.id)}" data-priority="${esc(item.id)}">${PRIORITIES.map(priority=>`<option value="${priority.key}"${(item.priority || priorityFor(item)) === priority.key ? ' selected' : ''}>${esc(priority.label)}</option>`).join('')}</select></div></div>`).join('');
-      return `<section class="panel" aria-labelledby="priority-title"><div class="panel-head"><p class="eyebrow">Decisão humana, não automática</p><h2 id="priority-title">O que entra neste ciclo?</h2><p>A recomendação considera impacto, esforço e urgência. Confirme, mude ou pause conforme a realidade do contexto.</p></div><div class="priority-list">${list}</div>
-        <div class="inline-cta"><p>Consulte-nos para aplicar este mapa ao seu negócio, equipe ou contexto executivo.</p><a class="button small-button" href="${CONTACT_URL}" target="_blank" rel="noopener noreferrer">Consulte-nos</a></div></section>
+      const decisionLabel = state.mode === 'vida' ? 'Decisão para este PDI' : state.mode === 'missao' ? 'Decisão para este ciclo de alcance' : 'Decisão para este ciclo';
+      const decisionTitle = state.mode === 'vida' ? 'O que entra no seu PDI?' : state.mode === 'missao' ? 'Quais projetos entram neste ciclo de alcance?' : 'O que entra neste ciclo?';
+      const list = state.initiatives.map(item=>`<div class="priority-item"><div><strong>${esc(item.name)}</strong><p>Impacto ${item.impact}/5 · esforço ${item.effort}/5 · urgência ${item.urgency}/5 · sugestão: <span class="badge ${priorityFor(item)}">${esc(priorityLabel(priorityFor(item)))}</span></p></div><div><label for="priority-${esc(item.id)}">${decisionLabel}</label><select id="priority-${esc(item.id)}" data-priority="${esc(item.id)}">${PRIORITIES.map(priority=>`<option value="${priority.key}"${(item.priority || priorityFor(item)) === priority.key ? ' selected' : ''}>${esc(priority.label)}</option>`).join('')}</select></div></div>`).join('');
+      return `<section class="panel" aria-labelledby="priority-title"><div class="panel-head"><p class="eyebrow">Decisão humana, não automática</p><h2 id="priority-title">${decisionTitle}</h2><p>A recomendação considera impacto, esforço e urgência. Confirme, mude ou pause conforme a realidade do contexto.</p></div><div class="priority-list">${list}</div>
+        <div class="inline-cta"><p>Consulte-nos para aplicar este mapa ao seu contexto.</p><a class="button small-button" href="${CONTACT_URL}" target="_blank" rel="noopener noreferrer">Consulte-nos</a></div></section>
         <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><button class="button" type="button" data-action="next">Montar plano de ação</button></div>`;
     }
     function actionItems() { return state.initiatives.filter(item => (item.priority || priorityFor(item)) === 'now' || (item.priority || priorityFor(item)) === 'next'); }
     function planStep() {
       const items = actionItems();
       const mode = MODES[state.mode];
-      const cards = items.map((item,index)=>`<article class="plan-card" data-plan="${esc(item.id)}"><div class="plan-card-head"><div><span class="badge ${(item.priority || priorityFor(item))}">${esc(priorityLabel(item.priority || priorityFor(item)))}</span><h3 style="margin-top:8px">${esc(item.name)}</h3></div><span class="initiative-number" aria-hidden="true">${index+1}</span></div>
-        <div class="field-grid"><div class="field"><label for="plan-owner-${esc(item.id)}">Responsável tipo</label><select id="plan-owner-${esc(item.id)}" data-plan-field="owner">${mode.roles.map(role=>`<option${role === item.owner ? ' selected' : ''}>${esc(role)}</option>`).join('')}</select></div>
-        <div class="field"><label for="plan-deadline-${esc(item.id)}">Prazo sugerido</label><select id="plan-deadline-${esc(item.id)}" data-plan-field="deadline">${['7 dias','14 dias','30 dias','60 dias','90 dias'].map(value=>`<option${value === (item.deadline || suggestedDeadline(item.priority || priorityFor(item))) ? ' selected' : ''}>${value}</option>`).join('')}</select></div>
+      const cards = items.map((item,index)=>{
+        const dateField = state.mode === 'vida'
+          ? `<div class="field"><label for="plan-year-${esc(item.id)}">Ano do marco</label><select id="plan-year-${esc(item.id)}" data-plan-field="targetYear">${['Ano 1','Ano 2','Ano 3','Ano 4','Ano 5'].map(value=>`<option${value === (item.targetYear || item.deadline) ? ' selected' : ''}>${value}</option>`).join('')}</select></div>`
+          : `<div class="field"><label for="plan-deadline-${esc(item.id)}">${state.mode === 'missao' ? 'Próxima revisão / prazo' : 'Prazo sugerido'}</label><select id="plan-deadline-${esc(item.id)}" data-plan-field="deadline">${(state.mode === 'missao' ? ['30 dias','60 dias','90 dias','Próxima revisão trimestral'] : ['7 dias','14 dias','30 dias','60 dias','90 dias']).map(value=>`<option${value === (item.deadline || suggestedDeadline(item.priority || priorityFor(item))) ? ' selected' : ''}>${value}</option>`).join('')}</select></div>`;
+        const extra = state.mode === 'vida'
+          ? `<p class="small muted">${esc(item.domain || 'Área de desenvolvimento')} · marco ${esc(item.targetYear || item.deadline || 'a definir')}</p>`
+          : state.mode === 'missao'
+            ? `<p class="small muted">${esc(item.projectType || 'Projeto')} · meta agregada: ${Number(item.targetPeople || 0)} pessoas e ${Number(item.targetCities || 0)} cidades. Não inclua dados de beneficiários.</p>`
+            : '';
+        return `<article class="plan-card" data-plan="${esc(item.id)}"><div class="plan-card-head"><div><span class="badge ${(item.priority || priorityFor(item))}">${esc(priorityLabel(item.priority || priorityFor(item)))}</span><h3 style="margin-top:8px">${esc(item.name)}</h3>${extra}</div><span class="initiative-number" aria-hidden="true">${index+1}</span></div>
+        <div class="field-grid"><div class="field"><label for="plan-owner-${esc(item.id)}">${state.mode === 'vida' ? 'Apoio sugerido' : 'Responsável tipo'}</label><select id="plan-owner-${esc(item.id)}" data-plan-field="owner">${mode.roles.map(role=>`<option${role === item.owner ? ' selected' : ''}>${esc(role)}</option>`).join('')}</select></div>
+        ${dateField}
         <div class="field full"><label for="plan-indicator-${esc(item.id)}">Indicador de sucesso</label><input id="plan-indicator-${esc(item.id)}" type="text" data-plan-field="indicator" value="${esc(item.indicator)}" maxlength="140"></div>
-        <div class="field full"><label for="plan-first-${esc(item.id)}">Primeiro passo</label><input id="plan-first-${esc(item.id)}" type="text" data-plan-field="first" value="${esc(item.first)}" maxlength="180"></div></div></article>`).join('');
-      return `<section class="panel" aria-labelledby="plan-title"><div class="panel-head"><p class="eyebrow">Do foco à execução</p><h2 id="plan-title">Um primeiro passo para cada prioridade</h2><p>O prazo é uma sugestão relativa a partir de agora. Responsáveis são tipos de papel, não pessoas identificadas.</p></div>
+        <div class="field full"><label for="plan-first-${esc(item.id)}">Primeiro passo</label><input id="plan-first-${esc(item.id)}" type="text" data-plan-field="first" value="${esc(item.first)}" maxlength="180"></div></div></article>`;
+      }).join('');
+      const planHint = state.mode === 'vida' ? 'Distribua os marcos ao longo dos cinco anos e revise o plano anualmente. Você escolhe suas próprias prioridades.' : state.mode === 'missao' ? 'Use revisões a cada 90 dias para aprender e ajustar o plano anual. Acompanhe somente indicadores agregados, sem identificar pessoas atendidas.' : 'O prazo é uma sugestão relativa a partir de agora. Responsáveis são tipos de papel, não pessoas identificadas.';
+      return `<section class="panel" aria-labelledby="plan-title"><div class="panel-head"><p class="eyebrow">Do foco à execução</p><h2 id="plan-title">Um primeiro passo para cada prioridade</h2><p>${planHint}</p></div>
         ${items.length ? `<div class="plan-list">${cards}</div>` : `<div class="empty-state"><strong>Sem iniciativas em “Agora” ou “Próximo ciclo”.</strong><br>As iniciativas em monitoramento, pausa ou descarte não viram ações neste plano. Você pode voltar e ajustar as prioridades ou seguir para um resumo do que decidiu.</div><p style="margin-top:14px"><button class="button secondary" type="button" data-goto="5">Revisar prioridades</button></p>`}
         </section><div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><button class="button" type="button" data-action="next">Ver resumo</button></div>`;
     }
@@ -512,15 +570,26 @@
     }
     function summaryStep() {
       const mode = MODES[state.mode];
-      const rows = state.initiatives.map(item=>`<tr><td>${esc(item.name)}</td><td><span class="badge ${item.priority || priorityFor(item)}">${esc(priorityLabel(item.priority || priorityFor(item)))}</span></td><td>${item.impact}/5 · ${item.effort}/5 · ${item.urgency}/5</td></tr>`).join('');
+      const focus = item => state.mode === 'vida' ? `${item.domain || 'Área pessoal'} · ${item.targetYear || item.deadline || 'Marco a definir'}` : state.mode === 'missao' ? `${item.projectType || 'Projeto'} · meta agregada: ${Number(item.targetPeople || 0)} pessoas em ${Number(item.targetCities || 0)} cidades` : `Impacto ${item.impact}/5 · esforço ${item.effort}/5 · urgência ${item.urgency}/5`;
+      const focusHeading = state.mode === 'vida' ? 'Área e marco anual' : state.mode === 'missao' ? 'Projeto e meta agregada' : 'Impacto · esforço · urgência';
+      const rows = state.initiatives.map(item=>`<tr><td>${esc(item.name)}</td><td><span class="badge ${item.priority || priorityFor(item)}">${esc(priorityLabel(item.priority || priorityFor(item)))}</span></td><td>${esc(focus(item))}</td></tr>`).join('');
       const planned = actionItems();
-      const planRows = planned.map(item=>`<tr><td>${esc(item.name)}</td><td>${esc(item.owner)}</td><td>${esc(item.deadline || suggestedDeadline(item.priority || priorityFor(item)))}</td><td>${esc(item.indicator)}</td><td>${esc(item.first)}</td></tr>`).join('');
-      return `<section class="panel" id="print-summary" aria-labelledby="summary-title"><div class="summary-top"><div><p class="eyebrow">Mapa de planejamento · ${esc(mode.title)}</p><h2 id="summary-title">Resumo do ciclo</h2><p class="muted">Uma leitura para compartilhar, imprimir ou usar como ponto de partida para uma conversa.</p></div><span class="fiction-badge">Exemplo demonstrativo</span></div>
+      const planHeaders = state.mode === 'vida' ? ['Iniciativa','Área','Marco anual','Apoio tipo','Indicador','Primeiro passo'] : state.mode === 'missao' ? ['Iniciativa','Tipo de projeto','Pessoas (meta)','Cidades (meta)','Responsável tipo','Revisão / prazo','Indicador','Primeiro passo'] : ['Iniciativa','Responsável tipo','Prazo','Indicador','Primeiro passo'];
+      const planRows = planned.map(item=>{
+        const cells = state.mode === 'vida' ? [item.name,item.domain || 'Área pessoal',item.targetYear || item.deadline,item.owner,item.indicator,item.first]
+          : state.mode === 'missao' ? [item.name,item.projectType || 'Projeto',`${Number(item.targetPeople || 0)} (agregado)`,Number(item.targetCities || 0),item.owner,item.deadline || '90 dias',item.indicator,item.first]
+            : [item.name,item.owner,item.deadline || suggestedDeadline(item.priority || priorityFor(item)),item.indicator,item.first];
+        return `<tr>${cells.map(cell=>`<td>${esc(cell)}</td>`).join('')}</tr>`;
+      }).join('');
+      const summaryTitle = state.mode === 'vida' ? 'Resumo do PDI de vida' : state.mode === 'missao' ? 'Resumo do planejamento de alcance' : 'Resumo do ciclo';
+      const summaryNote = state.mode === 'vida' ? '<p class="small muted">Marcos são possibilidades editáveis, não expectativas. Casamento, filhos, moradia e outras escolhas familiares só entram se forem prioridades pessoais.</p>' : state.mode === 'missao' ? '<p class="small muted">Planejamento de 12 meses com revisões trimestrais. Registre somente totais agregados de alcance; não inclua nomes ou dados de pessoas atendidas.</p>' : '';
+      return `<section class="panel" id="print-summary" aria-labelledby="summary-title"><div class="summary-top"><div><p class="eyebrow">Mapa de planejamento · ${esc(mode.title)}</p><h2 id="summary-title">${summaryTitle}</h2><p class="muted">Uma leitura para compartilhar, imprimir ou usar como ponto de partida para uma conversa.</p></div><span class="fiction-badge">Exemplo demonstrativo</span></div>
         <div class="summary-meta"><div class="meta-card"><span>Frente</span><strong>${esc(mode.title)}</strong></div><div class="meta-card"><span>Objetivo</span><strong>${esc(state.objective)}</strong></div><div class="meta-card"><span>Horizonte</span><strong>${esc(state.horizon)}</strong></div></div>
+        ${summaryNote}
         <section class="panel" style="margin:0 0 15px;padding:17px"><h3>Gargalo considerado</h3><p style="margin:0">${esc(state.bottleneck)}</p></section>
         <div class="summary-columns">${SWOT_KEYS.map(key=>`<section class="swot-card"><h3>${esc(key)}</h3>${bulletList(state.swot[key])}</section>`).join('')}</div>
-        <section class="panel" style="margin:15px 0;padding:17px"><h3>Prioridades escolhidas</h3><div class="summary-table-wrap"><table class="summary-table"><thead><tr><th>Iniciativa</th><th>Decisão</th><th>Impacto · esforço · urgência</th></tr></thead><tbody>${rows}</tbody></table></div></section>
-        <section class="panel" style="margin:0;padding:17px"><h3>Plano de ação</h3>${planRows ? `<div class="summary-table-wrap"><table class="summary-table"><thead><tr><th>Iniciativa</th><th>Responsável tipo</th><th>Prazo</th><th>Indicador</th><th>Primeiro passo</th></tr></thead><tbody>${planRows}</tbody></table></div>` : '<p class="small muted">Nenhuma iniciativa foi marcada para Agora ou Próximo ciclo. As decisões de monitorar, pausar ou descartar permanecem registradas acima.</p>'}</section>
+        <section class="panel" style="margin:15px 0;padding:17px"><h3>Prioridades escolhidas</h3><div class="summary-table-wrap"><table class="summary-table"><thead><tr><th>Iniciativa</th><th>Decisão</th><th>${focusHeading}</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+        <section class="panel" style="margin:0;padding:17px"><h3>${state.mode === 'vida' ? 'Plano de desenvolvimento pessoal' : state.mode === 'missao' ? 'Plano de alcance' : 'Plano de ação'}</h3>${planRows ? `<div class="summary-table-wrap"><table class="summary-table"><thead><tr>${planHeaders.map(header=>`<th>${esc(header)}</th>`).join('')}</tr></thead><tbody>${planRows}</tbody></table></div>` : '<p class="small muted">Nenhuma iniciativa foi marcada para Agora ou Próximo ciclo. As decisões de monitorar, pausar ou descartar permanecem registradas acima.</p>'}</section>
         <p class="small muted" style="margin:16px 0 0">Este resumo usa apenas os dados digitados nesta aba. Nada foi enviado ou armazenado em uma conta.</p></section>
         <div class="summary-actions print-hide"><button class="button" type="button" id="share-button">Compartilhar resumo</button><button class="button secondary" type="button" id="print-button">Imprimir ou salvar em PDF</button><a class="button gold" href="${CONTACT_URL}" target="_blank" rel="noopener noreferrer">Quero aplicar no meu contexto</a><a class="button secondary" href="https://institucional.eumaisempresa.com.br/nucleos/" target="_blank" rel="noopener noreferrer">Conhecer frentes EU⁺</a></div><p id="share-status" class="small muted" role="status" aria-live="polite">${esc(state.shareStatus)}</p>
         <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><span class="small muted">Demonstração pública · dados fictícios</span></div>`;
@@ -558,7 +627,7 @@
         syncCurrentInputs(); const input = $('#new-initiative'); const name = input?.value.trim();
         if (!name) { input?.focus(); return; }
         const mode = MODES[state.mode];
-        state.initiatives.push({ id:makeId(), name, impact:3, effort:3, urgency:3, owner:mode.roles[0], indicator:'', first:'Definir a primeira ação observável e quem fará o acompanhamento.', priority:'', deadline:'30 dias' });
+        state.initiatives.push({ id:makeId(), name, impact:3, effort:3, urgency:3, owner:mode.roles[0], indicator:'', first:'Definir a primeira ação observável e quem fará o acompanhamento.', priority:'', deadline:state.mode === 'vida' ? 'Ano 1' : state.mode === 'missao' ? '90 dias' : '30 dias', ...(state.mode === 'vida' ? { domain:'Outra prioridade pessoal', targetYear:'Ano 1' } : {}), ...(state.mode === 'missao' ? { projectType:'Outro projeto', targetPeople:0, targetCities:0 } : {}) });
         render(); const last = $('.initiative-card:last-of-type [data-field="name"]'); last?.focus();
       });
       $('#share-button')?.addEventListener('click',shareSummary);
@@ -568,7 +637,7 @@
           const field = event.target.dataset.field; const card = event.target.closest('[data-id]');
           if (!field || !card) return;
           const item = state.initiatives.find(entry=>entry.id === card.dataset.id); if (!item) return;
-          item[field] = ['impact','effort','urgency'].includes(field) ? Number(event.target.value) : event.target.value;
+          item[field] = ['impact','effort','urgency','targetPeople','targetCities'].includes(field) ? Number(event.target.value) : event.target.value;
         };
         $$('.initiative-card').forEach(card=>card.addEventListener('input',updateItem));
         $$('.initiative-card').forEach(card=>card.addEventListener('change',updateItem));
@@ -576,10 +645,18 @@
     }
     function summaryText() {
       const mode = MODES[state.mode];
-      const selected = state.initiatives.map(item=>`• ${item.name}: ${priorityLabel(item.priority || priorityFor(item))} (impacto ${item.impact}/5, esforço ${item.effort}/5, urgência ${item.urgency}/5)`).join('\n');
+      const selected = state.initiatives.map(item=>{
+        const detail = state.mode === 'vida' ? ` · ${item.domain || 'Área pessoal'} · ${item.targetYear || item.deadline || 'Marco a definir'}` : state.mode === 'missao' ? ` · ${item.projectType || 'Projeto'} · meta agregada ${Number(item.targetPeople || 0)} pessoas / ${Number(item.targetCities || 0)} cidades` : '';
+        return `• ${item.name}: ${priorityLabel(item.priority || priorityFor(item))}${detail} (impacto ${item.impact}/5, esforço ${item.effort}/5, urgência ${item.urgency}/5)`;
+      }).join('\n');
       const swot = SWOT_KEYS.map(key=>`${key}:\n${state.swot[key] || 'Nenhum item informado.'}`).join('\n\n');
-      const plan = actionItems().map(item=>`• ${item.name}\n  Responsável tipo: ${item.owner} · Prazo: ${item.deadline || suggestedDeadline(item.priority || priorityFor(item))}\n  Indicador: ${item.indicator}\n  Primeiro passo: ${item.first}`).join('\n');
-      return `PLANEJAMENTO ESTRATÉGICO · RESUMO DEMONSTRATIVO\nFrente: ${mode.title}\nObjetivo: ${state.objective}\nHorizonte: ${state.horizon}\nGargalo: ${state.bottleneck}\n\nLEITURA SWOT\n${swot}\n\nPRIORIDADES\n${selected}\n\nPLANO DE AÇÃO\n${plan || 'Nenhuma iniciativa marcada para Agora ou Próximo ciclo.'}\n\nEste resumo foi criado com dados digitados nesta aba. Não foi enviado a um servidor.\n${location.href}`;
+      const plan = actionItems().map(item=>{
+        const schedule = state.mode === 'vida' ? `Marco anual: ${item.targetYear || item.deadline}` : `Prazo / próxima revisão: ${item.deadline || suggestedDeadline(item.priority || priorityFor(item))}`;
+        const project = state.mode === 'missao' ? `\n  Projeto: ${item.projectType || 'Projeto'} · metas agregadas: ${Number(item.targetPeople || 0)} pessoas e ${Number(item.targetCities || 0)} cidades` : state.mode === 'vida' ? `\n  Área: ${item.domain || 'Área pessoal'}` : '';
+        return `• ${item.name}${project}\n  Responsável tipo: ${item.owner} · ${schedule}\n  Indicador: ${item.indicator}\n  Primeiro passo: ${item.first}`;
+      }).join('\n');
+      const modeNote = state.mode === 'missao' ? '\nRevisar a cada 90 dias. Usar somente dados agregados, sem identificação de pessoas atendidas.\n' : state.mode === 'vida' ? '\nPDI pessoal com marcos anuais opcionais; escolhas familiares são pessoais e não prescritivas.\n' : '\n';
+      return `PLANEJAMENTO ESTRATÉGICO · RESUMO DEMONSTRATIVO\nFrente: ${mode.title}\nObjetivo: ${state.objective}\nHorizonte: ${state.horizon}${modeNote}Gargalo: ${state.bottleneck}\n\nLEITURA SWOT\n${swot}\n\nPRIORIDADES\n${selected}\n\n${state.mode === 'vida' ? 'PLANO DE DESENVOLVIMENTO PESSOAL' : state.mode === 'missao' ? 'PLANO DE ALCANCE' : 'PLANO DE AÇÃO'}\n${plan || 'Nenhuma iniciativa marcada para Agora ou Próximo ciclo.'}\n\nEste resumo foi criado com dados digitados nesta aba. Não foi enviado a um servidor.\n${location.href}`;
     }
     async function shareSummary() {
       const status = $('#share-status');
