@@ -1,9 +1,598 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Planejamento Estratégico · Demonstração EU⁺</title><style>*{box-sizing:border-box}:root{--f:#f2f3f5;--p:#fff;--t:#1b222b;--s:#596472;--l:#d6dbe2;--m:#2f4b8f}body{margin:0;background:var(--f);color:var(--t);font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:16px}p,small{color:var(--s)}.c{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:14px;margin:12px 0}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}input,select,textarea,button{font:inherit;color:inherit;background:var(--p);border:1px solid var(--l);border-radius:8px;padding:7px;max-width:100%}textarea{width:100%;min-height:90px}button{cursor:pointer;background:var(--m);color:#fff}.r{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:480px}td,th{text-align:left;padding:6px;border-bottom:1px solid var(--l)}</style></head><body><main><p><b>Protótipo EU⁺.</b> Um exemplo do que pode ser desenvolvido sob medida.</p><h1>Planejamento Estratégico</h1><p>Da análise SWOT ao plano de ação. Dados fictícios.</p><div class="g" id="swot"></div><div class="c"><h2>Cruzar e priorizar</h2><p>Escolha um par e dê notas de 1 a 5.</p><select id="a" aria-label="Fator interno"></select> <select id="b" aria-label="Fator externo"></select><p><input id="ac" placeholder="Ação" aria-label="Ação"> <input id="ind" placeholder="Indicador de acompanhamento" aria-label="Indicador"> <label>Impacto <input id="imp" type="number" min="1" max="5" value="4"></label> <label>Esforço <input id="esf" type="number" min="1" max="5" value="2"></label> <button id="add">Adicionar ao plano</button></p></div><div class="c r"><h2>Plano de ação por prioridade</h2><table><thead><tr><th>Cruzamento</th><th>Ação</th><th>Indicador</th><th>Prioridade</th></tr></thead><tbody id="plano"></tbody></table></div></main><script>const $=i=>document.getElementById(i);const S={Forças:'Equipe consultiva\nEntrega rápida',Fraquezas:'Processos manuais',Oportunidades:'Clientes de obras na região',Ameaças:'Concorrência por preço'};
-const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-$('swot').innerHTML=Object.keys(S).map(k=>`<div class="c"><label>${k} (um por linha)<textarea id="${k}">${S[k]}</textarea></label></div>`).join('');
-const itens=ks=>ks.flatMap(k=>$(k).value.split('\n').filter(x=>x.trim()).map(x=>k[0]+': '+x));
-function listas(){$('a').innerHTML=itens(['Forças','Fraquezas']).map(x=>`<option>${esc(x)}</option>`).join('');$('b').innerHTML=itens(['Oportunidades','Ameaças']).map(x=>`<option>${esc(x)}</option>`).join('')}
-let P=[{x:'F: Entrega rápida × O: Clientes de obras na região',a:'Oferecer entrega programada',i:'Novos clientes por mês',n:2}];
-function tab(){$('plano').innerHTML=P.sort((a,b)=>b.n-a.n).map(p=>`<tr><td>${esc(p.x)}</td><td>${esc(p.a)}</td><td>${esc(p.i)}</td><td>${p.n.toFixed(1)}</td></tr>`).join('')}
-$('add').onclick=()=>{if(!$('ac').value)return $('ac').focus();P.push({x:$('a').value+' × '+$('b').value,a:$('ac').value,i:$('ind').value,n:+$('imp').value/Math.max(1,+$('esf').value)});$('ac').value=$('ind').value='';tab()};
-$('swot').oninput=listas;listas();tab();</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243b">
+  <meta name="description" content="Uma demonstração guiada de planejamento estratégico para organizar prioridades, iniciativas e próximos passos. Dados fictícios, sem cadastro.">
+  <title>Planejamento Estratégico · EU+ Empresa</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #10243b;
+      --navy-2: #183650;
+      --gold: #b58b3b;
+      --gold-soft: #f3ead7;
+      --ink: #1e2935;
+      --muted: #5d6a77;
+      --line: #d9e0e6;
+      --paper: #fff;
+      --canvas: #f5f6f7;
+      --blue-soft: #e9eff4;
+      --green: #27644f;
+      --green-soft: #e8f2ed;
+      --amber: #805d18;
+      --amber-soft: #f5efdF;
+      --red: #8b3f3b;
+      --red-soft: #f7ecea;
+      --shadow: 0 14px 36px rgba(16, 36, 59, .07);
+      --radius: 16px;
+      --content: 1060px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: var(--navy-2); text-underline-offset: 3px; }
+    a:hover { color: #345b7a; }
+    button, input, select, textarea { font: inherit; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #b58b3b; outline-offset: 3px; }
+    .skip-link { position: absolute; z-index: 20; left: 12px; top: -60px; padding: 10px 14px; background: #fff; border: 2px solid var(--gold); border-radius: 8px; color: var(--navy); }
+    .skip-link:focus { top: 12px; }
+    .site-header { background: var(--navy); color: white; border-bottom: 3px solid var(--gold); }
+    .header-inner { max-width: calc(var(--content) + 40px); min-height: 74px; margin: auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; gap: 12px; align-items: center; color: white; text-decoration: none; }
+    .brand-mark { position: relative; width: 40px; height: 34px; flex: 0 0 40px; }
+    .brand-mark i { position: absolute; width: 17px; height: 17px; border: 2px solid var(--gold); border-radius: 50%; }
+    .brand-mark i:nth-child(1) { left: 0; top: 9px; }
+    .brand-mark i:nth-child(2) { left: 12px; top: 0; }
+    .brand-mark i:nth-child(3) { left: 23px; top: 9px; }
+    .brand-copy { display: grid; line-height: 1.2; }
+    .brand-copy strong { font-size: 15px; letter-spacing: .025em; }
+    .brand-copy span { margin-top: 4px; color: #d9e1e7; font-size: 12px; }
+    .header-tag { color: #e7edf1; font-size: 13px; }
+    main { max-width: calc(var(--content) + 40px); min-height: 70vh; margin: 0 auto; padding: 28px 20px 56px; }
+    .privacy-note { display: flex; align-items: flex-start; gap: 11px; margin: 0 0 20px; padding: 13px 15px; border: 1px solid #d9e2e9; border-left: 4px solid var(--gold); border-radius: 10px; background: #fff; color: #43515e; font-size: 13px; }
+    .privacy-note strong { color: var(--navy); }
+    .privacy-dot { flex: 0 0 9px; width: 9px; height: 9px; margin-top: 6px; border-radius: 50%; background: var(--gold); }
+    .eyebrow { margin: 0 0 8px; color: #71571f; font-size: 12px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 760px; margin-bottom: 12px; color: var(--navy); font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.1; letter-spacing: -.035em; }
+    h2 { margin-bottom: 8px; color: var(--navy); font-size: clamp(1.35rem, 2.5vw, 1.8rem); line-height: 1.2; letter-spacing: -.02em; }
+    h3 { margin-bottom: 6px; color: var(--navy); font-size: 1.04rem; line-height: 1.3; }
+    .lede { max-width: 700px; color: var(--muted); font-size: 17px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr); gap: 30px; align-items: center; padding: clamp(24px, 5vw, 52px); border: 1px solid var(--line); border-radius: 22px; background: var(--paper); box-shadow: var(--shadow); }
+    .hero-copy { min-width: 0; }
+    .hero-aside { padding: 24px; border: 1px solid #d8e0e7; border-radius: 15px; background: #f8fafb; }
+    .hero-aside .metric { display: block; margin-bottom: 5px; color: var(--gold); font-size: 36px; font-weight: 750; line-height: 1; }
+    .hero-aside p:last-child { margin-bottom: 0; }
+    .mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 24px 0 20px; }
+    .mode-card { min-height: 118px; padding: 17px; border: 1px solid var(--line); border-radius: 13px; background: #fff; color: var(--ink); text-align: left; transition: border-color .15s, box-shadow .15s, transform .15s; }
+    .mode-card:hover { border-color: #8295a6; box-shadow: 0 5px 18px rgba(16,36,59,.08); transform: translateY(-1px); }
+    .mode-card[aria-pressed="true"] { border: 2px solid var(--gold); padding: 16px; background: #fffdf8; box-shadow: 0 0 0 3px rgba(181,139,59,.12); }
+    .mode-card strong { display: block; margin-bottom: 5px; color: var(--navy); font-size: 16px; }
+    .mode-card span { display: block; color: var(--muted); font-size: 13px; }
+    .flow-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin: 3px 0 18px; }
+    .flow-top h1 { margin: 0; font-size: clamp(1.55rem, 3vw, 2.3rem); }
+    .step-meta { min-width: 145px; color: var(--muted); font-size: 13px; text-align: right; }
+    .restart-link { margin-top: 6px; padding: 0; border: 0; background: transparent; color: var(--navy-2); font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+    .progress-track { height: 7px; margin: 0 0 25px; overflow: hidden; border-radius: 99px; background: #e1e6ea; }
+    .progress-value { height: 100%; border-radius: inherit; background: var(--gold); transition: width .2s ease; }
+    .step-labels { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 22px; padding: 0; list-style: none; }
+    .step-labels li { padding: 5px 9px; border: 1px solid transparent; border-radius: 99px; color: #71808d; font-size: 11px; }
+    .step-labels li.active { border-color: #e3d4b6; background: var(--gold-soft); color: var(--navy); font-weight: 700; }
+    .panel { margin: 0 0 16px; padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: 0 4px 14px rgba(16,36,59,.035); }
+    .panel-head { margin-bottom: 20px; }
+    .panel-head p { max-width: 760px; margin: 8px 0 0; color: var(--muted); }
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    label, .label { display: block; margin-bottom: 6px; color: var(--navy); font-size: 13px; font-weight: 700; }
+    input[type="text"], select, textarea { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #bac5ce; border-radius: 9px; background: #fff; color: var(--ink); }
+    textarea { min-height: 115px; resize: vertical; line-height: 1.5; }
+    input[type="text"]:hover, select:hover, textarea:hover { border-color: #8193a3; }
+    .hint { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+    .swot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .swot-card { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfd; }
+    .swot-card label { margin-bottom: 9px; font-size: 15px; }
+    .swot-example { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+    .initiative-list { display: grid; gap: 13px; }
+    .initiative-card { padding: 18px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    .initiative-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .initiative-name { margin: 0; color: var(--navy); font-size: 16px; font-weight: 700; }
+    .initiative-number { display: inline-grid; place-items: center; width: 27px; height: 27px; flex: 0 0 27px; margin-right: 7px; border-radius: 50%; background: var(--blue-soft); color: var(--navy); font-size: 12px; }
+    .remove-button { border: 0; background: transparent; color: var(--red); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+    .initiative-fields { display: grid; grid-template-columns: repeat(4, minmax(100px, 1fr)); gap: 12px; }
+    .initiative-fields label { font-size: 12px; }
+    .initiative-fields select { min-height: 43px; padding: 8px; font-size: 14px; }
+    .add-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; margin-top: 14px; }
+    .matrix-wrap { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: stretch; margin-top: 18px; }
+    .matrix-y { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; font-weight: 700; writing-mode: vertical-rl; transform: rotate(180deg); }
+    .matrix-area { min-width: 0; }
+    .matrix-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: repeat(2, minmax(142px, auto)); gap: 9px; }
+    .quadrant { min-width: 0; padding: 13px; border: 1px solid var(--line); border-radius: 11px; background: #fbfcfd; }
+    .quadrant.q-now { background: var(--green-soft); border-color: #bfd8cb; }
+    .quadrant.q-next { background: var(--blue-soft); border-color: #c8d7e2; }
+    .quadrant.q-monitor { background: var(--amber-soft); border-color: #e3d8ba; }
+    .quadrant.q-pause { background: #f0f1f2; border-color: #d7dce0; }
+    .quadrant-title { margin: 0 0 9px; color: var(--navy); font-size: 13px; font-weight: 750; }
+    .chips { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; }
+    .chip { display: inline-block; max-width: 100%; padding: 5px 8px; border: 1px solid rgba(16,36,59,.12); border-radius: 7px; background: rgba(255,255,255,.86); color: var(--navy); font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
+    .empty-chip { color: #71808d; font-size: 12px; }
+    .matrix-x { display: flex; justify-content: space-between; padding: 8px 2px 0; color: var(--muted); font-size: 12px; }
+    .matrix-x strong { color: var(--navy); }
+    .priority-list { display: grid; gap: 10px; }
+    .priority-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, .46fr); align-items: center; gap: 15px; padding: 14px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+    .priority-item p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .badge { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 99px; background: var(--blue-soft); color: var(--navy); font-size: 11px; font-weight: 700; }
+    .badge.now { background: var(--green-soft); color: var(--green); }
+    .badge.next { background: var(--blue-soft); color: var(--navy); }
+    .badge.monitor { background: var(--amber-soft); color: var(--amber); }
+    .badge.pause, .badge.discard { background: #eceff1; color: #58636c; }
+    .inline-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; padding: 16px; border: 1px solid #dfd2b4; border-radius: 11px; background: #fcf9f1; }
+    .inline-cta p { margin: 0; color: #554727; font-size: 14px; }
+    .plan-list { display: grid; gap: 12px; }
+    .plan-card { padding: 17px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfd; }
+    .plan-card-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; margin-bottom: 14px; }
+    .summary-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+    .fiction-badge { display: inline-block; flex: 0 0 auto; padding: 7px 10px; border: 1px solid #d7c18e; border-radius: 99px; background: #fbf5e8; color: #604b21; font-size: 12px; font-weight: 750; }
+    .summary-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+    .meta-card { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: #fbfcfd; }
+    .meta-card span { display: block; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .meta-card strong { display: block; margin-top: 5px; color: var(--navy); font-size: 14px; }
+    .summary-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+    .summary-list { margin: 0; padding-left: 19px; color: #374653; font-size: 13px; }
+    .summary-list li { margin: 4px 0; }
+    .summary-table-wrap { width: 100%; overflow-x: auto; }
+    .summary-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .summary-table th, .summary-table td { padding: 10px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .summary-table th { color: var(--navy); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+    .empty-state { padding: 18px; border: 1px dashed #b8c4cd; border-radius: 10px; background: #fbfcfd; color: var(--muted); }
+    .step-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 20px 0 0; }
+    .action-right { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 8px; padding: 10px 17px; border: 1px solid var(--navy); border-radius: 9px; background: var(--navy); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.2; text-decoration: none; text-align: center; transition: background .15s, border-color .15s; }
+    .button:hover { border-color: var(--navy-2); background: var(--navy-2); color: #fff; }
+    .button.secondary { border-color: #aebbc5; background: #fff; color: var(--navy); }
+    .button.secondary:hover { background: #f0f3f5; }
+    .button.gold { border-color: var(--gold); background: var(--gold); color: #182a3a; }
+    .button.gold:hover { border-color: #a17a30; background: #a17a30; color: white; }
+    .button.small-button { min-height: 39px; padding: 8px 12px; font-size: 13px; }
+    .button:disabled { cursor: not-allowed; opacity: .45; }
+    .summary-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .footer { padding: 24px 20px 30px; border-top: 1px solid var(--line); background: #fff; }
+    .footer-inner { display: flex; max-width: calc(var(--content) + 40px); margin: auto; justify-content: space-between; gap: 18px; align-items: flex-start; color: var(--muted); font-size: 12px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .footer a { color: var(--navy); font-weight: 650; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 700px) {
+      .header-inner { min-height: 66px; padding: 11px 16px; }
+      .header-tag { display: none; }
+      main { padding: 18px 14px 38px; }
+      .hero { grid-template-columns: 1fr; gap: 20px; padding: 23px 18px; }
+      .hero-aside { padding: 17px; }
+      .mode-grid, .swot-grid, .field-grid, .summary-columns { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .mode-card { min-height: 100px; }
+      .flow-top { align-items: flex-start; }
+      .step-meta { min-width: 100px; padding-top: 4px; }
+      .step-labels { gap: 4px; }
+      .step-labels li { padding: 4px 7px; font-size: 10px; }
+      .initiative-fields { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .priority-item { grid-template-columns: 1fr; gap: 9px; }
+      .inline-cta { align-items: flex-start; flex-direction: column; }
+      .summary-meta { grid-template-columns: 1fr; }
+      .summary-top { flex-direction: column; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (max-width: 390px) {
+      .matrix-wrap { grid-template-columns: 22px minmax(0,1fr); gap: 6px; }
+      .matrix-grid { gap: 6px; grid-template-rows: repeat(2, minmax(132px,auto)); }
+      .quadrant { padding: 9px; }
+      .quadrant-title { font-size: 11px; }
+      .chip { padding: 4px 6px; font-size: 10px; }
+      .step-actions { align-items: stretch; flex-direction: column-reverse; }
+      .step-actions > *, .action-right > * { width: 100%; }
+      .action-right { width: 100%; }
+      .add-row { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    @media print {
+      body { background: #fff; color: #111; font-size: 11pt; }
+      .site-header, .privacy-note, .flow-top, .progress-track, .step-labels, .step-actions, .footer, .summary-actions, .inline-cta, .print-hide { display: none !important; }
+      main { max-width: none; min-height: 0; margin: 0; padding: 0; }
+      .panel, .meta-card, .swot-card, .plan-card { box-shadow: none; break-inside: avoid; }
+      .summary-table-wrap { overflow: visible; }
+      .summary-table { font-size: 9pt; }
+      a { color: #111; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://institucional.eumaisempresa.com.br/" aria-label="EU+ Empresa, página institucional">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-copy"><strong>EU⁺ Empresa</strong><span>Ecossistema EU⁺</span></span>
+      </a>
+      <span class="header-tag">Demonstração pública · sem cadastro</span>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="privacy-note" id="privacy-note" role="note">
+      <span class="privacy-dot" aria-hidden="true"></span>
+      <div><strong>Ambiente demonstrativo com dados fictícios.</strong> Não informe dados pessoais, confidenciais ou reais da sua organização. O que você digitar permanece apenas nesta aba, não é enviado a um servidor e será apagado ao atualizar ou fechar a página.</div>
+    </div>
+    <div id="app" aria-live="polite"></div>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>Ecossistema EU⁺ · Demonstração para exploração com exemplos fictícios.</div>
+      <nav class="footer-links" aria-label="Links institucionais">
+        <a href="https://institucional.eumaisempresa.com.br/faleconosco/" target="_blank" rel="noopener noreferrer">Fale Conosco</a>
+        <a href="https://institucional.eumaisempresa.com.br/nucleos/" target="_blank" rel="noopener noreferrer">Conhecer frentes EU⁺</a>
+        <a href="#privacy-note">Privacidade da demonstração</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    'use strict';
+    const CONTACT_URL = 'https://institucional.eumaisempresa.com.br/faleconosco/';
+    const MODES = {
+      executivo: {
+        title: 'Executivo', audience: 'Para direção, governança e escolhas de portfólio.',
+        hook: 'Conecte direção estratégica a decisões e prioridades que cabem no ciclo.',
+        objective: 'Alinhar as prioridades estratégicas do ciclo', bottleneck: 'Decisões importantes ainda dependem demais do fundador',
+        objectives: ['Alinhar as prioridades estratégicas do ciclo','Reforçar governança e clareza decisória','Preparar a sucessão e a continuidade','Revisar prioridades do portfólio'],
+        bottlenecks: ['Decisões importantes ainda dependem demais do fundador','Indicadores chegam tarde para apoiar as decisões','Prioridades competem por recursos e atenção','A sucessão de posições críticas ainda não está estruturada'],
+        swot: { 'Forças': 'Conhecimento profundo dos clientes\nBoa reputação no segmento', 'Fraquezas': 'Decisões concentradas na liderança\nIndicadores consolidados com atraso', 'Oportunidades': 'Desenvolver novas lideranças internas\nRevisar o portfólio de serviços', 'Ameaças': 'Perda de conhecimento em posições-chave\nMudanças rápidas nas exigências do mercado' },
+        roles: ['Diretoria','Liderança executiva','Comitê de governança','Responsável pela iniciativa'],
+        initiatives: [
+          { name: 'Definir agenda trimestral de decisões de portfólio', impact: 5, effort: 3, urgency: 5, owner: 'Diretoria', indicator: 'Decisões do ciclo registradas e revisadas', first: 'Reunir as decisões pendentes e indicar um responsável por cada uma.' },
+          { name: 'Mapear posições críticas e plano de continuidade', impact: 5, effort: 4, urgency: 4, owner: 'Liderança executiva', indicator: 'Posições críticas com sucessor ou contingência definidos', first: 'Listar as posições críticas e os riscos de continuidade associados.' },
+          { name: 'Estabelecer painel executivo com indicadores-chave', impact: 4, effort: 3, urgency: 3, owner: 'Comitê de governança', indicator: 'Indicadores-chave revistos na cadência acordada', first: 'Escolher poucos indicadores que apoiem as decisões do ciclo.' }
+        ]
+      },
+      negocio: {
+        title: 'Negócio', audience: 'Para crescimento, margem, caixa e operação.',
+        hook: 'Encontre o gargalo que merece atenção e transforme a leitura do negócio em ação.',
+        objective: 'Melhorar a previsibilidade da operação nos próximos 90 dias', bottleneck: 'Vendas concentradas em poucos clientes',
+        objectives: ['Melhorar a previsibilidade da operação nos próximos 90 dias','Recuperar margem sem perder qualidade de atendimento','Reduzir gargalos de estoque e entrega','Organizar a rotina comercial e a carteira'],
+        bottlenecks: ['Vendas concentradas em poucos clientes','Rupturas e reposição irregular de itens importantes','Caixa apertado e pouca previsibilidade de recebimentos','Equipe sem cadência consistente de acompanhamento'],
+        swot: { 'Forças': 'Conhecimento próximo da clientela\nEquipe com experiência na operação', 'Fraquezas': 'Vendas concentradas em poucos clientes\nReposição baseada em urgências', 'Oportunidades': 'Reativar clientes inativos da região\nOrganizar ofertas por necessidade do cliente', 'Ameaças': 'Concorrência com forte pressão por preço\nOscilação no prazo de recebimento' },
+        roles: ['Responsável pelo negócio','Liderança comercial','Responsável pela operação','Responsável financeiro'],
+        initiatives: [
+          { name: 'Criar rotina de contato com clientes inativos', impact: 4, effort: 2, urgency: 5, owner: 'Liderança comercial', indicator: 'Clientes reativados por ciclo', first: 'Definir um critério simples para selecionar clientes a contatar.' },
+          { name: 'Revisar itens com maior risco de ruptura', impact: 5, effort: 3, urgency: 4, owner: 'Responsável pela operação', indicator: 'Itens críticos com reposição e responsável definidos', first: 'Listar itens recorrentes e conferir disponibilidade atual.' },
+          { name: 'Organizar previsão semanal de caixa', impact: 5, effort: 3, urgency: 5, owner: 'Responsável financeiro', indicator: 'Previsão atualizada e revisada semanalmente', first: 'Reunir recebimentos e compromissos previstos para as próximas semanas.' }
+        ]
+      },
+      gestor: {
+        title: 'Gestor', audience: 'Para metas da equipe, cadência e execução.',
+        hook: 'Dê clareza às prioridades da equipe e crie uma rotina leve de acompanhamento.',
+        objective: 'Aumentar a consistência de execução da equipe', bottleneck: 'Acompanhamento irregular das metas e acordos',
+        objectives: ['Aumentar a consistência de execução da equipe','Reduzir retrabalho e conflitos de prioridade','Tornar o acompanhamento das metas mais útil','Clarificar papéis e responsabilidades do ciclo'],
+        bottlenecks: ['Acompanhamento irregular das metas e acordos','Retrabalho entre etapas da rotina comercial','Muitas prioridades concorrentes na semana','Indicadores existem, mas não orientam a conversa da equipe'],
+        swot: { 'Forças': 'Equipe conhece bem os clientes\nMetas principais já estão definidas', 'Fraquezas': 'Revisões de progresso acontecem sem cadência\nAcordos ficam dispersos', 'Oportunidades': 'Adotar reuniões curtas com pauta fixa\nCompartilhar práticas que funcionam', 'Ameaças': 'Mudanças de prioridade interrompem o trabalho\nRetrabalho reduz tempo para atender clientes' },
+        roles: ['Gestor da equipe','Líder comercial','Responsável pela operação','Pessoa responsável pela rotina'],
+        initiatives: [
+          { name: 'Instituir conversa semanal de metas e obstáculos', impact: 5, effort: 2, urgency: 5, owner: 'Gestor da equipe', indicator: 'Acordos semanais revisados na cadência combinada', first: 'Reservar um horário curto e definir três perguntas de acompanhamento.' },
+          { name: 'Mapear uma etapa com retrabalho recorrente', impact: 4, effort: 3, urgency: 4, owner: 'Responsável pela operação', indicator: 'Causas de retrabalho priorizadas e ação definida', first: 'Escolher uma etapa e reunir exemplos recentes para entender a causa.' },
+          { name: 'Clarificar responsáveis por cada meta do ciclo', impact: 4, effort: 2, urgency: 3, owner: 'Gestor da equipe', indicator: 'Metas com responsável e próximo passo visíveis', first: 'Revisar as metas em andamento e confirmar um responsável por meta.' }
+        ]
+      },
+      empreender: {
+        title: 'Empreender', audience: 'Para validar proposta, cliente e próximos experimentos.',
+        hook: 'Saia de uma hipótese ampla para conversas, testes e aprendizados concretos.',
+        objective: 'Validar uma proposta de valor com clientes potenciais', bottleneck: 'A proposta ainda atende perfis de cliente muito diferentes',
+        objectives: ['Validar uma proposta de valor com clientes potenciais','Encontrar um canal inicial de aquisição','Organizar os primeiros experimentos de venda','Entender melhor o problema do cliente'],
+        bottlenecks: ['A proposta ainda atende perfis de cliente muito diferentes','Poucas conversas com clientes potenciais','Canal de aquisição inicial ainda incerto','Primeiras vendas não seguem um processo repetível'],
+        swot: { 'Forças': 'Conhecimento direto do problema que motivou a ideia\nFlexibilidade para testar alternativas', 'Fraquezas': 'Proposta ainda ampla para diferentes perfis\nPoucos registros de conversas com clientes', 'Oportunidades': 'Entrevistar pessoas com o problema observado\nTestar uma oferta piloto de escopo pequeno', 'Ameaças': 'Investir tempo antes de validar disposição de compra\nDificuldade de alcançar o público inicial' },
+        roles: ['Pessoa fundadora','Responsável por entrevistas','Responsável por vendas','Pessoa responsável pelo experimento'],
+        initiatives: [
+          { name: 'Conversar com pessoas do perfil de cliente escolhido', impact: 5, effort: 2, urgency: 5, owner: 'Responsável por entrevistas', indicator: 'Conversas concluídas e aprendizados registrados', first: 'Definir um perfil prioritário e preparar perguntas abertas sobre o problema.' },
+          { name: 'Testar uma oferta piloto com escopo definido', impact: 5, effort: 3, urgency: 4, owner: 'Pessoa fundadora', indicator: 'Respostas e sinais de interesse na oferta piloto', first: 'Descrever a oferta em uma frase e definir a menor entrega testável.' },
+          { name: 'Comparar dois canais de acesso ao público inicial', impact: 4, effort: 3, urgency: 3, owner: 'Responsável por vendas', indicator: 'Conversas iniciadas por canal testado', first: 'Selecionar dois canais acessíveis e combinar um teste pequeno em cada um.' }
+        ]
+      }
+    };
+    const FLOW = ['Contexto','SWOT','Iniciativas','Matriz','Prioridades','Plano','Resumo'];
+    const PRIORITIES = [
+      { key: 'now', label: 'Agora', description: 'Alto impacto, esforço viável e urgência.' },
+      { key: 'next', label: 'Próximo ciclo', description: 'Importante, mas precisa de preparação ou mais esforço.' },
+      { key: 'monitor', label: 'Monitorar', description: 'Manter visível e revisar quando o contexto mudar.' },
+      { key: 'pause', label: 'Pausar', description: 'Não iniciar neste ciclo; reavaliar depois.' },
+      { key: 'discard', label: 'Descartar', description: 'Retirar da lista de iniciativas deste ciclo.' }
+    ];
+    const SWOT_KEYS = ['Forças','Fraquezas','Oportunidades','Ameaças'];
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const makeId = () => `i${Date.now().toString(36)}${Math.random().toString(36).slice(2,7)}`;
+    const validMode = value => Object.prototype.hasOwnProperty.call(MODES, value);
+    const params = new URLSearchParams(location.search);
+    const directMode = params.get('frente');
+    let currentStep = validMode(directMode) ? 1 : 0;
+    let selectedMode = validMode(directMode) ? directMode : '';
+    let state = validMode(directMode) ? newState(directMode) : null;
+    const modeKeys = Object.keys(MODES);
+
+    function newState(modeKey) {
+      const mode = MODES[modeKey];
+      const initiatives = mode.initiatives.map(item => ({ id: makeId(), ...item, priority: '', deadline: '30 dias' }));
+      return { mode: modeKey, objective: mode.objective, bottleneck: mode.bottleneck, horizon: '90 dias', swot: { ...mode.swot }, initiatives, shareStatus: '' };
+    }
+    function startFlow(modeKey) {
+      if (!validMode(modeKey)) return;
+      selectedMode = modeKey;
+      state = newState(modeKey);
+      currentStep = 1;
+      updateUrl(modeKey);
+      render();
+    }
+    function updateUrl(modeKey) {
+      const next = new URL(location.href);
+      next.searchParams.set('frente', modeKey);
+      history.replaceState({}, '', next);
+    }
+    function restart() {
+      state = null;
+      selectedMode = '';
+      currentStep = 0;
+      const next = new URL(location.href);
+      next.searchParams.delete('frente');
+      history.replaceState({}, '', next);
+      render();
+    }
+    function go(step) {
+      if (step < 0 || step > 7) return;
+      syncCurrentInputs();
+      currentStep = step;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const title = $('#page-title');
+      if (title) title.focus({ preventScroll: true });
+    }
+    function syncCurrentInputs() {
+      if (!state) return;
+      if (currentStep === 1) {
+        const objective = $('#objective'); const bottleneck = $('#bottleneck'); const horizon = $('#horizon');
+        if (objective) state.objective = objective.value;
+        if (bottleneck) state.bottleneck = bottleneck.value;
+        if (horizon) state.horizon = horizon.value;
+      }
+      if (currentStep === 2) {
+        for (const key of SWOT_KEYS) { const el = $(`#swot-${slug(key)}`); if (el) state.swot[key] = el.value; }
+      }
+      if (currentStep === 3) {
+        for (const item of state.initiatives) {
+          const card = $(`[data-id="${item.id}"]`);
+          if (!card) continue;
+          item.name = $('[data-field="name"]', card)?.value ?? item.name;
+          item.impact = Number($('[data-field="impact"]', card)?.value ?? item.impact);
+          item.effort = Number($('[data-field="effort"]', card)?.value ?? item.effort);
+          item.urgency = Number($('[data-field="urgency"]', card)?.value ?? item.urgency);
+          item.owner = $('[data-field="owner"]', card)?.value ?? item.owner;
+          item.indicator = $('[data-field="indicator"]', card)?.value ?? item.indicator;
+        }
+      }
+      if (currentStep === 5) {
+        for (const item of state.initiatives) {
+          const el = $(`[data-priority="${item.id}"]`);
+          if (el) item.priority = el.value;
+        }
+      }
+      if (currentStep === 6) {
+        for (const item of state.initiatives) {
+          const card = $(`[data-plan="${item.id}"]`);
+          if (!card) continue;
+          item.owner = $('[data-plan-field="owner"]', card)?.value ?? item.owner;
+          item.deadline = $('[data-plan-field="deadline"]', card)?.value ?? item.deadline;
+          item.indicator = $('[data-plan-field="indicator"]', card)?.value ?? item.indicator;
+          item.first = $('[data-plan-field="first"]', card)?.value ?? item.first;
+        }
+      }
+    }
+    function slug(text) { return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+    function priorityFor(item) {
+      if (item.impact >= 4 && item.effort <= 2 && item.urgency >= 4) return 'now';
+      if (item.impact >= 4) return 'next';
+      if (item.impact <= 2 && item.effort >= 4) return 'pause';
+      if (item.impact <= 2) return 'monitor';
+      if (item.urgency <= 2) return 'monitor';
+      return 'next';
+    }
+    function priorityLabel(key) { return PRIORITIES.find(item => item.key === key)?.label ?? 'Próximo ciclo'; }
+    function suggestedDeadline(priority) { return priority === 'now' ? '14 dias' : '30 dias'; }
+    function progressHeader() {
+      if (currentStep === 0 || !state) return '';
+      const mode = MODES[state.mode];
+      const width = Math.round((currentStep / FLOW.length) * 100);
+      return `<div class="flow-top"><div><p class="eyebrow">Planejamento Estratégico · ${esc(mode.title)}</p><h1 id="page-title" tabindex="-1">${esc(FLOW[currentStep - 1])}</h1></div><div class="step-meta">Etapa ${currentStep} de ${FLOW.length}<br><strong>${esc(mode.title)}</strong><br><button class="restart-link" type="button" data-action="restart">Reiniciar demo</button></div></div>
+        <div class="progress-track" role="progressbar" aria-label="Progresso da demonstração" aria-valuemin="1" aria-valuemax="${FLOW.length}" aria-valuenow="${currentStep}"><div class="progress-value" style="width:${width}%"></div></div>
+        <ul class="step-labels" aria-label="Etapas do planejamento">${FLOW.map((label,index)=>`<li${index === currentStep - 1 ? ' class="active" aria-current="step"' : ''}>${index + 1}. ${esc(label)}</li>`).join('')}</ul>`;
+    }
+    function cover() {
+      const cards = modeKeys.map(key => `<button class="mode-card" type="button" data-mode="${key}" aria-pressed="${selectedMode === key}"><strong>${esc(MODES[key].title)}</strong><span>${esc(MODES[key].audience)}</span></button>`).join('');
+      return `<section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy"><p class="eyebrow">Uma experiência guiada para organizar escolhas</p><h1 id="page-title" tabindex="-1">Planejamento Estratégico</h1><p class="lede">Da leitura do contexto a um próximo passo claro. Explore uma frente, priorize iniciativas e monte um plano simples para o ciclo.</p>
+          <p class="small muted">Para lideranças, negócios em operação, gestores e pessoas empreendedoras. Leva cerca de 5 a 10 minutos. Sem cadastro.</p></div>
+        <aside class="hero-aside"><span class="metric">90 dias</span><h2>Um horizonte para agir</h2><p class="small muted">Você pode ajustar o período ao seu contexto. A demonstração trabalha com exemplos fictícios e não salva respostas.</p></aside>
+      </section>
+      <section class="panel" aria-labelledby="choose-title"><div class="panel-head"><p class="eyebrow">Escolha um contexto</p><h2 id="choose-title">Por onde você quer começar?</h2><p>Os exemplos e perguntas mudam conforme a frente. A lógica de priorização permanece a mesma.</p></div>
+        <div class="mode-grid" role="group" aria-label="Frentes de planejamento">${cards}</div>
+        <div class="step-actions"><span class="small muted">Você pode voltar e trocar de frente a qualquer momento.</span><button class="button gold" id="start-button" type="button" ${selectedMode ? '' : 'disabled'}>Começar demo</button></div>
+      </section>`;
+    }
+    function contextStep() {
+      const mode = MODES[state.mode];
+      const options = (items, value) => items.map(item => `<option${item === value ? ' selected' : ''}>${esc(item)}</option>`).join('');
+      return `<section class="panel" aria-labelledby="context-title"><div class="panel-head"><p class="eyebrow">${esc(mode.title)} · ponto de partida</p><h2 id="context-title">${esc(mode.hook)}</h2><p>Use o exemplo como referência e ajuste a direção do exercício. Não inclua informações reais ou confidenciais.</p></div>
+        <div class="field-grid">
+          <div class="field full"><label for="objective">Objetivo deste ciclo</label><select id="objective">${options(mode.objectives, state.objective)}</select></div>
+          <div class="field"><label for="bottleneck">Principal gargalo percebido</label><select id="bottleneck">${options(mode.bottlenecks, state.bottleneck)}</select></div>
+          <div class="field"><label for="horizon">Horizonte de planejamento</label><select id="horizon">${options(['90 dias','12 meses','Próximo ciclo'], state.horizon)}</select><p class="hint">Um ciclo mais curto ajuda a tornar o primeiro passo concreto.</p></div>
+        </div></section>
+        <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><button class="button" type="button" data-action="next">Continuar para a SWOT</button></div>`;
+    }
+    function swotStep() {
+      const guidance = {
+        'Forças': 'Capacidades que ajudam a avançar.', 'Fraquezas': 'Limitações que merecem atenção.',
+        'Oportunidades': 'Condições externas que podem ser aproveitadas.', 'Ameaças': 'Riscos externos que podem afetar o ciclo.'
+      };
+      return `<section class="panel" aria-labelledby="swot-title"><div class="panel-head"><p class="eyebrow">Leitura do contexto</p><h2 id="swot-title">O que está influenciando esse objetivo?</h2><p>Os exemplos abaixo são fictícios e editáveis. Mantenha cada ponto em uma linha e prefira frases curtas.</p></div>
+        <div class="swot-grid">${SWOT_KEYS.map(key=>`<div class="swot-card"><label for="swot-${slug(key)}">${esc(key)}</label><p class="swot-example">${esc(guidance[key])}</p><textarea id="swot-${slug(key)}" aria-describedby="hint-${slug(key)}">${esc(state.swot[key])}</textarea><p class="hint" id="hint-${slug(key)}">Um item por linha. Você pode editar ou remover exemplos.</p></div>`).join('')}</div></section>
+        <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><button class="button" type="button" data-action="next">Definir iniciativas</button></div>`;
+    }
+    function scoreSelect(name, value) {
+      return `<select data-field="${name}" aria-label="${name === 'impact' ? 'Impacto' : name === 'effort' ? 'Esforço' : 'Urgência'}">${[1,2,3,4,5].map(n=>`<option value="${n}"${Number(value) === n ? ' selected' : ''}>${n} · ${['muito baixo','baixo','médio','alto','muito alto'][n-1]}</option>`).join('')}</select>`;
+    }
+    function initiativeCard(item, index) {
+      const mode = MODES[state.mode];
+      return `<article class="initiative-card" data-id="${esc(item.id)}"><div class="initiative-head"><h3 class="initiative-name"><span class="initiative-number">${index + 1}</span><input type="text" data-field="name" aria-label="Nome da iniciativa ${index + 1}" value="${esc(item.name)}" maxlength="120"></h3><button type="button" class="remove-button" data-remove="${esc(item.id)}" aria-label="Remover ${esc(item.name)}">Remover</button></div>
+        <div class="initiative-fields"><div><label>Impacto (1 a 5)</label>${scoreSelect('impact',item.impact)}</div><div><label>Esforço (1 a 5)</label>${scoreSelect('effort',item.effort)}</div><div><label>Urgência (1 a 5)</label>${scoreSelect('urgency',item.urgency)}</div><div><label for="owner-${esc(item.id)}">Responsável sugerido</label><select id="owner-${esc(item.id)}" data-field="owner">${mode.roles.map(role=>`<option${role === item.owner ? ' selected' : ''}>${esc(role)}</option>`).join('')}</select></div>
+        <div class="field full"><label for="indicator-${esc(item.id)}">Indicador de sucesso</label><input id="indicator-${esc(item.id)}" type="text" data-field="indicator" value="${esc(item.indicator)}" maxlength="140"></div></div></article>`;
+    }
+    function initiativesStep() {
+      const cards = state.initiatives.length ? state.initiatives.map(initiativeCard).join('') : `<div class="empty-state">Nenhuma iniciativa por enquanto. Adicione uma iniciativa para continuar.</div>`;
+      return `<section class="panel" aria-labelledby="initiatives-title"><div class="panel-head"><p class="eyebrow">Do diagnóstico à escolha</p><h2 id="initiatives-title">Quais iniciativas podem mover o objetivo?</h2><p>Revise os exemplos, ajuste impacto, esforço e urgência e sugira um tipo de responsável. Escala de 1 a 5.</p></div>
+        <div class="initiative-list">${cards}</div>
+        <div class="add-row"><div><label class="sr-only" for="new-initiative">Nome de uma nova iniciativa</label><input id="new-initiative" type="text" maxlength="120" placeholder="Escreva outra iniciativa para incluir"></div><button class="button secondary" type="button" id="add-initiative">Adicionar iniciativa</button></div></section>
+        <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><button class="button" type="button" data-action="next" ${state.initiatives.length ? '' : 'disabled'}>Ver matriz impacto × esforço</button></div>`;
+    }
+    function quadrantCards() {
+      const q = { now: [], next: [], monitor: [], pause: [] };
+      for (const item of state.initiatives) {
+        const bucket = item.impact >= 4 ? (item.effort <= 2 && item.urgency >= 4 ? 'now' : 'next') : item.impact <= 2 ? (item.effort >= 4 ? 'pause' : 'monitor') : item.urgency <= 2 ? 'monitor' : 'next';
+        const position = item.impact >= 4 ? (item.effort <= 2 ? 'topLeft' : 'topRight') : (item.effort <= 2 ? 'bottomLeft' : 'bottomRight');
+        q[position] ??= [];
+        q[position].push({ ...item, bucket });
+      }
+      const quadrants = [
+        { key:'topLeft', class:'q-now', title:'Alto impacto · menor esforço', sub:'Prioridade potencial' },
+        { key:'topRight', class:'q-next', title:'Alto impacto · maior esforço', sub:'Preparar próximo ciclo' },
+        { key:'bottomLeft', class:'q-monitor', title:'Menor impacto · menor esforço', sub:'Monitorar ou validar' },
+        { key:'bottomRight', class:'q-pause', title:'Menor impacto · maior esforço', sub:'Pausar e reavaliar' }
+      ];
+      return quadrants.map(item=>`<div class="quadrant ${item.class}" aria-label="${item.title}"><p class="quadrant-title">${item.title}<br><span class="muted" style="font-weight:500">${item.sub}</span></p><div class="chips">${(q[item.key] ?? []).length ? (q[item.key] ?? []).map(initiative=>`<span class="chip" title="${esc(initiative.name)}">${esc(initiative.name)}</span>`).join('') : '<span class="empty-chip">Sem iniciativas neste quadrante</span>'}</div></div>`).join('');
+    }
+    function matrixStep() {
+      const rows = state.initiatives.map(item=>`<tr><td>${esc(item.name)}</td><td>${item.impact}/5</td><td>${item.effort}/5</td><td>${item.urgency}/5</td><td>${esc(priorityLabel(priorityFor(item)))}</td></tr>`).join('');
+      return `<section class="panel" aria-labelledby="matrix-title"><div class="panel-head"><p class="eyebrow">Leitura visual</p><h2 id="matrix-title">Onde cada iniciativa se posiciona?</h2><p>O eixo vertical mostra impacto crescente. O eixo horizontal mostra esforço crescente. A posição é uma leitura inicial, não uma decisão automática.</p></div>
+        <div class="matrix-wrap"><div class="matrix-y" aria-hidden="true">Impacto · menor para maior</div><div class="matrix-area"><div class="matrix-grid" role="img" aria-label="Matriz de impacto e esforço com iniciativas distribuídas por quadrantes">${quadrantCards()}</div><div class="matrix-x"><span>Menor esforço</span><strong>Esforço</strong><span>Maior esforço</span></div></div></div>
+        <div class="summary-table-wrap" style="margin-top:22px"><table class="summary-table"><thead><tr><th>Iniciativa</th><th>Impacto</th><th>Esforço</th><th>Urgência</th><th>Leitura inicial</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <div class="inline-cta"><p>Quer transformar prioridades em um plano acompanhado no seu contexto?</p><a class="button small-button" href="${CONTACT_URL}" target="_blank" rel="noopener noreferrer">Saiba mais</a></div></section>
+        <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><button class="button" type="button" data-action="next">Revisar prioridades</button></div>`;
+    }
+    function prioritiesStep() {
+      const list = state.initiatives.map(item=>`<div class="priority-item"><div><strong>${esc(item.name)}</strong><p>Impacto ${item.impact}/5 · esforço ${item.effort}/5 · urgência ${item.urgency}/5 · sugestão: <span class="badge ${priorityFor(item)}">${esc(priorityLabel(priorityFor(item)))}</span></p></div><div><label for="priority-${esc(item.id)}">Decisão para este ciclo</label><select id="priority-${esc(item.id)}" data-priority="${esc(item.id)}">${PRIORITIES.map(priority=>`<option value="${priority.key}"${(item.priority || priorityFor(item)) === priority.key ? ' selected' : ''}>${esc(priority.label)}</option>`).join('')}</select></div></div>`).join('');
+      return `<section class="panel" aria-labelledby="priority-title"><div class="panel-head"><p class="eyebrow">Decisão humana, não automática</p><h2 id="priority-title">O que entra neste ciclo?</h2><p>A recomendação considera impacto, esforço e urgência. Confirme, mude ou pause conforme a realidade do contexto.</p></div><div class="priority-list">${list}</div>
+        <div class="inline-cta"><p>Consulte-nos para aplicar este mapa ao seu negócio, equipe ou contexto executivo.</p><a class="button small-button" href="${CONTACT_URL}" target="_blank" rel="noopener noreferrer">Consulte-nos</a></div></section>
+        <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><button class="button" type="button" data-action="next">Montar plano de ação</button></div>`;
+    }
+    function actionItems() { return state.initiatives.filter(item => (item.priority || priorityFor(item)) === 'now' || (item.priority || priorityFor(item)) === 'next'); }
+    function planStep() {
+      const items = actionItems();
+      const mode = MODES[state.mode];
+      const cards = items.map((item,index)=>`<article class="plan-card" data-plan="${esc(item.id)}"><div class="plan-card-head"><div><span class="badge ${(item.priority || priorityFor(item))}">${esc(priorityLabel(item.priority || priorityFor(item)))}</span><h3 style="margin-top:8px">${esc(item.name)}</h3></div><span class="initiative-number" aria-hidden="true">${index+1}</span></div>
+        <div class="field-grid"><div class="field"><label for="plan-owner-${esc(item.id)}">Responsável tipo</label><select id="plan-owner-${esc(item.id)}" data-plan-field="owner">${mode.roles.map(role=>`<option${role === item.owner ? ' selected' : ''}>${esc(role)}</option>`).join('')}</select></div>
+        <div class="field"><label for="plan-deadline-${esc(item.id)}">Prazo sugerido</label><select id="plan-deadline-${esc(item.id)}" data-plan-field="deadline">${['7 dias','14 dias','30 dias','60 dias','90 dias'].map(value=>`<option${value === (item.deadline || suggestedDeadline(item.priority || priorityFor(item))) ? ' selected' : ''}>${value}</option>`).join('')}</select></div>
+        <div class="field full"><label for="plan-indicator-${esc(item.id)}">Indicador de sucesso</label><input id="plan-indicator-${esc(item.id)}" type="text" data-plan-field="indicator" value="${esc(item.indicator)}" maxlength="140"></div>
+        <div class="field full"><label for="plan-first-${esc(item.id)}">Primeiro passo</label><input id="plan-first-${esc(item.id)}" type="text" data-plan-field="first" value="${esc(item.first)}" maxlength="180"></div></div></article>`).join('');
+      return `<section class="panel" aria-labelledby="plan-title"><div class="panel-head"><p class="eyebrow">Do foco à execução</p><h2 id="plan-title">Um primeiro passo para cada prioridade</h2><p>O prazo é uma sugestão relativa a partir de agora. Responsáveis são tipos de papel, não pessoas identificadas.</p></div>
+        ${items.length ? `<div class="plan-list">${cards}</div>` : `<div class="empty-state"><strong>Sem iniciativas em “Agora” ou “Próximo ciclo”.</strong><br>As iniciativas em monitoramento, pausa ou descarte não viram ações neste plano. Você pode voltar e ajustar as prioridades ou seguir para um resumo do que decidiu.</div><p style="margin-top:14px"><button class="button secondary" type="button" data-goto="5">Revisar prioridades</button></p>`}
+        </section><div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><button class="button" type="button" data-action="next">Ver resumo</button></div>`;
+    }
+    function bulletList(value) {
+      const items = String(value ?? '').split('\n').map(item=>item.trim()).filter(Boolean);
+      return items.length ? `<ul class="summary-list">${items.map(item=>`<li>${esc(item)}</li>`).join('')}</ul>` : '<p class="small muted">Nenhum item informado nesta categoria.</p>';
+    }
+    function summaryStep() {
+      const mode = MODES[state.mode];
+      const rows = state.initiatives.map(item=>`<tr><td>${esc(item.name)}</td><td><span class="badge ${item.priority || priorityFor(item)}">${esc(priorityLabel(item.priority || priorityFor(item)))}</span></td><td>${item.impact}/5 · ${item.effort}/5 · ${item.urgency}/5</td></tr>`).join('');
+      const planned = actionItems();
+      const planRows = planned.map(item=>`<tr><td>${esc(item.name)}</td><td>${esc(item.owner)}</td><td>${esc(item.deadline || suggestedDeadline(item.priority || priorityFor(item)))}</td><td>${esc(item.indicator)}</td><td>${esc(item.first)}</td></tr>`).join('');
+      return `<section class="panel" id="print-summary" aria-labelledby="summary-title"><div class="summary-top"><div><p class="eyebrow">Mapa de planejamento · ${esc(mode.title)}</p><h2 id="summary-title">Resumo do ciclo</h2><p class="muted">Uma leitura para compartilhar, imprimir ou usar como ponto de partida para uma conversa.</p></div><span class="fiction-badge">Exemplo demonstrativo</span></div>
+        <div class="summary-meta"><div class="meta-card"><span>Frente</span><strong>${esc(mode.title)}</strong></div><div class="meta-card"><span>Objetivo</span><strong>${esc(state.objective)}</strong></div><div class="meta-card"><span>Horizonte</span><strong>${esc(state.horizon)}</strong></div></div>
+        <section class="panel" style="margin:0 0 15px;padding:17px"><h3>Gargalo considerado</h3><p style="margin:0">${esc(state.bottleneck)}</p></section>
+        <div class="summary-columns">${SWOT_KEYS.map(key=>`<section class="swot-card"><h3>${esc(key)}</h3>${bulletList(state.swot[key])}</section>`).join('')}</div>
+        <section class="panel" style="margin:15px 0;padding:17px"><h3>Prioridades escolhidas</h3><div class="summary-table-wrap"><table class="summary-table"><thead><tr><th>Iniciativa</th><th>Decisão</th><th>Impacto · esforço · urgência</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+        <section class="panel" style="margin:0;padding:17px"><h3>Plano de ação</h3>${planRows ? `<div class="summary-table-wrap"><table class="summary-table"><thead><tr><th>Iniciativa</th><th>Responsável tipo</th><th>Prazo</th><th>Indicador</th><th>Primeiro passo</th></tr></thead><tbody>${planRows}</tbody></table></div>` : '<p class="small muted">Nenhuma iniciativa foi marcada para Agora ou Próximo ciclo. As decisões de monitorar, pausar ou descartar permanecem registradas acima.</p>'}</section>
+        <p class="small muted" style="margin:16px 0 0">Este resumo usa apenas os dados digitados nesta aba. Nada foi enviado ou armazenado em uma conta.</p></section>
+        <div class="summary-actions print-hide"><button class="button" type="button" id="share-button">Compartilhar resumo</button><button class="button secondary" type="button" id="print-button">Imprimir ou salvar em PDF</button><a class="button gold" href="${CONTACT_URL}" target="_blank" rel="noopener noreferrer">Quero aplicar no meu contexto</a><a class="button secondary" href="https://institucional.eumaisempresa.com.br/nucleos/" target="_blank" rel="noopener noreferrer">Conhecer frentes EU⁺</a></div><p id="share-status" class="small muted" role="status" aria-live="polite">${esc(state.shareStatus)}</p>
+        <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><span class="small muted">Demonstração pública · dados fictícios</span></div>`;
+    }
+    function render() {
+      const app = $('#app');
+      if (currentStep === 0 || !state) { app.innerHTML = cover(); bindCover(); return; }
+      const stepContent = [null,contextStep,swotStep,initiativesStep,matrixStep,prioritiesStep,planStep,summaryStep][currentStep]();
+      app.innerHTML = `${progressHeader()}${stepContent}`;
+      bindStep();
+    }
+    function bindCover() {
+      $$('.mode-card').forEach(button => button.addEventListener('click', () => {
+        selectedMode = button.dataset.mode;
+        $$('.mode-card').forEach(card => card.setAttribute('aria-pressed', String(card === button)));
+        $('#start-button').disabled = false;
+      }));
+      $('#start-button')?.addEventListener('click', () => startFlow(selectedMode));
+    }
+    function bindStep() {
+      $$('[data-action="back"]').forEach(button=>button.addEventListener('click',()=>{
+        if (currentStep === 1) {
+          state = null; currentStep = 0;
+          const next = new URL(location.href); next.searchParams.delete('frente'); history.replaceState({}, '', next);
+          render();
+        } else go(currentStep-1);
+      }));
+      $$('[data-action="next"]').forEach(button=>button.addEventListener('click',()=>go(Math.min(7,currentStep+1))));
+      $$('[data-action="restart"]').forEach(button=>button.addEventListener('click',restart));
+      $$('[data-goto]').forEach(button=>button.addEventListener('click',()=>go(Number(button.dataset.goto))));
+      $$('[data-remove]').forEach(button=>button.addEventListener('click',()=>{
+        syncCurrentInputs(); state.initiatives = state.initiatives.filter(item=>item.id !== button.dataset.remove); render();
+      }));
+      $('#add-initiative')?.addEventListener('click',()=>{
+        syncCurrentInputs(); const input = $('#new-initiative'); const name = input?.value.trim();
+        if (!name) { input?.focus(); return; }
+        const mode = MODES[state.mode];
+        state.initiatives.push({ id:makeId(), name, impact:3, effort:3, urgency:3, owner:mode.roles[0], indicator:'', first:'Definir a primeira ação observável e quem fará o acompanhamento.', priority:'', deadline:'30 dias' });
+        render(); const last = $('.initiative-card:last-of-type [data-field="name"]'); last?.focus();
+      });
+      $('#share-button')?.addEventListener('click',shareSummary);
+      $('#print-button')?.addEventListener('click',()=>window.print());
+      if (currentStep === 3) {
+        const updateItem = event => {
+          const field = event.target.dataset.field; const card = event.target.closest('[data-id]');
+          if (!field || !card) return;
+          const item = state.initiatives.find(entry=>entry.id === card.dataset.id); if (!item) return;
+          item[field] = ['impact','effort','urgency'].includes(field) ? Number(event.target.value) : event.target.value;
+        };
+        $$('.initiative-card').forEach(card=>card.addEventListener('input',updateItem));
+        $$('.initiative-card').forEach(card=>card.addEventListener('change',updateItem));
+      }
+    }
+    function summaryText() {
+      const mode = MODES[state.mode];
+      const selected = state.initiatives.map(item=>`• ${item.name}: ${priorityLabel(item.priority || priorityFor(item))} (impacto ${item.impact}/5, esforço ${item.effort}/5, urgência ${item.urgency}/5)`).join('\n');
+      const swot = SWOT_KEYS.map(key=>`${key}:\n${state.swot[key] || 'Nenhum item informado.'}`).join('\n\n');
+      const plan = actionItems().map(item=>`• ${item.name}\n  Responsável tipo: ${item.owner} · Prazo: ${item.deadline || suggestedDeadline(item.priority || priorityFor(item))}\n  Indicador: ${item.indicator}\n  Primeiro passo: ${item.first}`).join('\n');
+      return `PLANEJAMENTO ESTRATÉGICO · RESUMO DEMONSTRATIVO\nFrente: ${mode.title}\nObjetivo: ${state.objective}\nHorizonte: ${state.horizon}\nGargalo: ${state.bottleneck}\n\nLEITURA SWOT\n${swot}\n\nPRIORIDADES\n${selected}\n\nPLANO DE AÇÃO\n${plan || 'Nenhuma iniciativa marcada para Agora ou Próximo ciclo.'}\n\nEste resumo foi criado com dados digitados nesta aba. Não foi enviado a um servidor.\n${location.href}`;
+    }
+    async function shareSummary() {
+      const status = $('#share-status');
+      try {
+        if (navigator.share) { await navigator.share({ title:'Resumo de Planejamento Estratégico · EU+ Empresa', text:summaryText() }); state.shareStatus = 'Resumo compartilhado pelo recurso disponível no dispositivo.'; }
+        else if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(summaryText()); state.shareStatus = 'Resumo copiado para a área de transferência.'; }
+        else { state.shareStatus = 'O compartilhamento não está disponível neste navegador. Use “Imprimir ou salvar em PDF”.'; }
+      } catch (error) {
+        state.shareStatus = error?.name === 'AbortError' ? 'Compartilhamento cancelado.' : 'Não foi possível compartilhar agora. Você ainda pode imprimir ou salvar o resumo em PDF.';
+      }
+      if (status) status.textContent = state.shareStatus;
+    }
+    render();
+  </script>
+</body>
+</html>
