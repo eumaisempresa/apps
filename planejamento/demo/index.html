@@ -152,10 +152,19 @@
     .summary-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
     .summary-list { margin: 0; padding-left: 19px; color: #374653; font-size: 13px; }
     .summary-list li { margin: 4px 0; }
-    .summary-table-wrap { width: 100%; overflow-x: auto; }
+    .summary-table-wrap { width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
     .summary-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .summary-table th, .summary-table td { padding: 10px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     .summary-table th { color: var(--navy); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+    .summary-table.matrix-table { min-width: 590px; }
+    .summary-table.priority-table { min-width: 500px; }
+    .summary-table.plan-table { min-width: 760px; }
+    .table-scroll-hint { display: none; margin: 8px 0; color: var(--muted); font-size: 12px; }
+    .summary-table-wrap:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .initiative-fields textarea, .plan-card textarea { min-height: 68px; }
+    .status-message { min-height: 1.4em; margin: 8px 0 0; color: var(--red); font-size: 13px; font-weight: 650; }
+    .status-message:empty { display: none; }
+    .nonblocking-notice { margin: 0 0 14px; padding: 10px 12px; border-left: 3px solid var(--gold); border-radius: 7px; background: var(--gold-soft); color: var(--navy); font-size: 13px; }
     .empty-state { padding: 18px; border: 1px dashed #b8c4cd; border-radius: 10px; background: #fbfcfd; color: var(--muted); }
     .step-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 20px 0 0; }
     .action-right { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
@@ -193,6 +202,7 @@
       .summary-meta { grid-template-columns: 1fr; }
       .summary-top { flex-direction: column; }
       .footer-inner { flex-direction: column; }
+      .table-scroll-hint { display: block; }
     }
     @media (max-width: 390px) {
       .matrix-wrap { grid-template-columns: 22px minmax(0,1fr); gap: 6px; }
@@ -239,7 +249,7 @@
     <div class="footer-inner">
       <div>Ecossistema EU⁺ · Demonstração para exploração com exemplos fictícios.</div>
       <nav class="footer-links" aria-label="Links institucionais">
-        <a href="https://institucional.eumaisempresa.com.br/faleconosco/" target="_blank" rel="noopener noreferrer">Fale Conosco</a>
+        <a href="https://institucional.eumaisempresa.com.br/faleconosco/?origem=demo-planejamento" data-contact-link target="_blank" rel="noopener noreferrer">Fale Conosco</a>
         <a href="https://institucional.eumaisempresa.com.br/nucleos/" target="_blank" rel="noopener noreferrer">Conhecer frentes EU⁺</a>
         <a href="privacidade.html">Privacidade da demonstração</a>
       </nav>
@@ -366,7 +376,16 @@
     function newState(modeKey) {
       const mode = MODES[modeKey];
       const initiatives = mode.initiatives.map(item => ({ id: makeId(), ...item, priority: '', deadline: item.targetYear || (modeKey === 'missao' ? '90 dias' : '30 dias') }));
-      return { mode: modeKey, objective: mode.objective, bottleneck: mode.bottleneck, horizon: mode.horizon || '90 dias', swot: { ...mode.swot }, initiatives, shareStatus: '' };
+      return { mode: modeKey, objective: mode.objective, bottleneck: mode.bottleneck, horizon: mode.horizon || '90 dias', swot: { ...mode.swot }, initiatives, shareStatus: '', initiativeStatus: '', swotWarning: '' };
+    }
+    function contactHref(modeKey = state?.mode || directMode) {
+      const url = new URL(CONTACT_URL);
+      url.searchParams.set('origem', 'demo-planejamento');
+      if (validMode(modeKey)) url.searchParams.set('frente', modeKey);
+      return url.toString();
+    }
+    function updateContactLinks() {
+      $$('[data-contact-link]').forEach(link => { link.href = contactHref(); });
     }
     function startFlow(modeKey) {
       if (!validMode(modeKey)) return;
@@ -393,6 +412,11 @@
     function go(step) {
       if (step < 0 || step > 7) return;
       syncCurrentInputs();
+      if (currentStep === 2 && step === 3) {
+        state.swotWarning = SWOT_KEYS.every(key => !String(state.swot[key] || '').trim())
+          ? 'Você avançou sem preencher a SWOT. Tudo bem continuar; os campos poderão ser revistos depois.'
+          : '';
+      }
       currentStep = step;
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -474,7 +498,7 @@
       const options = (items, value) => items.map(item => `<option${item === value ? ' selected' : ''}>${esc(item)}</option>`).join('');
       const horizonField = ['vida','missao'].includes(state.mode)
         ? `<div class="field"><span class="label" id="horizon-label">Horizonte de planejamento</span><p class="meta-card" role="note" aria-labelledby="horizon-label"><strong>${esc(state.horizon)}</strong><br><span class="small muted">${esc(mode.horizonHint)}</span></p></div>`
-        : `<div class="field"><label for="horizon">Horizonte de planejamento</label><select id="horizon">${options(['90 dias','12 meses','Próximo ciclo'], state.horizon)}</select><p class="hint">Um ciclo mais curto ajuda a tornar o primeiro passo concreto.</p></div>`;
+        : `<div class="field"><label for="horizon">Horizonte de planejamento</label><select id="horizon">${options(['90 dias','12 meses','Próximo ciclo'], state.horizon)}</select><p class="hint" id="horizon-hint">${esc(horizonHint(state.horizon))}</p></div>`;
       return `<section class="panel" aria-labelledby="context-title"><div class="panel-head"><p class="eyebrow">${esc(mode.title)} · ponto de partida</p><h2 id="context-title">${esc(mode.hook)}</h2><p>Use o exemplo como referência e ajuste a direção do exercício. Não inclua informações reais ou confidenciais.</p></div>
         <div class="field-grid">
           <div class="field full"><label for="objective">${esc(mode.objectiveLabel || 'Objetivo deste ciclo')}</label><select id="objective">${options(mode.objectives, state.objective)}</select></div>
@@ -482,6 +506,14 @@
           ${horizonField}
         </div></section>
         <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><button class="button" type="button" data-action="next">Continuar para a SWOT</button></div>`;
+    }
+    function horizonHint(value) {
+      const hints = {
+        '90 dias': 'Ciclo curto para testar ações, observar sinais e revisar em até três meses.',
+        '12 meses': 'Organize marcos ao longo do ano e faça revisões periódicas para ajustar o plano.',
+        'Próximo ciclo': 'Defina ações para o próximo período de planejamento e revise no início do ciclo seguinte.'
+      };
+      return hints[value] || hints['90 dias'];
     }
     function swotStep() {
       const guidance = {
@@ -504,7 +536,7 @@
           : '';
       return `<article class="initiative-card" data-id="${esc(item.id)}"><div class="initiative-head"><div class="initiative-name"><span class="initiative-number" aria-hidden="true">${index + 1}</span><label class="sr-only" for="name-${esc(item.id)}">Nome da iniciativa ${index + 1}</label><textarea id="name-${esc(item.id)}" data-field="name" rows="2" aria-label="Nome da iniciativa ${index + 1}" maxlength="120">${esc(item.name)}</textarea></div><button type="button" class="remove-button" data-remove="${esc(item.id)}" aria-label="Remover ${esc(item.name)}">Remover</button></div>
         <div class="initiative-fields"><div><label for="impact-${esc(item.id)}">Impacto (1 a 5)</label>${scoreSelect('impact',item.impact,`impact-${item.id}`)}</div><div><label for="effort-${esc(item.id)}">Esforço (1 a 5)</label>${scoreSelect('effort',item.effort,`effort-${item.id}`)}</div><div><label for="urgency-${esc(item.id)}">Urgência (1 a 5)</label>${scoreSelect('urgency',item.urgency,`urgency-${item.id}`)}</div><div><label for="owner-${esc(item.id)}">${state.mode === 'vida' ? 'Apoio sugerido' : 'Responsável sugerido'}</label><select id="owner-${esc(item.id)}" data-field="owner">${mode.roles.map(role=>`<option${role === item.owner ? ' selected' : ''}>${esc(role)}</option>`).join('')}</select></div>${modeFields}
-        <div class="field full"><label for="indicator-${esc(item.id)}">Indicador de sucesso</label><input id="indicator-${esc(item.id)}" type="text" data-field="indicator" value="${esc(item.indicator)}" maxlength="140"></div></div></article>`;
+        <div class="field full"><label for="indicator-${esc(item.id)}">Indicador de sucesso</label><textarea id="indicator-${esc(item.id)}" data-field="indicator" rows="2" maxlength="140">${esc(item.indicator)}</textarea></div></div></article>`;
     }
     function initiativesStep() {
       const cards = state.initiatives.length ? state.initiatives.map(initiativeCard).join('') : `<div class="empty-state">Nenhuma iniciativa por enquanto. Adicione uma iniciativa para continuar.</div>`;
@@ -512,7 +544,8 @@
       const initiativeTitle = state.mode === 'vida' ? 'Quais objetivos podem mover seu plano de vida?' : state.mode === 'missao' ? 'Quais projetos podem ampliar o alcance?' : 'Quais iniciativas podem mover o objetivo?';
       return `<section class="panel" aria-labelledby="initiatives-title"><div class="panel-head"><p class="eyebrow">Do diagnóstico à escolha</p><h2 id="initiatives-title">${initiativeTitle}</h2><p>${guidance}</p></div>
         <div class="initiative-list">${cards}</div>
-        <div class="add-row"><div><label class="sr-only" for="new-initiative">Nome de uma nova iniciativa</label><input id="new-initiative" type="text" maxlength="120" placeholder="Escreva outra iniciativa para incluir"></div><button class="button secondary" type="button" id="add-initiative">Adicionar iniciativa</button></div></section>
+        ${state.swotWarning ? `<p class="nonblocking-notice" role="status" aria-live="polite">${esc(state.swotWarning)}</p>` : ''}
+        <div class="add-row"><div><label class="sr-only" for="new-initiative">Nome de uma nova iniciativa</label><input id="new-initiative" type="text" maxlength="120" placeholder="Escreva outra iniciativa para incluir" aria-describedby="initiative-status"></div><button class="button secondary" type="button" id="add-initiative">Adicionar iniciativa</button></div><p id="initiative-status" class="status-message" role="status" aria-live="polite">${esc(state.initiativeStatus)}</p></section>
         <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><button class="button" type="button" data-action="next" ${state.initiatives.length ? '' : 'disabled'}>Ver matriz impacto × esforço</button></div>`;
     }
     function quadrantCards() {
@@ -536,8 +569,8 @@
       return `<section class="panel" aria-labelledby="matrix-title"><div class="panel-head"><p class="eyebrow">Leitura visual</p><h2 id="matrix-title">Onde cada iniciativa se posiciona?</h2><p>O eixo vertical mostra impacto crescente. O eixo horizontal mostra esforço crescente. A posição é uma leitura inicial, não uma decisão automática.</p></div>
         <div class="matrix-wrap"><div class="matrix-y" aria-hidden="true">Impacto · menor para maior</div><div class="matrix-area"><div class="matrix-grid" role="group" aria-label="Matriz de impacto e esforço">${quadrantCards()}</div><div class="matrix-x"><span>Menor esforço</span><strong>Esforço</strong><span>Maior esforço</span></div></div></div>
         <p class="matrix-legend" id="matrix-legend"><strong>Como ler:</strong> o impacto cresce de baixo para cima; o esforço cresce da esquerda para a direita. No alto à esquerda estão iniciativas de alto impacto e menor esforço; no alto à direita, alto impacto e maior esforço. A matriz apoia a conversa, não decide por você.</p>
-        <div class="summary-table-wrap" style="margin-top:22px"><table class="summary-table"><thead><tr><th>Iniciativa</th><th>Impacto</th><th>Esforço</th><th>Urgência</th><th>Leitura inicial</th></tr></thead><tbody>${rows}</tbody></table></div>
-        <div class="inline-cta"><p>Quer transformar prioridades em um plano acompanhado no seu contexto?</p><a class="button small-button" href="${CONTACT_URL}" target="_blank" rel="noopener noreferrer">Saiba mais</a></div></section>
+        <p class="table-scroll-hint" id="matrix-table-hint">Em telas pequenas, deslize a tabela horizontalmente para ler todas as colunas.</p><div class="summary-table-wrap" role="region" tabindex="0" aria-label="Tabela da matriz de iniciativas" aria-describedby="matrix-table-hint" style="margin-top:8px"><table class="summary-table matrix-table"><thead><tr><th>Iniciativa</th><th>Impacto</th><th>Esforço</th><th>Urgência</th><th>Leitura inicial</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <div class="inline-cta"><p>Quer transformar prioridades em um plano acompanhado no seu contexto?</p><a class="button small-button" href="${contactHref()}" target="_blank" rel="noopener noreferrer">Saiba mais</a></div></section>
         <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><button class="button" type="button" data-action="next">Revisar prioridades</button></div>`;
     }
     function prioritiesStep() {
@@ -545,7 +578,7 @@
       const decisionTitle = state.mode === 'vida' ? 'O que entra no seu PDI?' : state.mode === 'missao' ? 'Quais projetos entram neste ciclo de alcance?' : 'O que entra neste ciclo?';
       const list = state.initiatives.map(item=>`<div class="priority-item"><div><strong>${esc(item.name)}</strong><p>Impacto ${item.impact}/5 · esforço ${item.effort}/5 · urgência ${item.urgency}/5 · sugestão: <span class="badge ${priorityFor(item)}">${esc(priorityLabel(priorityFor(item)))}</span></p></div><div><label for="priority-${esc(item.id)}">${decisionLabel}</label><select id="priority-${esc(item.id)}" data-priority="${esc(item.id)}">${PRIORITIES.map(priority=>`<option value="${priority.key}"${(item.priority || priorityFor(item)) === priority.key ? ' selected' : ''}>${esc(priority.label)}</option>`).join('')}</select></div></div>`).join('');
       return `<section class="panel" aria-labelledby="priority-title"><div class="panel-head"><p class="eyebrow">Decisão humana, não automática</p><h2 id="priority-title">${decisionTitle}</h2><p>A recomendação considera impacto, esforço e urgência. Confirme, mude ou pause conforme a realidade do contexto.</p></div><div class="priority-list">${list}</div>
-        <div class="inline-cta"><p>Consulte-nos para aplicar este mapa ao seu contexto.</p><a class="button small-button" href="${CONTACT_URL}" target="_blank" rel="noopener noreferrer">Consulte-nos</a></div></section>
+        <div class="inline-cta"><p>Consulte-nos para aplicar este mapa ao seu contexto.</p><a class="button small-button" href="${contactHref()}" target="_blank" rel="noopener noreferrer">Consulte-nos</a></div></section>
         <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><button class="button" type="button" data-action="next">Montar plano de ação</button></div>`;
     }
     function actionItems() { return state.initiatives.filter(item => (item.priority || priorityFor(item)) === 'now' || (item.priority || priorityFor(item)) === 'next'); }
@@ -564,7 +597,7 @@
         return `<article class="plan-card" data-plan="${esc(item.id)}"><div class="plan-card-head"><div><span class="badge ${(item.priority || priorityFor(item))}">${esc(priorityLabel(item.priority || priorityFor(item)))}</span><h3 style="margin-top:8px">${esc(item.name)}</h3>${extra}</div><span class="initiative-number" aria-hidden="true">${index+1}</span></div>
         <div class="field-grid"><div class="field"><label for="plan-owner-${esc(item.id)}">${state.mode === 'vida' ? 'Apoio sugerido' : 'Responsável tipo'}</label><select id="plan-owner-${esc(item.id)}" data-plan-field="owner">${mode.roles.map(role=>`<option${role === item.owner ? ' selected' : ''}>${esc(role)}</option>`).join('')}</select></div>
         ${dateField}
-        <div class="field full"><label for="plan-indicator-${esc(item.id)}">Indicador de sucesso</label><input id="plan-indicator-${esc(item.id)}" type="text" data-plan-field="indicator" value="${esc(item.indicator)}" maxlength="140"></div>
+        <div class="field full"><label for="plan-indicator-${esc(item.id)}">Indicador de sucesso</label><textarea id="plan-indicator-${esc(item.id)}" data-plan-field="indicator" rows="2" maxlength="140">${esc(item.indicator)}</textarea></div>
         <div class="field full"><label for="plan-first-${esc(item.id)}">Primeiro passo</label><input id="plan-first-${esc(item.id)}" type="text" data-plan-field="first" value="${esc(item.first)}" maxlength="180"></div></div></article>`;
       }).join('');
       const planHint = state.mode === 'vida' ? 'Distribua os marcos ao longo dos cinco anos e revise o plano anualmente. Você escolhe suas próprias prioridades.' : state.mode === 'missao' ? 'Use revisões a cada 90 dias para aprender e ajustar o plano anual. Acompanhe somente indicadores agregados, sem identificar pessoas atendidas.' : 'O prazo é uma sugestão relativa a partir de agora. Responsáveis são tipos de papel, não pessoas identificadas.';
@@ -596,14 +629,15 @@
         ${summaryNote}
         <section class="panel" style="margin:0 0 15px;padding:17px"><h3>Gargalo considerado</h3><p style="margin:0">${esc(state.bottleneck)}</p></section>
         <div class="summary-columns">${SWOT_KEYS.map(key=>`<section class="swot-card"><h3>${esc(key)}</h3>${bulletList(state.swot[key])}</section>`).join('')}</div>
-        <section class="panel" style="margin:15px 0;padding:17px"><h3>Prioridades escolhidas</h3><div class="summary-table-wrap"><table class="summary-table"><thead><tr><th>Iniciativa</th><th>Decisão</th><th>${focusHeading}</th></tr></thead><tbody>${rows}</tbody></table></div></section>
-        <section class="panel" style="margin:0;padding:17px"><h3>${state.mode === 'vida' ? 'Plano de desenvolvimento pessoal' : state.mode === 'missao' ? 'Plano de alcance' : 'Plano de ação'}</h3>${planRows ? `<div class="summary-table-wrap"><table class="summary-table"><thead><tr>${planHeaders.map(header=>`<th>${esc(header)}</th>`).join('')}</tr></thead><tbody>${planRows}</tbody></table></div>` : '<p class="small muted">Nenhuma iniciativa foi marcada para Agora ou Próximo ciclo. As decisões de monitorar, pausar ou descartar permanecem registradas acima.</p>'}</section>
+        <section class="panel" style="margin:15px 0;padding:17px"><h3>Prioridades escolhidas</h3><p class="table-scroll-hint" id="priorities-table-hint">Em telas pequenas, deslize horizontalmente para ler todas as colunas.</p><div class="summary-table-wrap" role="region" tabindex="0" aria-label="Tabela de prioridades escolhidas" aria-describedby="priorities-table-hint"><table class="summary-table priority-table"><thead><tr><th>Iniciativa</th><th>Decisão</th><th>${focusHeading}</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+        <section class="panel" style="margin:0;padding:17px"><h3>${state.mode === 'vida' ? 'Plano de desenvolvimento pessoal' : state.mode === 'missao' ? 'Plano de alcance' : 'Plano de ação'}</h3>${planRows ? `<p class="table-scroll-hint" id="plan-table-hint">Em telas pequenas, deslize horizontalmente para ler todas as colunas do plano.</p><div class="summary-table-wrap" role="region" tabindex="0" aria-label="Tabela do plano de ação" aria-describedby="plan-table-hint"><table class="summary-table plan-table"><thead><tr>${planHeaders.map(header=>`<th>${esc(header)}</th>`).join('')}</tr></thead><tbody>${planRows}</tbody></table></div>` : '<p class="small muted">Nenhuma iniciativa foi marcada para Agora ou Próximo ciclo. As decisões de monitorar, pausar ou descartar permanecem registradas acima.</p>'}</section>
         <p class="small muted" style="margin:16px 0 0">Este resumo usa apenas os dados digitados nesta aba. Nada foi enviado ou armazenado em uma conta.</p></section>
-        <div class="summary-actions print-hide"><button class="button" type="button" id="share-button">Compartilhar resumo</button><button class="button secondary" type="button" id="print-button">Imprimir ou salvar em PDF</button><a class="button gold" href="${CONTACT_URL}" target="_blank" rel="noopener noreferrer">Quero aplicar no meu contexto</a><a class="button secondary" href="https://institucional.eumaisempresa.com.br/nucleos/" target="_blank" rel="noopener noreferrer">Conhecer frentes EU⁺</a></div><p id="share-status" class="small muted" role="status" aria-live="polite">${esc(state.shareStatus)}</p>
+        <div class="summary-actions print-hide"><button class="button" type="button" id="share-button">Compartilhar resumo</button><button class="button secondary" type="button" id="print-button">Imprimir ou salvar em PDF</button><a class="button gold" href="${contactHref()}" target="_blank" rel="noopener noreferrer">Quero aplicar no meu contexto</a><a class="button secondary" href="https://institucional.eumaisempresa.com.br/nucleos/" target="_blank" rel="noopener noreferrer">Conhecer frentes EU⁺</a></div><p id="share-status" class="small muted" role="status" aria-live="polite">${esc(state.shareStatus)}</p>
         <div class="step-actions"><button class="button secondary" type="button" data-action="back">Voltar</button><span class="small muted">Demonstração pública · dados fictícios</span></div>`;
     }
     function render() {
       const app = $('#app');
+      updateContactLinks();
       if (currentStep === 0 || !state) { app.innerHTML = cover(); bindCover(); return; }
       const stepContent = [null,contextStep,swotStep,initiativesStep,matrixStep,prioritiesStep,planStep,summaryStep][currentStep]();
       app.innerHTML = `${progressHeader()}${stepContent}`;
@@ -626,6 +660,10 @@
         } else go(currentStep-1);
       }));
       $$('[data-action="next"]').forEach(button=>button.addEventListener('click',()=>go(Math.min(7,currentStep+1))));
+      if (currentStep === 1) $('#horizon')?.addEventListener('change', event => {
+        const hint = $('#horizon-hint');
+        if (hint) hint.textContent = horizonHint(event.target.value);
+      });
       $$('[data-action="restart"]').forEach(button=>button.addEventListener('click',restart));
       $$('[data-goto]').forEach(button=>button.addEventListener('click',()=>go(Number(button.dataset.goto))));
       $$('[data-remove]').forEach(button=>button.addEventListener('click',()=>{
@@ -633,10 +671,24 @@
       }));
       $('#add-initiative')?.addEventListener('click',()=>{
         syncCurrentInputs(); const input = $('#new-initiative'); const name = input?.value.trim();
-        if (!name) { input?.focus(); return; }
+        if (!name) {
+          state.initiativeStatus = 'Digite um nome para a iniciativa antes de adicioná-la.';
+          const status = $('#initiative-status');
+          if (status) status.textContent = state.initiativeStatus;
+          input?.focus();
+          return;
+        }
         const mode = MODES[state.mode];
         state.initiatives.push({ id:makeId(), name, impact:3, effort:3, urgency:3, owner:mode.roles[0], indicator:'', first:'Definir a primeira ação observável e quem fará o acompanhamento.', priority:'', deadline:state.mode === 'vida' ? 'Ano 1' : state.mode === 'missao' ? '90 dias' : '30 dias', ...(state.mode === 'vida' ? { domain:'Outra prioridade', targetYear:'Ano 1' } : {}), ...(state.mode === 'missao' ? { projectType:'Outro projeto', targetPeople:0, targetCities:0 } : {}) });
+        state.initiativeStatus = '';
         render(); const last = $('.initiative-card:last-of-type [data-field="name"]'); last?.focus();
+      });
+      $('#new-initiative')?.addEventListener('input', () => {
+        if ($('#new-initiative').value.trim()) {
+          state.initiativeStatus = '';
+          const status = $('#initiative-status');
+          if (status) status.textContent = '';
+        }
       });
       $('#share-button')?.addEventListener('click',shareSummary);
       $('#print-button')?.addEventListener('click',()=>window.print());
